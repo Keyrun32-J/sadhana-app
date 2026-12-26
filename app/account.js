@@ -1,0 +1,168 @@
+// The learner as a customer: the account, the free period, membership, cancelling, notices, and reminders on the phone.
+// Me = who is signed in. Plan = the free period and the membership, kept on the phone and, once there is an account, on the server
+const Me = { now: store('sadhana-account') }, Plan = { ...{ joined: 0, sub: null, seen: {}, remind: { on: 0, at: '19:00', trial: 1 }, test: null, settings: null }, ...store('sadhana-plan') };
+const DAY = 864e5, savePlan = () => store('sadhana-plan', Plan), html = (x) => String(x).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`), longDay = (t) => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', ...(new Date(t).getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) }), inDays = (n) => (n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`);
+if (!Plan.joined) { Plan.joined = Date.now(); savePlan(); }
+// can people sign up? Always in the test version; in the live one only once the server says that the codes really arrive
+const mayJoin = () => !LIVE || !!(Plan.settings?.accounts ?? CONFIG.accounts);
+// an app from the website is not updated by a shop, so it tells by itself when there is a newer one. SADHANA_APK is set in the Android build
+const newer = () => (Plan.settings?.version || 0) > (window.SADHANA_APK || Infinity);
+// calendar days between now and t, so that "tomorrow" is really tomorrow
+const until = (t) => Math.round((new Date(t).setHours(12, 0, 0, 0) - new Date().setHours(12, 0, 0, 0)) / DAY);
+const endOf = (d) => +new Date(d + 'T23:59:59'), launch = () => { const l = Plan.test?.launch || Plan.settings?.launch || CONFIG.launch; return { on: l.on && !(l.until && endOf(l.until) < Date.now()), until: l.until ? endOf(l.until) : null }; };
+// what this person may use now. k: launch, trial, ended, member, leaving (cancelled, still paid for), problem (payment failed)
+const access = () => {
+  const now = Date.now(), s = Plan.sub, l = launch();
+  if (s && !LIVE && s.status === 'active') while (s.until < now) s.until += CONFIG.plans[s.plan].days * DAY; // the stand-in shop renews by itself
+  if (s && s.until + (LIVE && s.status === 'active' ? 3 * DAY : 0) > now) return { k: { active: 'member', cancelled: 'leaving', grace: 'problem' }[s.status], end: s.until, all: true };
+  if (l.on && !l.until) return { k: 'launch', end: null, all: true };
+  const end = Math.max(Plan.joined + (Plan.settings?.trial ?? CONFIG.trialDays) * DAY, l.until || (CONFIG.launch.until && !Plan.test ? endOf(CONFIG.launch.until) : 0));
+  return end > now ? { k: l.on ? 'launch' : 'trial', end, all: true } : { k: 'ended', end: s ? s.until : end, was: !!s, all: false };
+};
+const FREE = ['match', 'hold', 'range', 'one']; // measuring the voice stays free, so progress never disappears
+const mayDay = (n) => access().all || n <= CONFIG.freeDays, mayDo = (q) => access().all || [].concat(q).every((x) => FREE.includes(x.k));
+
+// ---- the sheet: every button with data-do runs the function of that name
+const showSheet = (inside, on = {}) => {
+  const d = $('sheet'); d.innerHTML = inside; d.onclick = async (e) => {
+    if (e.target === d) return closeSheet(); const b = e.target.closest('[data-do]'); if (!b || b.disabled || b.form) return; // a form's own button goes through submit
+    const k = b.dataset.do; if (k === 'close') return closeSheet(); if (k === 'back') return account(); on[k]?.(b);
+  };
+  const f = d.querySelector('form'); if (f) f.onsubmit = (e) => { e.preventDefault(); on.submit?.(f); }; if (!d.open) d.showModal(); d.scrollTop = 0; $('sh').focus({ preventScroll: true });
+};
+const closeSheet = () => { $('sheet').close(); if (!les) home(); };
+const busy = async (b, f) => { const t = b?.textContent; if (b) { b.disabled = true; b.textContent = 'One moment'; } try { return await f(); } catch (e) { const x = $('err'); if (x) x.textContent = e.say || 'That did not work. Please try again.'; if (!e.say) console.error(e); } finally { if (b?.isConnected) { b.disabled = false; b.textContent = t; } } };
+const err = '<p id="err" class="err" role="alert"></p>', closeB = (t = 'Close') => `<button class="wide" data-do="close">${t}</button>`, backB = '<button class="wide" data-do="back">Back</button>', testNote = (t) => (LIVE ? '' : `<p class="testn">${t}</p>`);
+
+// ---- progress that follows the learner to a new phone. Whoever has sung more days is the base; no finished day is ever lost
+const joinStates = (a, b) => {
+  if (!b) return a; const n = (s) => Object.keys(s.done || {}).length, [x, y] = n(a) !== n(b) ? (n(a) > n(b) ? [a, b] : [b, a]) : a.at >= b.at ? [a, b] : [b, a], out = { ...y, ...x, done: { ...y.done, ...x.done }, hist: { ...y.hist }, log: { ...y.log }, diary: { ...y.diary, ...x.diary }, sess: [...new Map([...(y.sess || []), ...(x.sess || [])].map((q) => [q.t, q])).values()].sort((p, q) => p.t - q.t).slice(-150), mic: S.mic };
+  for (const [k, d] of Object.entries(x.hist || {})) if (!((out.hist[k]?.p?.[1] || 0) > (d.p?.[1] || 0))) out.hist[k] = d; for (const [k, m] of Object.entries(x.log || {})) out.log[k] = Math.max(out.log[k] || 0, m);
+  out.marks = [...(x.marks || []), ...(y.marks || [])].filter((m, i, l) => l.findIndex((z) => z.t === m.t) === i).sort((p, q) => p.t - q.t); return JSON.parse(JSON.stringify(out));
+};
+const take = (u) => { // what the server knows, joined with what the phone knows
+  if (u.joined) Plan.joined = Math.min(Plan.joined || u.joined, u.joined); if (LIVE || u.sub) Plan.sub = u.sub || null; savePlan(); if (u.state && !les) S = joinStates(S, renew(u.state));
+};
+let pushT = 0; const cloud = () => { if (!Me.now || pushT) return; pushT = setTimeout(() => pushNow().catch(() => {}), LIVE ? 8000 : 300); }; // called by every save
+const pushNow = async () => { clearTimeout(pushT); pushT = 0; if (Me.now) await Server.push(Me.now, JSON.parse(localStorage.getItem(KEY) || 'null') || S); };
+const setSub = async (sub) => { Plan.sub = sub; savePlan(); if (Me.now && !LIVE) await Server.setSub(Me.now, sub); };
+const start = async () => { // on opening: the newest settings, membership and progress. Without a connection the phone goes on with what it knows
+  try { const s = await Server.settings(); if (s) { Plan.settings = { launch: { on: s.launch_on, until: s.launch_until }, trial: s.trial_days, accounts: s.accounts_on, version: s.app_version }; savePlan(); if (!les && !$('sheet').open) home(); } } catch (e) {}
+  if (Me.now) try { const u = await Server.pull(Me.now); take(u); save(); if (!les && !$('sheet').open) { home(); if ($('hi').open) hello(); } } catch (e) { if (e.say === 'signed out' || [400, 401, 403].includes(e.status)) { Me.now = null; store('sadhana-account', null); if (!les) home(); } }
+  phonePlan();
+};
+
+// ---- sign up and sign in: an email and a six-digit code, no password to remember
+const signUp = (isNew = true, after) => {
+  showSheet(`<h2 id="sh" tabindex="-1">${isNew ? 'Create your account' : 'Welcome back'}</h2><p class="read">${isNew ? 'Your progress stays safe, also on a new phone. It is free, and there is no password.' : 'Sign in with the email you used before.'}</p>
+    <form novalidate>${isNew ? '<label class="fld"><span>Your name</span><input name="name" autocomplete="name" maxlength="40"></label>' : ''}<label class="fld"><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120"></label>${err}<button class="go" type="submit" id="fs">Send me a code</button></form>
+    ${isNew ? '<p class="soft small fine">By going on you accept the <button class="lnk" data-do="terms">terms</button> and the <button class="lnk" data-do="privacy">privacy policy</button>.</p>' : ''}<button class="text full" data-do="other">${isNew ? 'I already have an account' : 'I am new here'}</button>${closeB('Not now')}`, {
+    other: () => signUp(!isNew, after), terms: () => legal('terms', () => signUp(isNew, after)), privacy: () => legal('privacy', () => signUp(isNew, after)),
+    submit: (f) => { const email = f.email.value.trim().toLowerCase(), name = f.name && isNew ? f.elements.name.value.trim() : ''; if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('err').textContent = 'Please type your full email address.'; return f.email.focus(); } busy($('fs'), async () => { const code = await Server.send(email, name, isNew); if ($('sheet').open) askCode(email, name, isNew, code, after); }); },
+  });
+};
+const askCode = (email, name, isNew, code, after) => {
+  let again = Date.now(); showSheet(`<h2 id="sh" tabindex="-1">Type the code</h2><p class="read">${LIVE ? `We sent a code to ${html(email)}. It can take a minute. Look in spam too.` : `For ${html(email)}.`}</p>${testNote(`Test version: no email is sent. Your code is <b>${code}</b>`)}
+    <form novalidate><label class="fld"><span>Code</span><input name="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>${err}<button class="go" type="submit" id="fs">Go on</button></form><button class="text full" data-do="more">Send a new code</button><button class="text full" data-do="mail">Change the email</button>${closeB('Not now')}`, {
+    mail: () => signUp(isNew, after), more: (b) => { if (LIVE && Date.now() - again < 60000) { $('err').textContent = 'Please wait a minute before asking again.'; return; } busy(b, async () => askCode(email, name, isNew, await Server.send(email, name, isNew), after)); },
+    submit: (f) => busy($('fs'), async () => {
+      const u = await Server.verify(email, f.code.value.replace(/\D/g, '')), { state, sub, joined, ...me } = u, had = !!state; Me.now = me; store('sadhana-account', me); const mine_ = Plan.sub; take(u); if (!u.sub && mine_) await setSub(mine_); save(); await pushNow().catch(() => {}); home();
+      showSheet(`<h2 id="sh" tabindex="-1">${had ? 'Welcome back' : 'Your account is ready'}${me.name ? ', ' + html(me.name) : ''}</h2><p class="read">${had ? `Your progress is here: ${Object.keys(S.done).length} days of the course.` : 'From now on your progress is saved to your account.'}</p><button class="go" data-do="on">${after ? 'Go on' : 'Done'}</button>`, { on: () => (after ? after() : closeSheet()) });
+    }),
+  });
+};
+const offerAccount = () => { if (!mayJoin() || Me.now || Plan.seen.offer || $('sheet').open) return; Plan.seen.offer = dayKey(); savePlan(); signUp(); };
+const signOut = () => showSheet(`<h2 id="sh" tabindex="-1">Sign out?</h2><p class="read">Your progress stays in your account and comes back when you sign in. Recordings of your voice stay on this phone.</p>${err}<button class="go" data-do="yes">Sign out</button>${backB}`, { yes: (b) => busy(b, async () => { save(); await pushNow(); await Server.out(Me.now); wipe(); }) });
+const wipe = () => { clearTimeout(pushT); Me.now = null; for (const k of ['sadhana-account', 'sadhana-plan', KEY]) store(k, null); save = () => {}; location.reload(); };
+const removeAccount = () => { const a = access(), paid = ['member', 'problem'].includes(a.k); showSheet(`<h2 id="sh" tabindex="-1">Delete your account?</h2><p class="read">This deletes your name, email, progress and voice measurements, and the recordings on this phone. It cannot be undone.</p>${paid ? '<p class="warnn"><b>You have a membership.</b> Deleting the account does not stop the payments. Cancel the membership first.</p><button class="go" data-do="cancel">Cancel membership</button>' : ''}${err}<button class="wide danger" data-do="yes">Delete everything</button>${backB}`, { cancel: cancelPlan, yes: (b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to delete'; return; } busy(b, async () => { await Server.remove(Me.now); try { indexedDB.deleteDatabase('find-your-sa'); } catch (e) {} wipe(); }); } }); };
+
+// ---- membership. In the test version the shop is played by the app and no money moves. The real shop comes in as window.SadhanaShop
+const HAVE = [['The whole course', '27 lessons in three sections'], ['Songs and riyaaz', 'Three raags with tabla, every day something new'], ['Your progress', 'Every note measured and compared with your first days']];
+const KEEP = `Lesson 1, the tuner, the voice checks and your progress stay free`;
+let chosen = 'year';
+const plans = (why) => {
+  const a = access(), p = CONFIG.plans[chosen], buy = LIVE ? !!window.SadhanaShop : true, open = a.k === 'launch' && !a.end;
+  const top = { launch: ['Everything is free now', a.end ? `Until ${longDay(a.end)}. After that you can choose a membership.` : 'We are at the start, so there is nothing to pay. We tell you here at least two weeks before that changes.'], trial: ['Keep singing with Sadhana', `Everything is free for you until ${longDay(a.end)}. Nothing is charged by itself when it ends.`], ended: [why === 'locked' ? 'This part needs a membership' : a.was ? 'Come back to Sadhana' : 'Your free time is over', `${KEEP}.`], leaving: ['Keep your membership', `It ends on ${longDay(a.end || 0)}.`] }[a.k] || ['Change your membership', ''];
+  showSheet(`<h2 id="sh" tabindex="-1">${top[0]}</h2><p class="read">${top[1]}</p><ul class="have">${HAVE.map(([t, d]) => `<li>${icon('tick')}<span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul>${open ? closeB('Good') : `<div class="price" role="group" aria-label="Choose a membership">${Object.entries(CONFIG.plans).map(([k, x]) => `<button data-do="pick" data-k="${k}" aria-pressed="${k === chosen}"><span>${x.t}</span><b>${x.price}</b><small>${x.per}</small><small>${x.note}</small></button>`).join('')}</div>
+    <p class="terms">${p.price} today, then ${p.price} ${p.every} until you cancel. You can cancel at any time under Account, Membership.</p>${err}<button class="go" data-do="buy" ${buy ? '' : 'disabled'}>${buy ? `Pay ${p.price} ${p.per}` : 'Not open yet'}</button>${closeB('Not now')}<button class="text full" data-do="restore">I have already paid</button>${testNote('Test version: these are sample prices, and no money is taken.')}`}`, {
+    pick: (b) => { chosen = b.dataset.k; const y = $('sheet').scrollTop; plans(why); $('sheet').scrollTop = y; $('sheet').querySelector(`[data-k=${chosen}]`).focus({ preventScroll: true }); }, buy: (b) => busy(b, () => pay(chosen)), restore: (b) => busy(b, restore),
+  });
+};
+const pay = async (k) => {
+  if (LIVE) { await window.SadhanaShop.buy(k); if (Me.now) take(await Server.pull(Me.now)); } else await setSub({ plan: k, status: 'active', until: Date.now() + CONFIG.plans[k].days * DAY }); home(); phonePlan();
+  showSheet(`<h2 id="sh" tabindex="-1">You are a member</h2><p class="read">The whole course is open. It renews on ${longDay(access().end)}. We remind you before that.</p>${testNote('Test version: no money was taken.')}<button class="go" data-do="${Me.now ? 'close' : 'acc'}">${Me.now ? 'Start singing' : 'Create an account to keep it safe'}</button>${Me.now ? '' : closeB('Later')}`, { acc: () => signUp() });
+};
+const restore = async () => { if (LIVE && window.SadhanaShop) await window.SadhanaShop.restore(); if (Me.now) take(await Server.pull(Me.now)); if (Plan.sub && access().all) { home(); return account(); } if (!Me.now) return signUp(false, account); throw oops('No membership was found for this account.'); };
+const cancelPlan = () => {
+  const a = access(), p = CONFIG.plans[Plan.sub.plan]; showSheet(`<h2 id="sh" tabindex="-1">Cancel your membership?</h2><p class="read">No more payments after this. You have already paid until ${longDay(a.end)}, so everything stays open until then. After that:</p><ul class="have"><li>${icon('tick')}<span><b>You keep</b><small>Lesson 1, the tuner, the voice checks and all your progress</small></span></li><li>${icon('shut')}<span><b>You lose</b><small>Lessons 2 to 27, songs and riyaaz</small></span></li></ul>${err}
+    <button class="go" data-do="yes">${LIVE ? 'Cancel in the store' : 'Cancel membership'}</button>${closeB('Keep my membership')}${testNote(`Test version. In the shop version this button opens your subscriptions in Google Play, because Google takes the payment of ${p.price}.`)}`, {
+    yes: (b) => busy(b, async () => { if (LIVE) { toStore(); return closeSheet(); } await setSub({ ...Plan.sub, status: 'cancelled' }); home(); phonePlan(); showSheet(`<h2 id="sh" tabindex="-1">It is cancelled</h2><p class="read">You will not be charged again. Everything stays open until ${longDay(access().end)}.</p><button class="go" data-do="close">Done</button><button class="wide" data-do="undo">I changed my mind</button>`, { undo: () => busy(null, resume) }); }) });
+};
+// inside the Android app a plain link is handed to Google Play by the app
+const toStore = () => { if (window.SadhanaPhone) location.href = CONFIG.manage; else window.open(CONFIG.manage, '_blank'); };
+const resume = async () => { if (LIVE) { toStore(); return; } await setSub({ ...Plan.sub, status: 'active' }); home(); phonePlan(); account(); };
+
+// ---- what the learner has to know now: on Today, on the opening screen, and as a dot on the account button
+const notices = () => {
+  const a = access(), n = a.end ? until(a.end) : 99, L = [];
+  if (a.k === 'problem') L.push({ id: 'problem', t: 'Your payment did not go through', d: `Please check it before ${longDay(a.end)}, so that your lessons stay open.`, b: 'Check payment', go: () => (LIVE ? toStore() : account()), plan: 1 });
+  if (a.k === 'ended') L.push({ id: 'ended', t: a.was ? 'Your membership has ended' : 'Your free time is over', d: `${KEEP}.`, b: 'See memberships', go: () => plans(), plan: 1 });
+  if (['trial', 'launch'].includes(a.k) && n <= (a.k === 'launch' ? 14 : 3)) L.push({ id: 'trial' + n, t: `Your free time ends ${inDays(n)}`, d: `${n > 1 ? `On ${longDay(a.end)}. ` : ''}Nothing is charged by itself.`, b: 'See memberships', go: () => plans(), plan: 1 });
+  if (a.k === 'leaving' && n <= 7) L.push({ id: 'leaving' + n, t: `Your membership ends ${inDays(n)}`, d: 'You cancelled it. You can still keep it.', b: 'Keep it', go: resume, plan: 1 });
+  if (a.k === 'member' && Plan.sub.plan === 'year' && n <= 7) L.push({ id: 'renew' + n, t: `Your membership renews ${inDays(n)}`, d: `${CONFIG.plans.year.price} for one more year.`, b: 'Manage', go: () => account(), plan: 1 });
+  if (newer()) L.push({ id: 'new' + Plan.settings.version, t: 'A newer Sadhana is ready', d: 'Download it and open the file. Your progress stays.', b: 'Get it', go: () => { location.href = CONFIG.site; } });
+  if (mayJoin() && !Me.now && Object.keys(S.done).length) L.push({ id: 'account', t: 'Keep your progress safe', d: 'With a free account it also comes to a new phone.', b: 'Create account', go: () => signUp() });
+  return L.filter((x) => x.id === 'problem' || Plan.seen[x.id] !== dayKey());
+};
+const noticeHtml = (only) => { const x = notices().filter((q) => !only || q.plan)[0]; return x ? `<section class="notice" data-id="${x.id}"><span><b>${x.t}</b><small>${x.d}</small></span><div><button data-note="go">${x.b}</button>${x.id === 'problem' ? '' : '<button class="text" data-note="no">Later</button>'}</div></section>` : ''; };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-note]'); if (!b) return; e.stopPropagation(); const c = b.closest('.notice'), x = notices().find((q) => q.id === c.dataset.id); if (b.dataset.note === 'no') { Plan.seen[x.id] = dayKey(); savePlan(); if ($('hi').open) c.remove(); home(); } else if (x) { if ($('hi').open) $('hi').close(); x.go(); } }, true);
+const face = () => `<button id="me" class="face" aria-label="Your account${notices().length ? ', something to read' : ''}">${Me.now?.name ? html(Me.now.name[0].toUpperCase()) : icon('face')}${notices().length ? '<i></i>' : ''}</button>`;
+
+// ---- the account sheet
+const planLine = () => { const a = access(), n = a.end ? until(a.end) : 0; return {
+  launch: ['Free for everyone', a.end ? `Until ${longDay(a.end)}` : 'Nothing to pay now', 'What comes later'], trial: [`Free for ${n} more day${n === 1 ? '' : 's'}`, `Until ${longDay(a.end)}. Nothing is charged by itself`, 'See memberships'], ended: ['Free part', a.was ? `Your membership ended on ${longDay(a.end)}` : `Your free time ended on ${longDay(a.end)}`, 'See memberships'],
+  member: [`${CONFIG.plans[Plan.sub?.plan]?.t} member`, `Renews on ${longDay(a.end)} for ${CONFIG.plans[Plan.sub?.plan]?.price}`, 'Cancel membership'], leaving: ['Cancelled', `Open until ${longDay(a.end)}. No more payments`, 'Keep my membership'], problem: ['Payment did not go through', `Open until ${longDay(a.end)}`, 'Check payment'] }[a.k]; };
+const account = () => {
+  const a = access(), [t, d, b] = planLine(), r = Plan.remind, can = !!window.SadhanaPhone;
+  showSheet(`<h2 id="sh" tabindex="-1">${Me.now?.name ? html(Me.now.name) : mayJoin() ? 'Your account' : IPHONE ? 'Membership' : 'Membership and reminders'}</h2>${Me.now ? `<p class="soft">${html(Me.now.email)}</p>` : `<p class="read">You sing without an account. Your progress is only on this phone.</p>${mayJoin() ? '<button class="go" data-do="up">Create account</button><button class="wide" data-do="in" style="margin-top:10px">Sign in</button>' : ''}`}
+    <h3 class="wkh">Membership</h3><div class="card"><b>${t}</b><small>${d}</small><button class="wide" data-do="plan">${b}</button></div>
+    <h3 class="wkh">Reminders</h3>${can ? '' : `<p class="soft small">${IPHONE ? 'Reminders do not work on an iPhone yet. An alarm in the Clock app does the same.' : 'Reminders on the phone work in the Android app.'}</p>`}<div class="set" ${IPHONE ? 'hidden' : ''}><label for="rt"><b>Daily riyaaz</b><span class="soft small">${r.on ? `Every day at ${r.at}, unless you have sung` : 'Off'}</span></label><input type="time" id="rt" value="${r.at}" ${r.on ? '' : 'hidden'} aria-label="Time of the reminder"><button data-do="daily" aria-pressed="${!!r.on}">${r.on ? 'On' : 'Off'}</button></div>
+    <div class="set" ${IPHONE ? 'hidden' : ''}><span><b>Before free time ends</b><span class="soft small">3 days and 1 day before</span></span><button data-do="tell" aria-pressed="${!!r.trial}" aria-label="Tell me before my free time ends">${r.trial ? 'On' : 'Off'}</button></div><p id="err" class="err" role="status"></p>
+    <div class="stack"><button class="wide" data-do="prog">My progress</button><button class="wide" data-do="sett">Sound and microphone</button><button class="wide" data-do="privacy">Privacy policy</button><button class="wide" data-do="terms">Terms</button>${Me.now ? '<button class="wide" data-do="out">Sign out</button><button class="text" data-do="del">Delete account</button>' : ''}${LIVE ? '' : '<button class="wide test" data-do="test">Test tools: try each situation</button>'}<button class="go" data-do="close">Done</button></div>`, {
+    up: () => signUp(true), in: () => signUp(false), out: signOut, del: removeAccount, prog: () => { $('sheet').close(); go2('progress'); }, sett: () => settings(), privacy: () => legal('privacy', account), terms: () => legal('terms', account), test: tools,
+    plan: () => (a.k === 'member' ? cancelPlan() : a.k === 'leaving' ? busy(null, resume) : a.k === 'problem' ? fixPayment() : plans()),
+    daily: () => { r.on = r.on ? 0 : 1; if (r.on) askPhone(); setRemind(); }, tell: () => { r.trial = r.trial ? 0 : 1; if (r.trial) askPhone(); setRemind(); },
+  }); $('rt').onchange = () => { if ($('rt').value) { r.at = $('rt').value; setRemind(); } };
+};
+const setRemind = () => { savePlan(); phonePlan(); const y = $('sheet').scrollTop; account(); $('sheet').scrollTop = y; };
+const fixPayment = () => { if (LIVE) return toStore(); showSheet(`<h2 id="sh" tabindex="-1">Check your payment</h2><p class="read">Your card or UPI payment failed. In the shop version, this opens Google Play, where you can choose another way to pay.</p><button class="go" data-do="ok">Test: the payment works again</button>${backB}`, { ok: () => busy(null, async () => { await setSub({ plan: Plan.sub.plan, status: 'active', until: Date.now() + CONFIG.plans[Plan.sub.plan].days * DAY }); home(); account(); }) }); };
+
+// ---- reminders on the phone. The Android app gets the whole list each time and shows them, also when Sadhana is closed
+const askPhone = () => { try { window.SadhanaPhone?.ask(); } catch (e) {} };
+const phoneAsked = (yes) => { if (!yes && $('err')) $('err').textContent = 'Your phone does not allow notifications from Sadhana. You can allow them in the phone settings, under Apps, Sadhana, Notifications.'; };
+const reminders = (now = Date.now()) => {
+  const L = [], r = Plan.remind, a = access(), [h, m] = r.at.split(':').map(Number), at = (t, H, M = 0) => new Date(t).setHours(H, M, 0, 0), n = Math.min(189, S.next || 1);
+  if (r.on) for (let i = 0; i < 14; i++) { const t = at(now + i * DAY, h, m); if (t <= now || !i && (S.log?.[dayKey()] || 0) >= 60) continue; L.push({ id: 100 + i, at: t, title: 'Time for riyaaz', text: mayDay(n) ? `Ten minutes: ${DAYS[n - 1].t}` : 'Sing one long Sa, and see how steady it is today.' }); }
+  if (a.end && ['trial', 'launch', 'leaving'].includes(a.k) && r.trial) for (const d of [3, 1]) { const t = at(a.end - d * DAY, 10); if (t > now) L.push({ id: d, at: t, title: `Your ${a.k === 'leaving' ? 'membership' : 'free time'} ends ${inDays(d)}`, text: a.k === 'leaving' ? 'You can still keep it.' : 'Nothing is charged by itself. See what stays free.' }); }
+  return L;
+};
+const phonePlan = () => { try { window.SadhanaPhone?.plan(JSON.stringify(reminders())); } catch (e) {} };
+
+// ---- drafts, true to what the app does today. A lawyer or KJ has to complete them before launch
+const LEGAL = {
+  privacy: ['Privacy policy', [['Your voice', 'The microphone is used only while you practise or use the tuner. The sound is measured on your phone and then forgotten. It is never sent anywhere. A recording is made only when you tap Record, stays on your phone, and you can delete it.'], ['What we keep', 'Without an account, everything stays on your phone. With an account we keep your email, your name if you give it, your lessons, and the measurements of your singing, such as how many notes were in tune, so that they come back on a new phone.'], ['What we do not do', 'We show no ads and do not sell your data.'], ['Payments', 'Google or Apple takes the payment. We learn only whether you have a membership and until when.'], ['Deleting', 'Account, Delete account removes all of it.']]],
+  terms: ['Terms', [['The course', 'Sadhana teaches the beginnings of Hindustani singing. How fast you progress depends on you. Stop if singing hurts.'], ['Free and paid', 'Lesson 1, the tuner, the voice checks and your progress are free. The rest needs a membership once your free time is over. Free time never turns into a payment by itself.'], ['Membership', 'A membership renews until you cancel. After you cancel, it stays open to the end of the time you paid for. Refunds follow the rules of the store where you paid.']]],
+};
+const legal = (k, back) => showSheet(`<h2 id="sh" tabindex="-1">${LEGAL[k][0]}</h2>${testNote('A draft for the test version.')}${LEGAL[k][1].map(([t, d]) => `<h3 class="wkh">${t}</h3><p class="read">${d}</p>`).join('')}${CONFIG.contact ? `<h3 class="wkh">Questions</h3><p class="read">${html(CONFIG.contact)}</p>` : ''}<button class="wide" data-do="b" style="margin-top:18px">Back</button>`, { b: back });
+
+// ---- only in the test version: jump to any moment in the life of a customer
+const TESTS = {
+  launch: ['Free launch, no end date', () => ({ launch: { on: true, until: null } })], ending: ['Free launch, ends in 10 days', () => ({ left: -20, launch: { on: true, until: isoDay(10) } })], trial: ['Free time, first day', () => ({ left: 14 })], three: ['Free time, 3 days left', () => ({ left: 3 })], last: ['Free time, last day', () => ({ left: 1 })], ended: ['Free time is over', () => ({ left: -1 })],
+  member: ['Member, yearly', () => ({ left: -30, sub: ['active', 200] })], renew: ['Member, renews in 5 days', () => ({ left: -30, sub: ['active', 5] })], leaving: ['Cancelled, 6 days left', () => ({ left: -30, sub: ['cancelled', 6] })], problem: ['Payment failed', () => ({ left: -30, sub: ['grace', 5] })],
+};
+const isoDay = (n) => { const d = new Date(Date.now() + n * DAY); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const situation = async (k) => { const x = TESTS[k][1](); Plan.test = { k, launch: x.launch || { on: false, until: null } }; Plan.joined = x.left === undefined ? Date.now() : Date.now() + (x.left - CONFIG.trialDays) * DAY + 60000; Plan.seen = { offer: Plan.seen.offer }; const sub = x.sub ? { plan: 'year', status: x.sub[0], until: Date.now() + x.sub[1] * DAY } : null; Plan.sub = sub; savePlan(); if (Me.now) await Server.setSub(Me.now, sub, Plan.joined); phonePlan(); };
+const tools = () => showSheet(`<h2 id="sh" tabindex="-1">Test tools</h2><p class="read">Choose a moment, and the app behaves as it would for that customer. Your own progress is not touched. These tools are only in the test version.</p><div class="stack">${Object.entries(TESTS).map(([k, [t]]) => `<button class="wide" data-do="set" data-k="${k}" aria-pressed="${(Plan.test?.k || 'launch') === k}">${t}</button>`).join('')}<button class="wide" data-do="sample">See Progress with sample numbers</button>${window.SadhanaPhone ? '<button class="wide" data-do="ping">Send a test reminder in 1 minute</button>' : ''}<p id="err" class="err" role="status"></p><button class="go" data-do="back">Back</button></div>`, {
+  set: async (b) => { await situation(b.dataset.k); $('sheet').close(); go2('today'); }, sample: () => { sample = makeSample(); $('sheet').close(); go2('progress'); },
+  ping: () => { askPhone(); window.SadhanaPhone.plan(JSON.stringify([...reminders(), { id: 99, at: Date.now() + 60000, title: 'Your free time ends in 3 days', text: 'A test reminder from Sadhana.' }])); $('err').textContent = 'Close the app now. The reminder comes in a minute or two.'; },
+});
