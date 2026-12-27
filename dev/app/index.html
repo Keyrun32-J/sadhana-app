@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="res"><head><meta charset="utf-8">
+<title>Sadhana test</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#1a2750">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sadhana">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="A 27-week beginner course in Hindustani singing, ten minutes a day, with a real harmonium and a voice tuner.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="deck.css"><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="account.css"><link rel="stylesheet" href="sizes.css">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1260x2736.png">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="open-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="open-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="open-640x1136.png">
+</head><body>
+<nav id="nav" aria-label="Pages"></nav><main id="home"></main>
+<dialog id="hi" aria-labelledby="hq"></dialog>
+<dialog id="sheet" aria-labelledby="sh"></dialog>
+<div id="les" role="dialog" aria-modal="true" aria-labelledby="h" hidden>
+ <div id="bar"><button id="x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="dots" aria-hidden="true"></div><button id="hurt">It hurts</button></div>
+ <div id="say"></div><div id="mid"></div>
+ <div id="deck" hidden><div id="lv" role="group" aria-label="Your voice now"></div><div id="over"><p id="nxt"></p><div id="see" role="group" aria-label="What to look at"></div></div><svg id="keys" role="img" aria-label="Harmonium. Touch a key to hear it"></svg><canvas id="fly" role="img" aria-label="The notes and your voice, high and low"></canvas>
+  <div id="seek"><span id="t0">0:00</span><input type="range" id="pos" min="0" max="1000" value="0" aria-label="Move through the lesson"><span id="t1">10:00</span></div>
+  <div id="trans"><button id="back" aria-label="Back"></button><button id="slow"></button><button id="pause" aria-label="Pause"></button><button id="rep1"></button><button id="skip" aria-label="Next part"></button></div></div>
+ <div id="foot"></div>
+</div>
+<script>for (const f of ['getItem', 'setItem', 'removeItem']) { const was = Storage.prototype[f]; Storage.prototype[f] = function (k, ...v) { return was.call(this, 'dev:' + k, ...v); }; } { const was = IDBFactory.prototype.open; IDBFactory.prototype.open = function (n, v) { return was.call(this, 'dev-' + n, v); }; }
+{ const n = +new URLSearchParams(location.search).get('day'); if (n > 0 && n <= 189) { let s = {}; try { s = JSON.parse(localStorage.getItem('fys-state')) || {}; } catch (e) {} const done = {}; for (let i = 1; i < n; i++) done[i] = Date.now() - 864e5 * (n - i); localStorage.setItem('fys-state', JSON.stringify({ ...s, v: 2, done, day: n, next: n, open: 0, step: 0, turn: 0, seen: 1, passed: true, last: Date.now() - 1e8 })); history.replaceState(null, '', './'); } }</script><script src="config.js"></script><script src="server.js"></script><script src="chat.js"></script><script src="phone.js"></script><script src="look.js"></script><script src="strings.js"></script><script src="pitch.js"></script><script src="days.js"></script><script src="course.js"></script><script src="lessons.js"></script><script src="app.js"></script><script src="practice.js"></script><script src="deck.js"></script><script src="fly.js"></script><script src="extras.js"></script><script src="intro.js"></script><script src="journey.js"></script><script src="flow.js"></script><script src="growth.js"></script><script src="account.js"></script><script src="pages.js"></script><script src="add.js"></script>
+<div style="position:fixed;left:0;top:50%;z-index:99;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 8px 8px 0;background:#ffc27a;color:#2b1a08;font:700 12px sans-serif;pointer-events:none">Test version</div></body></html>

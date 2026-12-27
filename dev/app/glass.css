@@ -1,0 +1,32 @@
+/* Liquid glass, on top of app.css and deck.css. Real blur and bending of what lies behind is used only where things scroll underneath: the menu and
+   the sheets. Everything else gets the light of glass (bright rim, soft inner shine) without blur, so a slow phone keeps its strength for the sound. */
+:root{--rim:inset 0 1px 0 #ffffff8c,inset 1px 0 0 #ffffff33,inset -1px 0 0 #ffffff1f,inset 0 -1px 0 #ffffff29;--deep:0 10px 26px -8px #060d2a8c;--shine:linear-gradient(160deg,#ffffff4d,#ffffff1a 38%,#ffffff0f 62%,#ffffff2e)}
+/* the menu: one dock of glass along the bottom, with five round buttons like the ones in a lesson. The chosen one is the apricot light */
+#nav{inset:auto 0 0;transform:none;width:auto;max-width:none;margin:0;padding:10px max(8px,calc(50% - 220px)) calc(10px + env(safe-area-inset-bottom));gap:0;border:0;border-radius:30px 30px 0 0;background:linear-gradient(#ffffff2b,#ffffff0a 45%),#121d47f2;box-shadow:inset 0 1px 0 #ffffff80,0 -14px 34px #060d2a73}
+@supports(backdrop-filter:blur(1px)){#nav{background:linear-gradient(#ffffff2e,#ffffff0a 45%),#121d47d9;backdrop-filter:blur(22px) saturate(1.7)}}
+#nav button{min-height:70px;padding:0;gap:5px;align-content:center;border-radius:20px;background:none!important;box-shadow:none;color:#dfe6fa;font-size:13px;font-weight:600}
+#nav svg{box-sizing:border-box;width:46px;height:46px;padding:11px;border-radius:50%;background:var(--shine),#ffffff14;box-shadow:var(--rim);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#nav [aria-current]{color:#fff;font-weight:700}#nav [aria-current] svg{color:var(--sunt);background:radial-gradient(90% 70% at 50% 8%,#fff,#ffd9a6 38%,#ffc27a 70%,#f2a071);box-shadow:inset 0 0 0 1px #ffffffb3,0 6px 18px -4px #ffc27a99}#nav button:active svg{transform:scale(.88)}
+/* buttons */
+button:not(.aura){box-shadow:var(--rim)}button.text,.days button:not([aria-current]),.path button:not([aria-current]),.len button,#trans button,.lines button{box-shadow:none}
+.chip,.tabs button:not([aria-pressed=true]),.wide,.row>button:not([aria-pressed=true]),#bar button,.ways button,.lines button,#opts button{background:var(--shine),#ffffff14!important}
+.lines button,.days [aria-current],.path [aria-current]{box-shadow:var(--rim)}
+.go{position:relative;background:linear-gradient(170deg,#d9f3ff,#9adcff 45%,#74c4f5)!important;color:var(--actt)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px #2f8fe066,0 12px 26px -10px #060d2ab3}
+button[aria-pressed=true]:not(.aura){box-shadow:inset 0 1px 0 #fff,0 6px 16px -8px #060d2a99}
+/* cards */
+.hero,.tile,.steps li,.songs button,.you>button,.grid button,#tn,.facts li,.len{box-shadow:var(--rim),var(--deep)}
+.tile:not(.aura),.steps li,.facts li,.len{background:var(--shine),#ffffff12}.steps .n{box-shadow:var(--rim),inset 0 0 0 2px var(--sun)}
+.aura{position:relative;background:linear-gradient(155deg,#ffffff45,#fff0 30%,#fff0 72%,#ffffff24),radial-gradient(75% 55% at 8% 4%,var(--p1),transparent),radial-gradient(75% 60% at 100% 22%,var(--p2),transparent),radial-gradient(95% 65% at 62% 104%,var(--p3),transparent),color-mix(in srgb,var(--p0) 62%,transparent)}
+.path b.aura,.nts .aura{box-shadow:var(--rim)}.play{box-shadow:inset 0 1px 0 #fff,0 6px 16px -6px #060d2a99}
+/* the sheet */
+dialog{border:0;box-shadow:inset 0 1px 0 #ffffff8c,0 -18px 50px #060d2a80;background:linear-gradient(170deg,#ffffff24,#fff0 30%),#1a2750f5}
+@supports(backdrop-filter:blur(1px)){dialog{background:linear-gradient(170deg,#ffffff2e,#ffffff08 30%),#1a2750cf;backdrop-filter:blur(26px) saturate(1.6)}}dialog::backdrop{background:#0a143080}
+/* a lesson */
+#les #cue:not(:empty){box-shadow:var(--rim)}#les #lane,#mid #vl{background:linear-gradient(165deg,#ffffff24,#fff0 34%,#fff0 74%,#ffffff14),#16224ab8;border:0;box-shadow:var(--rim),var(--deep)}
+#trans button:not(#pause) svg{background:var(--shine),#ffffff14;box-shadow:none;border:1px solid #ffffff59;border-bottom-color:#ffffff24}#trans #pause{position:relative}#trans #pause svg{background:radial-gradient(90% 70% at 50% 8%,#fff,#ffd9a6 38%,#ffc27a 70%,#f2a071);border:1px solid #ffffffb3;border-radius:50%}
+#trans #skip.go{background:none!important;box-shadow:none;color:#fff!important}.waits #trans #skip.go{background:linear-gradient(170deg,#d9f3ff,#9adcff 45%,#74c4f5)!important;color:var(--actt)!important}
+input[type=range]::-webkit-slider-thumb{background:radial-gradient(circle at 40% 25%,#fff,#ffd9a6 45%,#ffc27a)}input[type=range]::-webkit-slider-runnable-track{box-shadow:inset 0 1px 2px #060d2a80}
+#keys,.art{filter:drop-shadow(0 8px 14px #060d2a59)}
+@media(prefers-reduced-transparency:reduce){#nav{background:#1a2750;backdrop-filter:none}dialog{background:var(--bg);backdrop-filter:none}}
+/* the menu is covered during a lesson: do not draw its glass then */
+body:has(#les:not([hidden])) #nav{visibility:hidden}

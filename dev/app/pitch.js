@@ -1,0 +1,8 @@
+// Pitch detection, taken unchanged from the riyaz app: McLeod method through an FFT.
+const FN=4096,Fc=new Float32Array(FN/2),Fs=new Float32Array(FN/2),Fr=new Float32Array(FN),Fi=new Float32Array(FN),Fb=new Uint16Array(FN);for(let i=0;i<FN/2;i++){Fc[i]=Math.cos(2*Math.PI*i/FN);Fs[i]=Math.sin(2*Math.PI*i/FN)}for(let i=0;i<FN;i++){let r=0;for(let b=0;b<12;b++)if(i>>b&1)r|=1<<11-b;Fb[i]=r}
+const fft=()=>{for(let i=0;i<FN;i++){const j=Fb[i];if(j>i){let a=Fr[i];Fr[i]=Fr[j];Fr[j]=a;a=Fi[i];Fi[i]=Fi[j];Fi[j]=a}}for(let n=2;n<=FN;n*=2){const h=n/2,q=FN/n;for(let i=0;i<FN;i+=n)for(let k=0;k<h;k++){const c=Fc[k*q],d=Fs[k*q],a=i+k,b=a+h,x=Fr[b]*c+Fi[b]*d,y=Fi[b]*c-Fr[b]*d;Fr[b]=Fr[a]-x;Fi[b]=Fi[a]-y;Fr[a]+=x;Fi[a]+=y}}};
+let loud=0;const pitch=(x,sr,last=0)=>{const n=x.length;let e=0,mean=0;for(let i=0;i<n;i++)mean+=x[i];mean/=n;Fr.fill(0);Fi.fill(0);for(let i=0;i<n;i++){const v=x[i]-mean;Fr[i]=v;e+=v*v}loud=Math.sqrt(e/n);if(loud<.0007)return null;let m=2*e;const sq=new Float32Array(n);for(let i=0;i<n;i++)sq[i]=Fr[i]*Fr[i];
+ fft();for(let i=0;i<FN;i++){Fr[i]=Fr[i]*Fr[i]+Fi[i]*Fi[i];Fi[i]=0}fft();const a=Math.floor(sr/1100),b=Math.min(Math.floor(sr/65),n>>1),d=sq,K=[];let mx=0;for(let k=0;k<=b+1;k++){if(k)m-=sqAt(x,mean,k-1)+sqAt(x,mean,n-k);d[k]=m>0?2*Fr[k]/FN/m:0}
+ for(let k=a+1;k<=b;k++)if(d[k]>.5&&d[k]>=d[k-1]&&d[k]>d[k+1]){K.push(k);if(d[k]>mx)mx=d[k]}if(mx<(last?.7:.8))return null;
+ let k=last&&K.find(k=>d[k]>.86*mx&&Math.abs(12*Math.log2(sr/k/last))<1.5)||K.find(k=>d[k]>.92*mx);const q=d[k-1]-2*d[k]+d[k+1];return sr/(k+(q?.5*(d[k-1]-d[k+1])/q:0))};const sqAt=(x,mean,i)=>(x[i]-mean)**2;
+const half=d=>{const o=new Float32Array(d.length>>1);for(let i=0;i<o.length;i++)o[i]=(d[2*i]+d[2*i+1])/2;return o};
