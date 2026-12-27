@@ -19,4 +19,11 @@
     if (iphone) { e.preventDefault(); show('Only for Android, for now', 'Sadhana does not have an iPhone version yet. If you have an Android phone too, open this page there.'); return; }
     if (inside && android) { e.preventDefault(); show('Open this page in Chrome first', 'Apps cannot always be downloaded from inside Instagram or Facebook. Tap the button, then tap Download again. If nothing opens, tap the three dots at the top right and choose to open the page in your browser.', chrome); }
   });
+
+  // the chat. #chat in the address opens it at once
+  const talk = $('talk'), dot = document.querySelector('#bub i');
+  const chat = () => { if (!talk.open) talk.showModal(); Chat.open($('tb'), 'website'); dot.hidden = true; $('bub').removeAttribute('aria-label'); $('tt').focus(); };
+  for (const b of document.querySelectorAll('[data-chat]')) b.onclick = chat;
+  $('tx').onclick = () => talk.close(); talk.onclick = (e) => { if (e.target === talk) talk.close(); };
+  if (location.hash === '#chat') chat(); else if (Chat.used()) Chat.load().then((n) => { dot.hidden = !n; if (n) $('bub').setAttribute('aria-label', 'Chat, we have answered you'); }).catch(() => {});
 }
