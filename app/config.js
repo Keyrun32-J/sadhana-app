@@ -12,6 +12,6 @@ const CONFIG = {
   },
   accounts: false, // real sign-up is hidden until a mail service sends the codes. The live server switches it on for all phones: settings.accounts_on
   site: 'https://sadhanaapp.in/', // where the Android app is downloaded, and where a newer one is found
-  contact: '', // support address, needed before launch
+  contact: 'support@sadhanaapp.in', // support address, needed before launch
   manage: 'https://play.google.com/store/account/subscriptions', // where a real membership is cancelled
 };
