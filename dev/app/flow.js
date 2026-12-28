@@ -26,10 +26,10 @@ const flowParts = (raag) => {
       { t: 'Aakaar', say: 'Aaroh and avroh, all on aa.', w: 1, cue: 'Sing along on aa', how: 'aa', turns: [[[up, down], .85]] }, { t: 'Alankar', say: 'Patterns of notes. Slowly first, then quicker.', w: 2.4, turns: L.flatMap((x) => [[x, 1], [x, .8]]), round: 1 },
       { t: 'Cool down', say: 'Hum softly. Let the voice rest on Sa.', w: .4, cue: 'Hum along', home: 1 }];
   }
-  const r = RAAG[raag], up = cutLine(r.aroh), down = cutLine(r.avaroh), runs = r.taan.flatMap(cutLine);
-  return [sa, { t: 'Hold each note', say: `The notes of ${r.n}, up to high Sa and back.`, w: 2.5, turns: [[there([...r.set.split(' '), "S'"], 5), 1]], full: 1 }, { t: 'Aaroh, going up', say: `The way up in ${r.n}.`, w: .8, turns: [[up, 1]], full: 1 }, { t: 'Avroh, coming down', say: `The way down in ${r.n}.`, w: .8, turns: [[down, 1]], full: 1 },
+  const r = raagOf(raag), up = cutLine(r.aroh), down = cutLine(r.avaroh), runs = r.taan ? r.taan.flatMap(cutLine) : [];
+  return [sa, { t: 'Hold each note', say: `The notes of ${r.n}, up to high Sa and back.`, w: 2.5, turns: [[there([...(r.hold || r.set).split(' '), "S'"], 5), 1]], full: 1 }, { t: 'Aaroh, going up', say: `The way up in ${r.n}.`, w: .8, turns: [[up, 1]], full: 1 }, { t: 'Avroh, coming down', say: `The way down in ${r.n}.`, w: .8, turns: [[down, 1]], full: 1 },
     { t: 'Aaroh and avroh', say: 'Up and down, a little quicker.', w: .8, turns: [[[...up, ...down], .85]] }, { t: 'Alaap', say: `Slow phrases. ${r.n} rests on ${r.home}.`, w: 2.6, turns: [[[...r.ph.flatMap(cutPhrase), ...r.pakad.flatMap(cutLine)], .75]] },
-    { t: 'The song', say: SONGS.find((x) => x.k === raag).t, w: 2.2, how: 'words', turns: [[[0, 1, 2, 3].flatMap((i) => halfSong(r, i)), .8]] }, ...(reached() >= 169 ? [{ t: 'Quick runs', say: 'Light, never loud.', w: 1.4, turns: [[runs, 1], [runs, .85]] }] : []), { t: 'Come home to Sa', say: 'Softer now. Let the voice rest on Sa.', w: .4, home: 1 }];
+    ...(r.song ? [{ t: 'The song', say: SONGS.find((x) => x.k === raag).t, w: 2.2, how: 'words', turns: [[[0, 1, 2, 3].flatMap((i) => halfSong(r, i)), .8]] }] : []), ...(r.taan && reached() >= 169 ? [{ t: 'Quick runs', say: 'Light, never loud.', w: 1.4, turns: [[runs, 1], [runs, .85]] }] : []), { t: 'Come home to Sa', say: 'Softer now. Let the voice rest on Sa.', w: .4, home: 1 }];
 };
 // the whole sitting, line by line, each line twice: hear = to be heard, then to be sung. at: when it begins, len: how long it is, rest: until the next one begins.
 // one note alone is one long sound: hold = how long it goes on after the five seconds, while the learner joins it
@@ -49,7 +49,7 @@ const flowPlan = (min, slow = S.slow, raag) => {
   });
   return { items, secs, all: at };
 };
-const flowStep = (min, raag) => ({ k: 'flow', m: min, raag, h: raag ? 'Raag ' + RAAG[raag].n : 'Warm up', say: 'Hear the note, then sing along.' });
+const flowStep = (min, raag) => ({ k: 'flow', m: min, raag, h: raag ? 'Raag ' + raagOf(raag).n : 'Warm up', say: 'Hear the note, then sing along.' });
 const doFlow = (min, raag) => practise(knowsSa() ? [flowStep(min, raag)] : [{ ...DAYS[0].s[1], m: 1 }, { ...DAYS[0].s[2], m: 1 }, flowStep(min - 2, raag)], min);
 
 // one line of the harmonium as one recording, with a little room in front

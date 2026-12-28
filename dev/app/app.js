@@ -200,7 +200,7 @@ document.addEventListener('click', (e) => {
 // Screens where the voice is the big picture (voice() above) have it there instead. With a note to match it shows the distance from that note, otherwise from the nearest one
 const me = { l: null, c: 0, k: null, at: -9, said: 0, show: false };
 const meDress = (k) => {
-  const e = $('lv'), no = ['pick', 'raag', 'play'].includes(k); me.show = !no; e.hidden = no; if (no) return; me.l = { ...trace(), band: 50, z: 110, abs: k === 'speak' }; me.k = null; me.at = -9; me.want = null; me.till = 0; e.classList.toggle('off', !mic);
+  const e = $('lv'), no = ['pick', 'raag', 'play'].includes(k) || cur?.opts?.length > 7; me.show = !no; e.hidden = no; if (no) return; me.l = { ...trace(), band: 50, z: 110, abs: k === 'speak' }; me.k = null; me.at = -9; me.want = null; me.till = 0; e.classList.toggle('off', !mic);
   if (!mic) { e.innerHTML = `<button id="mm">${icon('mic')}<span>Turn on the microphone to see your voice</span></button>`; $('mm').onclick = async () => { S.mic = 1; S.asked = Date.now(); save(); if (await micOn()) paint(); else { S.mic = 0; save(); tip(NOMIC); } }; return; }
   e.innerHTML = `<canvas id="${lined() ? 'ml' : 'mc'}" aria-hidden="true"></canvas><p id="lvt"><b></b><small></small></p>${pvHtml(lined())}`; me.said = 0;
 };

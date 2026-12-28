@@ -18,7 +18,11 @@ const TAAL = {
   Dadra: { n: 6, v: [3, 3], b: ['Dha', 'Dhin', 'Na', 'Dha', 'Tu', 'Na'], clap: [0], wave: 3, bt: .62 },
   Keherwa: { n: 8, v: [4, 4], b: ['Dha', 'Ge', 'Na', 'Tin', 'Na', 'Ka', 'Dhin', 'Na'], clap: [0], wave: 4, bt: .6 },
   Teentaal: { n: 16, v: [4, 4, 4, 4], b: ['Dha', 'Dhin', 'Dhin', 'Dha', 'Dha', 'Dhin', 'Dhin', 'Dha', 'Dha', 'Tin', 'Tin', 'Ta', 'Ta', 'Dhin', 'Dhin', 'Dha'], clap: [0, 4, 12], wave: 8, bt: .68 },
+  Rupak: { n: 7, v: [3, 2, 2], b: ['Tin', 'Tin', 'Na', 'Dhin', 'Na', 'Dhin', 'Na'], clap: [3, 5], wave: 0, bt: .62 },
+  Jhaptaal: { n: 10, v: [2, 3, 2, 3], b: ['Dhin', 'Na', 'Dhin', 'Dhin', 'Na', 'Tin', 'Na', 'Dhin', 'Dhin', 'Na'], clap: [0, 2, 7], wave: 5, bt: .62 },
+  Ektaal: { n: 12, v: [2, 2, 2, 2, 2, 2], b: ['Dhin', 'Dhin', 'DhaGe', 'TiRaKiTa', 'Tu', 'Na', 'Ka', 'Ta', 'DhaGe', 'TiRaKiTa', 'Dhin', 'Na'], clap: [0, 4, 8, 10], wave: [2, 6], bt: .72 }, // two waves
 };
+const waves = (t) => [].concat(t.wave), and_ = (l) => l.map((x) => x + 1).join(', ').replace(/, (\d+)$/, ' and $1'), clapSay = (name) => `Clap on ${and_(TAAL[name].clap)}. Wave on ${and_(waves(TAAL[name]))}.`;
 // ---- the six patterns
 const PAT = {
   threes: { t: 'Three by three', taal: 'Dadra', up: ['S R G / R G M', 'G M P / M P D', 'P D N / D N S\''], dn: ['S\' N D / N D P', 'D P M / P M G', 'M G R / G R S'] },

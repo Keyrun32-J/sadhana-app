@@ -21,7 +21,8 @@ const hit = (bol, T, v = 1) => { v *= vol('d'); struck++; for (const k of BOL[bo
   if (was && was.at < t && was.at + 3 > t && playing.includes(was.pair)) was.pair[1].gain.setTargetAtTime(0, t, .025);
   n.buffer = sb; if (!big) n.playbackRate.value = 2 ** ((sa + .9) / 12); g.gain.value = v * FORCE[k] * (.94 + Math.random() * .08); n.connect(g).connect(main()); n.start(t, i * 3 + .1, 2.8); const pair = [n, g]; playing.push(pair); skin[big] = { at: t, pair };
 } };
-const tabla = (name, T, beats, bt, from = 0, v = 1) => { const t = TAAL[name]; for (let i = 0; i < beats; i++) { const b = (from + i) % t.n; hit(t.b[b], T + i * bt, v * (b === 0 ? 1 : .8)); } };
+const SPLIT = { DhaGe: ['Dha', 'Ge'], TiRaKiTa: ['Ta', 'Ka', 'Ta', 'Ka'] }; // several strokes inside one beat
+const tabla = (name, T, beats, bt, from = 0, v = 1) => { const t = TAAL[name]; for (let i = 0; i < beats; i++) { const b = (from + i) % t.n, s = SPLIT[t.b[b]] || [t.b[b]]; s.forEach((x, j) => hit(x, T + (i + j / s.length) * bt, v * (b === 0 ? 1 : .8) * (s.length > 2 ? .75 : 1))); } };
 // a line on the harmonium, legato: the next reed opens while the last one closes, and the bellows never stop. A note that is struck again only dips
 const notesOf = (L, bt, v, from, put) => L.n.forEach((n, i) => {
   const prev = L.n[i - 1], next = L.n[i + 1], T = (m) => m.at * bt / SPEED - from, len = (m) => m.b * bt / SPEED, x = (p, q) => clamp(Math.min(len(p), len(q)) * .4, .04, .1), again = (p, q) => p && q && p.s === q.s;
@@ -206,9 +207,9 @@ Object.assign(STEP, {
     await warm(); await drums(); drone(true); T = clk() + .4 - S.turn * cyc; tabla(q.taal, T + S.turn * cyc, t.n, bt);
     picture = () => {
       const c = pen('wheel'); if (!c) return; const [g, w, h] = c, R = Math.min(w, h) / 2 - 22, cx = w / 2, cy = h / 2, b = Math.floor((ear() - T) / bt), now = b < 0 ? -1 : b % t.n;
-      for (let i = 0; i < t.n; i++) { const a = i / t.n * 2 * Math.PI - Math.PI / 2, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), clap = t.clap.includes(i), wave = i === t.wave, on = i === now, r = clap || wave ? 17 : 11;
+      for (let i = 0; i < t.n; i++) { const a = i / t.n * 2 * Math.PI - Math.PI / 2, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), clap = t.clap.includes(i), wave = waves(t).includes(i), on = i === now, r = clap || wave ? 17 : 11;
         g.beginPath(); g.arc(x, y, r + (on ? 3 : 0), 0, 7); g.fillStyle = on ? SUN : clap ? SUN + '40' : '#ffffff1f'; g.fill(); g.lineWidth = clap ? 2.5 : 1.5; g.setLineDash(wave ? [4, 5] : []); g.strokeStyle = clap || wave ? SUN : INK + '80'; g.stroke(); g.setLineDash([]); g.fillStyle = on ? '#2b1a08' : INK; g.font = `600 15px ${FONT}`; g.fillText(i + 1, x, y + 5); }
-      g.fillStyle = INK; g.font = `500 44px ${FONT}`; g.fillText(now < 0 ? '' : t.b[now], cx, cy + 8); g.fillStyle = SOFT; g.font = `500 16px ${FONT}`; g.fillText(now < 0 ? 'Ready' : t.clap.includes(now) ? 'Clap' : now === t.wave ? 'Wave' : '', cx, cy + 36);
+      g.fillStyle = INK; g.font = `500 ${now >= 0 && t.b[now].length > 5 ? 30 : 44}px ${FONT}`; g.fillText(now < 0 ? '' : t.b[now], cx, cy + 8); g.fillStyle = SOFT; g.font = `500 16px ${FONT}`; g.fillText(now < 0 ? 'Ready' : t.clap.includes(now) ? 'Clap' : waves(t).includes(now) ? 'Wave' : '', cx, cy + 36);
     };
     if ($('tap')) { const on = () => { taps.push(ear() - .03); $('tap').classList.add('hit'); setTimeout(() => $('tap')?.classList.remove('hit'), 90); }; $('tap').onpointerdown = on; $('tap').onclick = (e) => { if (e.detail === 0) on(); }; }
     for (; S.turn < n; S.turn++) {
@@ -219,13 +220,13 @@ Object.assign(STEP, {
     $('turns').textContent = ''; cue(all && good / all > .7 ? 'You kept the beat.' : 'You stayed with the cycle.', 'ok'); ready();
   },
   async quiz(q) {
-    const label = { raag: (o) => RAAG[o].n, note: (o) => NAME[o] }[q.kind] || ((o) => o), t0 = { v: 0 }, other = ['G M P D N D P:2', 'P M G R S:2', "P D N S' N D P:2", 'S R G M P:2'], pickOf = (a) => a[Math.floor(Math.random() * a.length)];
-    $('mid').innerHTML = `${strings('play')}${status}<div class="row${q.kind === 'taal' ? ' beat' : ''}" id="opts">${q.opts.map((o, i) => `<button data-i="${i}" disabled>${label(o)}</button>`).join('')}</div><button class="text" id="rep">Hear it again</button>`;
+    const label = { raag: (o) => raagOf(o).n, note: (o) => (q.opts.length > 7 ? cap(o) : NAME[o]) }[q.kind] || ((o) => o), t0 = { v: 0 }, other = ['G M P D N D P:2', 'P M G R S:2', "P D N S' N D P:2", 'S R G M P:2'], pickOf = (a) => a[Math.floor(Math.random() * a.length)];
+    $('mid').innerHTML = `${strings('play')}${status}<div class="row${q.kind === 'taal' ? ' beat' : ''}${q.opts.length > 5 && (q.opts.length > 7 || q.kind === 'taal') ? ' many' : q.kind === 'raag' && q.opts.length > 3 ? ' pair' : ''}" id="opts">${q.opts.map((o, i) => `<button data-i="${i}" disabled>${label(o)}</button>`).join('')}</div><button class="text" id="rep">Hear it again</button>`;
     await warm(); if (q.kind === 'taal') await drums(); drone(true); t0.v = clk(); let answer = null, last = -1, right = 0, asked = 0; const B = [...$('opts').children], free = (x) => B.forEach((b) => { b.disabled = !x; });
     $('opts').onclick = (e) => { const b = e.target.closest('button'); if (b) answer?.(+b.dataset.i); }; $('rep').onclick = () => answer?.(-1);
     while (asked < 4 || clk() - t0.v < q.m * 60 - 8 && asked < 14) {
       let i; do i = Math.floor(Math.random() * q.opts.length); while (i === last && Math.random() < .7); last = i; const o = q.opts[i];
-      const L = q.kind !== 'taal' && line_(q.kind === 'note' ? `S:2 ${o === 'S' && Math.random() < .5 ? "S'" : o}:2.6` : q.kind === 'pair' ? q.lines[i] : q.kind === 'raag' ? pickOf([RAAG[o].aroh, RAAG[o].avaroh, RAAG[o].song[0]]) : i === 0 ? pickOf([...RAAG.bhupali.pakad, RAAG.bhupali.aroh, RAAG.bhupali.avaroh]) : pickOf(other)), bt = q.kind === 'note' ? .55 : q.kind === 'pair' ? .8 : .5;
+      const L = q.kind !== 'taal' && line_(q.kind === 'note' ? `S:2 ${o === 'S' && Math.random() < .5 ? "S'" : o}:2.6` : q.kind === 'pair' ? q.lines[i] : q.kind === 'raag' ? pickOf([raagOf(o).aroh, raagOf(o).avaroh, RAAG[o] ? RAAG[o].song[0] : raagOf(o).pakad[0]]) : i === 0 ? pickOf([...RAAG.bhupali.pakad, RAAG.bhupali.aroh, RAAG.bhupali.avaroh]) : pickOf(other)), bt = q.kind === 'note' ? .55 : q.kind === 'pair' ? .8 : .5;
       const hear = async () => { quiet(playing); free(false); cue('Listen', 'q'); if (q.kind === 'taal') { const t = TAAL[o], n = Math.max(t.n, 16 - 16 % t.n), T = clk() + .3; tabla(o, T, n, t.bt); for (let b = 0; b < n; b++) { await till(T + b * t.bt); amp = b % t.n ? .45 : .95; } await till(T + n * t.bt); amp = .1; return; } await bake(L, bt); const T = clk() + .15; harm(L, T, bt, .8); amp = .8; for (const n of L.n) { await till(T + n.at * bt); ampK = n.s; } await till(T + L.beats * bt + .1); amp = .1; };
       let a = -1; tip(''); while (a < 0) { await hear(); cue(q.kind === 'note' ? 'Which note was it?' : 'Which one was it?'); free(true); const me = run; a = await new Promise((ok) => { answer = ok; }); if (me !== run) throw 'left'; }
       answer = null; free(false); asked++; keepEar(a === i); if (a === i) { right++; cue(`Yes, ${label(o)}.`, 'ok'); await wait(1.3); } else { cue(`It was ${label(o)}. Listen again.`, 'q'); await wait(1); await hear(); await wait(.5); } $('turns').textContent = `${right} of ${asked}`;

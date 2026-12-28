@@ -7,7 +7,7 @@ ICON.rep = '<path d="M4 11V9.500a3 3 0 0 1 3-3h12M16 3l3.500 3.500L16 10M20 13v1
 const playIcon = (on) => { const b = $('pause'); if (on) delete b.dataset.on; else b.dataset.on = 1; b.innerHTML = icon(on ? 'pause' : 'play') + `<span>${on ? 'Pause' : 'Play'}</span>`; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
 
 // ---- keys
-const LOWEST = -3, HIGHEST = 16, UNDER = [1, 3, 8, 10], NOKEYS = ['rec', 'play', 'pick', 'raag', 'choose', 'speak', 'breathe', 'taal', 'hold'];
+const LOWEST = -3, HIGHEST = 16, UNDER = [1, 3, 8, 10], NOKEYS = ['rec', 'play', 'pick', 'raag', 'choose', 'speak', 'breathe', 'taal', 'hold', 'write'];
 let lit = null, sang = null;
 const black = (s) => [1, 3, 6, 8, 10].includes(((s + S.sa + 2) % 12 + 12) % 12);
 const drawKeys = () => {
@@ -63,7 +63,7 @@ const startAt = (n) => { if (into) { S.turn = cur?.k === 'gate' ? 0 : Math.floor
 
 // ---- which buttons this part has
 const dress = () => {
-  mins = plan(); at_ = null; since = 0; const k = cur?.k, line = k === 'phrase', bare = NOKEYS.includes(k) || cur?.kind === 'taal'; $('t1').textContent = mmss(mins.reduce((a, b) => a + b, 0)); for (const id of ['keys', 'fly']) $(id).toggleAttribute('hidden', bare); $('see').hidden = bare; seeing(); $('deck').dataset.k = k; meDress(k);
+  mins = plan(); at_ = null; since = 0; const k = cur?.k, line = k === 'phrase', bare = NOKEYS.includes(k) || cur?.kind === 'taal' || cur?.opts?.length > 7; $('t1').textContent = mmss(mins.reduce((a, b) => a + b, 0)); for (const id of ['keys', 'fly']) $(id).toggleAttribute('hidden', bare); $('see').hidden = bare; seeing(); $('deck').dataset.k = k; meDress(k);
   $('pause').disabled = ['rec', 'play', 'pick', 'raag', 'choose'].includes(k); $('pos').disabled = false; $('skip').classList.remove('go'); $('deck').classList.toggle('waits', WAITS.includes(k)); $('slow').disabled = !['phrase', 'gate', 'taal', 'flow'].includes(k); $('rep1').disabled = !line; $('slow').setAttribute('aria-pressed', !!S.slow); $('rep1').setAttribute('aria-pressed', rep); drawKeys();
 };
 $('slow').onclick = () => { S.slow = S.slow ? 0 : 1; $('slow').setAttribute('aria-pressed', !!S.slow); save(); if (!$('pause').dataset.on) redo(); };
