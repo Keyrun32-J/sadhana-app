@@ -1,3 +1,19 @@
+// The visitor counter: sadhanaapp.in only, no cookies and nothing kept on the phone. The server side is app/server/visits.sql; KJ sees the numbers on customers/index.html.
+// Where people came from: ?from=... in a posted link (instagram, whatsapp, ...), else the app or site they came from. privacy.html has the button that sets no-count.
+const Count = (() => {
+  const q = new URLSearchParams(location.search), ref = document.referrer, ua = navigator.userAgent;
+  const host = (() => { try { return new URL(ref).hostname.replace(/^(www|m|l|lm|out)\./, ''); } catch (e) { return ''; } })(), inside = host === location.hostname.replace(/^www\./, '');
+  const known = [[/instagram|threads/, 'instagram'], [/facebook|messenger|fb\.|katana/, 'facebook'], [/whatsapp|wa\.me/, 'whatsapp'], [/youtu/, 'youtube'], [/google/, 'google'], [/telegram|t\.me/, 'telegram']];
+  const app = /Instagram|Threads|Barcelona/i.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB|Messenger/i.test(ua) ? 'facebook' : '';
+  const source = (q.get('from') || q.get('utm_source') || app || known.find(([r]) => r.test(host))?.[1] || (inside ? '' : host) || 'direct').toLowerCase().slice(0, 40), again = q.has('again');
+  let off = navigator.globalPrivacyControl === true || !/(^|\.)sadhanaapp\.in$/.test(location.hostname); try { off ||= !!localStorage.getItem('no-count'); } catch (e) {}
+  const count = (kind) => { if (!off) fetch(`${CONFIG.server.url}/rest/v1/rpc/site_count`, { method: 'POST', keepalive: true, headers: { apikey: CONFIG.server.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_kind: kind, p_source: source, p_test: location.pathname.startsWith('/dev/') }) }).catch(() => {}); };
+  // again = sent on to Chrome from inside Instagram or Facebook, so already counted there
+  if (!again && !inside) count('view');
+  if (['from', 'utm_source', 'again'].some((k) => q.has(k))) { for (const k of ['from', 'utm_source', 'again']) q.delete(k); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); } // so that a shared address does not carry them on
+  return { count, source };
+})();
+
 // The download button. Instagram and Facebook open links in a small browser of their own, which often cannot save an app,
 // so from there the page is first opened in Chrome. An iPhone is told that there is no version for it yet.
 {
@@ -14,10 +30,11 @@
   $('help').onclick = (e) => { if (e.target === $('help')) hide(); };
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('help').hidden) hide(); });
   const page = location.host + location.pathname;
-  const chrome = `intent://${page}#Intent;scheme=https;package=com.android.chrome;end`;
+  const chrome = `intent://${page}?from=${encodeURIComponent(Count.source)}&again=1#Intent;scheme=https;package=com.android.chrome;end`;
   for (const b of document.querySelectorAll('[data-get]')) b.addEventListener('click', (e) => {
-    if (iphone) { e.preventDefault(); show('Only for Android, for now', 'Sadhana does not have an iPhone version yet. If you have an Android phone too, open this page there.'); return; }
-    if (inside && android) { e.preventDefault(); show('Open this page in Chrome first', 'Apps cannot always be downloaded from inside Instagram or Facebook. Tap the button, then tap Download again. If nothing opens, tap the three dots at the top right and choose to open the page in your browser.', chrome); }
+    if (iphone) { e.preventDefault(); Count.count('iphone'); show('Only for Android, for now', 'Sadhana does not have an iPhone version yet. If you have an Android phone too, open this page there.'); return; }
+    if (inside && android) { e.preventDefault(); Count.count('inside'); show('Open this page in Chrome first', 'Apps cannot always be downloaded from inside Instagram or Facebook. Tap the button, then tap Download again. If nothing opens, tap the three dots at the top right and choose to open the page in your browser.', chrome); return; }
+    Count.count('get');
   });
 
   // the chat. #chat in the address opens it at once
