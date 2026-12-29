@@ -1036,6 +1036,22 @@ Manage|सदस्यता देखें|सदस्यत्व पाह�
 We have answered you|हमने आपको जवाब दिया है|आम्ही तुम्हाला उत्तर दिले आहे
 Your message to Sadhana has an answer.|साधना को भेजे आपके संदेश का जवाब आया है।|साधनाला पाठवलेल्या तुमच्या संदेशाचे उत्तर आले आहे.
 Read it|पढ़ें|वाचा
+Updating Sadhana|साधना अपडेट हो रही है|साधना अपडेट होत आहे
+Getting the new version|नया संस्करण आ रहा है|नवी आवृत्ती येत आहे
+Sadhana is up to date. Tap to open it.|साधना अपडेट हो गई है। खोलने के लिए टैप करें।|साधना अपडेट झाली आहे. उघडण्यासाठी टॅप करा.
+Updates by themselves|अपने आप अपडेट|आपोआप अपडेट
+Android asks you once. Turn on the switch for Sadhana on the next screen, then come back. If the app closes, open it again.|एंड्रॉइड एक बार पूछता है। अगली स्क्रीन पर साधना का स्विच चालू करें, फिर वापस आएं। ऐप बंद हो जाए तो उसे फिर खोलें।|अँड्रॉइड एकदाच विचारतो. पुढच्या स्क्रीनवर साधनाचा स्विच चालू करा, मग परत या. अ‍ॅप बंद झाले तर ते पुन्हा उघडा.
+Continue|आगे बढ़ें|पुढे चला
+Sadhana closes for a moment to install it. Then open it again.|इंस्टॉल करने के लिए साधना थोड़ी देर को बंद होगी। फिर उसे दोबारा खोलें।|इन्स्टॉल करण्यासाठी साधना थोडा वेळ बंद होईल. मग ती पुन्हा उघडा.
+That did not work. You can also get it from our website.|यह नहीं हो सका। आप इसे हमारी वेबसाइट से भी ले सकते हैं।|हे झाले नाही. तुम्ही ते आमच्या वेबसाइटवरूनही घेऊ शकता.
+Open the website|वेबसाइट खोलें|वेबसाइट उघडा
+It is installed right here. Your progress stays.|यह यहीं इंस्टॉल होता है। आपकी प्रगति बनी रहेगी।|ते इथेच इन्स्टॉल होते. तुमची प्रगती कायम राहील.
+Update|अपडेट करें|अपडेट करा
+Let Sadhana update by itself|साधना को अपने आप अपडेट होने दें|साधनाला आपोआप अपडेट होऊ द्या
+You allow it once. Your progress always stays.|आप एक बार अनुमति देते हैं। आपकी प्रगति हमेशा बनी रहती है।|तुम्ही एकदाच परवानगी देता. तुमची प्रगती नेहमी कायम राहते.
+Allow|अनुमति दें|परवानगी द्या
+Please update Sadhana|कृपया साधना अपडेट करें|कृपया साधना अपडेट करा
+This version no longer works as it should. The update takes about a minute, and your progress stays.|यह संस्करण अब ठीक से काम नहीं करता। अपडेट में लगभग एक मिनट लगता है, और आपकी प्रगति बनी रहती है।|ही आवृत्ती आता नीट चालत नाही. अपडेटला साधारण एक मिनिट लागतो आणि तुमची प्रगती कायम राहते.
 A newer Sadhana is ready|साधना का नया संस्करण तैयार है|साधनाची नवी आवृत्ती तयार आहे
 Download it and open the file. Your progress stays.|डाउनलोड करके फ़ाइल खोलें। आपकी प्रगति बनी रहेगी।|डाउनलोड करून फाइल उघडा. तुमची प्रगती तशीच राहील.
 Get it|डाउनलोड करें|डाउनलोड करा
@@ -2064,6 +2080,9 @@ Fixed|ठीक हुआ|दुरुस्त
 When you report something odd|जब आप कुछ अजीब बताते हैं|तुम्ही काही विचित्र कळवता तेव्हा
 We get what you wrote, the page and lesson, a drawing of the screen made from its buttons and words if you leave it ticked, the last faults of the app, its version, its language, and your kind of phone. No photo, and never your voice. It belongs to the same chat, so deleting the chat removes it too.|हमें आपका लिखा हुआ, पेज और पाठ, टिक रहने पर स्क्रीन के बटनों और शब्दों से बना चित्र, ऐप की पिछली गड़बड़ियाँ, उसका वर्शन, उसकी भाषा और आपके फ़ोन का प्रकार मिलता है। कोई फ़ोटो नहीं, और आपकी आवाज़ कभी नहीं। यह उसी चैट का हिस्सा है, इसलिए चैट हटाने पर यह भी हट जाता है।|आम्हाला तुम्ही लिहिलेले, पान आणि धडा, टिक ठेवल्यास स्क्रीनवरील बटणे आणि शब्दांपासून बनवलेले चित्र, ॲपमधील शेवटचे बिघाड, त्याची आवृत्ती, त्याची भाषा आणि तुमच्या फोनचा प्रकार मिळतो. फोटो नाही, आणि तुमचा आवाज कधीच नाही. हे त्याच चॅटचा भाग आहे, त्यामुळे चॅट काढल्यास हेही निघून जाते.
 Cancel|रद्द करें|रद्द करा
+It goes to your Bluetooth earphones or speaker now. Please listen for a moment.|अब आवाज़ आपके ब्लूटूथ ईयरफ़ोन या स्पीकर पर जा रही है। कृपया थोड़ी देर सुनें।|आवाज आता तुमच्या ब्लूटूथ इअरफोन किंवा स्पीकरवर जात आहे. कृपया थोडा वेळ ऐका.
+The app has turned the sound up and started it again. Please listen for a moment.|ऐप ने आवाज़ बढ़ाकर उसे फिर से शुरू किया है। कृपया थोड़ी देर सुनें।|ॲपने आवाज वाढवून पुन्हा सुरू केला आहे. कृपया थोडा वेळ ऐका.
+Listen for a moment, and the app helps you|थोड़ी देर सुनें, ऐप आपकी मदद करेगा|थोडा वेळ ऐका, ॲप तुम्हाला मदत करेल
 Can you hear the harmonium?|क्या आपको हारमोनियम सुनाई दे रहा है?|तुम्हाला हार्मोनियम ऐकू येतंय का?
 It is playing now. Turn the volume up.|यह अभी बज रहा है। आवाज़ बढ़ाएँ।|ते आत्ता वाजत आहे. आवाज वाढवा.
 And now?|और अब?|आणि आता?
