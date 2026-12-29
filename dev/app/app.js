@@ -59,7 +59,7 @@ let late_ = 0, wireless = false, askedAt = 0; const lag = () => { const now = pe
 let way = null; const main = () => { if (!way) { const l = ec.createDynamicsCompressor(); way = ec.createGain(); way.gain.value = .8; l.threshold.value = -7; l.knee.value = 6; l.ratio.value = 10; l.attack.value = .002; l.release.value = .2; way.connect(l).connect(ec.destination); } return way; };
 const cut = {}, playing = [], droning = [];
 let loading = null; const load = () => { ec ??= newSound(); return (loading ??= Promise.all(['notes.mp3', 'tanpura-low.mp3', 'tanpura-high.mp3'].map(async (f) => ec.decodeAudioData(await (await fetch(f)).arrayBuffer()))).then(([a, ...t]) => { eb = a; tb = t; }).catch((e) => { loading = null; throw e; })); };
-const warm = async () => { const me = run; ec ??= newSound(); await ec.resume(); if (!eb) await load(); if (me !== run) throw 'left'; };
+const warm = async () => { const me = run; ec ??= newSound(); await Promise.race([ec.resume(), new Promise((ok) => setTimeout(ok, 1500))]); if (!eb) await load(); if (me !== run) throw 'left'; };
 // where the first note begins in the file: every decoder adds its own few milliseconds
 let first = null; const firstNote = () => { if (first === null) { const x = eb.getChannelData(0); let i = 0; while (Math.abs(x[i]) < .004) i++; first = Math.max(0, i - Math.round(.002 * eb.sampleRate)); } return first; };
 const UP = Float32Array.from({ length: 33 }, (_, i) => Math.sin(i / 32 * Math.PI / 2)), DOWN = UP.slice().reverse(); // two notes that cross over this way stay equally loud together
@@ -89,8 +89,14 @@ const hush = () => { quiet(playing); quiet(droning); amp = 0; };
 
 // ---- microphone. In the Android app the phone's own microphone is read by the app itself (Mic.java). A browser would take the microphone of
 // Bluetooth earphones, and the phone then turns all their sound down to the quality of a telephone call
+const anew = () => {
+  const old = ec, d = droning.length > 0; if (old) { hush(); droning.length = playing.length = 0; old.suspend().catch(() => {}); Promise.resolve(loading).catch(() => {}).then(() => old.close()).catch(() => {}); }
+  way = null; late_ = 0; gaps = 0; const c = ec = newSound(); c.resume().catch(() => {}); if (d) drone(true);
+  // WebKit can say that the engine runs while its clock stands still (bug 276016)
+  setTimeout(() => { if (ec === c && c.state === 'running' && c.currentTime < .05) c.suspend().then(() => c.resume()).catch(() => {}); }, 1200); return c;
+};
 let mic = null, amp = 0, ampK = 0; const PHONE = window.SadhanaPhone?.micStart ? window.SadhanaPhone : null;
-const micOff = () => { if (!mic) return; if (mic.phone) PHONE.micStop(); else { mic.st.getTracks().forEach((t) => t.stop()); mic.src.disconnect(); } mic = null; soundFor('playback'); };
+const micOff = () => { if (!mic) return; if (mic.phone) PHONE.micStop(); else { mic.st.getTracks().forEach((t) => t.stop()); mic.src.disconnect(); } mic = null; soundFor('playback'); if (IPHONE) anew(); };
 let micSaid = null; const phoneMic = (yes) => micSaid?.(yes); // the answer to the phone's question about the microphone
 const freshMic = (o) => ({ raw: [], f: 0, no: 0, v: null, leak: .012, ...o });
 const micOn = async () => {
@@ -104,7 +110,7 @@ const micOn = async () => {
     if (await earphones()) { st.getTracks().forEach((t) => t.stop()); plain = micAsk(); st = await navigator.mediaDevices.getUserMedia({ audio: plain }); }
     // never the microphone of Bluetooth earphones, if there is another one
     const far_ = /bluetooth|airpods|buds|headset|hands-?free/i; if (far_.test(st.getAudioTracks()[0]?.label || '')) { const o = (await navigator.mediaDevices.enumerateDevices()).find((d) => d.kind === 'audioinput' && d.label && !['default', 'communications'].includes(d.deviceId) && !far_.test(d.label)); if (o) { st.getTracks().forEach((t) => t.stop()); st = await navigator.mediaDevices.getUserMedia({ audio: { ...plain, deviceId: { exact: o.deviceId } } }); } }
-    const c = (ec ??= newSound()), an = c.createAnalyser(), h = c.createBiquadFilter(), l = c.createBiquadFilter(), src = c.createMediaStreamSource(st); c.resume(); // one sound engine for the harmonium and the microphone
+    const c = IPHONE ? anew() : (ec ??= newSound()), an = c.createAnalyser(), h = c.createBiquadFilter(), l = c.createBiquadFilter(), src = c.createMediaStreamSource(st); c.resume(); // one sound engine for the harmonium and the microphone
     an.fftSize = 4096; h.type = 'highpass'; h.frequency.value = 70; l.type = 'lowpass'; l.frequency.value = 2500;
     src.connect(h).connect(l).connect(an);
     mic = freshMic({ st, src, an, sr: c.sampleRate, b: new Float32Array(4096) });

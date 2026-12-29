@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Sadhana sound check</title>
+<!-- Test site only (web-build/dev.sh). Finds out on a real iPhone which way of opening the microphone keeps the harmonium loud. Nothing is recorded or sent -->
+<style>*{box-sizing:border-box}body{margin:0;background:#1a2750;color:#fff;font:500 18px/1.45 -apple-system,system-ui,sans-serif}main{max-width:520px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px 40px}h1{font-size:30px;line-height:1.1;margin:0 0 12px}p{margin:0 0 16px;color:#dbe3f8}button{display:block;width:100%;min-height:58px;margin:0 0 12px;border:0;border-radius:29px;background:#9adcff;color:#0b1c38;font:650 18px -apple-system,system-ui,sans-serif}.b{background:#ffffff26;color:#fff}#out{white-space:pre-wrap;font:500 15px/1.5 ui-monospace,monospace;background:#0f1b40;border-radius:18px;padding:16px;color:#fff;overflow-wrap:anywhere}[hidden]{display:none!important}</style></head><body><main>
+<h1 id="t">Sound check</h1><p id="p">Four short tests, about one minute. Take out earphones, turn the volume up, and stop any screen recording. Allow the microphone when the phone asks.</p><div id="b"></div><div id="out" hidden></div></main>
+<script>
+const $ = (i) => document.getElementById(i), res = [], wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000)), type = (t) => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} };
+const file = fetch('../app/notes.mp3').then((r) => r.arrayBuffer()); let buf = null, st = null, ec = null;
+const T = [['Without the microphone', 0], ['Microphone, the old way', 1], ['Microphone, the new way', 1], ['Microphone, no echo filter', 1]];
+const say = (t, p, L) => { $('t').textContent = t; $('p').textContent = p; $('b').innerHTML = ''; for (const [n, f, c] of L) { const b = document.createElement('button'); b.textContent = n; b.className = c || ''; b.onclick = f; $('b').append(b); } };
+const make = () => { const c = new AudioContext({ latencyHint: .2 }); c.resume().catch(() => {}); return c; };
+const test = async (i) => {
+  const r = { n: i + 1, level: '-', err: '' }; say(`Test ${i + 1} of 4`, 'Listen for the harmonium.', []);
+  try {
+    const echo = i !== 3; let an = null; if (i === 0) type('playback'); else type('play-and-record');
+    if (i < 2) ec = make(); buf ??= await (ec || (ec = make())).decodeAudioData((await file).slice(0));
+    if (i > 0) { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: echo, noiseSuppression: false, autoGainControl: false } }); if (i > 1) { ec?.close().catch(() => {}); ec = make(); } an = ec.createAnalyser(); an.fftSize = 2048; ec.createMediaStreamSource(st).connect(an); }
+    await wait(.3); const c0 = ec.currentTime, n = ec.createBufferSource(), g = ec.createGain(); n.buffer = buf; g.gain.value = .8; n.connect(g).connect(ec.destination); n.start(0, 0, 5);
+    const lv = async (s) => { const x = new Float32Array(2048), L = []; for (let k = 0; k < s * 10; k++) { await wait(.1); an.getFloatTimeDomainData(x); L.push(Math.hypot(...x) / Math.sqrt(2048)); } L.sort((a, b) => a - b); return Math.round(20 * Math.log10(L[L.length >> 1] + 1e-7)); };
+    if (an) { const a = await lv(2.5); $('p').textContent = 'Now hum along with it, until the next question.'; r.level = a + ' dB, with voice ' + await lv(3) + ' dB'; } else await wait(5);
+    r.clock = (ec.currentTime - c0).toFixed(1); r.rate = ec.sampleRate; r.state = ec.state; r.mic = st?.getAudioTracks()[0]; if (r.mic) r.mic = r.mic.label + ', echo filter ' + r.mic.getSettings().echoCancellation;
+  } catch (e) { r.err = e.name + ' ' + e.message; }
+  st?.getTracks().forEach((t) => t.stop()); st = null; await ec?.close().catch(() => {}); ec = null; type('playback');
+  const done = (h) => () => { r.heard = h; res.push(r); i < 3 ? say(`Test ${i + 2} of 4`, 'Tap when you are ready.', [['Play', () => test(i + 1)]]) : end(); };
+  say('Did you hear the harmonium?', r.err ? 'This test stopped: ' + r.err : '', [['Yes, loud', done('LOUD')], ['Yes, but very quiet', done('quiet'), 'b'], ['No', done('NOTHING'), 'b']]);
+};
+const end = () => {
+  const os = (/OS (\d+[_\d]*) like/.exec(navigator.userAgent) || [])[1], v = (/Version\/([\d.]+)/.exec(navigator.userAgent) || [])[1], txt = 'Sadhana sound check\niOS ' + (os || '?').replace(/_/g, '.') + ', Safari ' + (v || '?') + (navigator.standalone ? ', icon' : '') + '\n' + res.map((r) => `\n${r.n}. ${T[r.n - 1][0]}: ${r.heard}\nmic ${r.level}\nclock ${r.clock}, ${r.rate}, ${r.state}${r.mic ? '\n' + r.mic : ''}${r.err ? '\n' + r.err : ''}`).join('\n');
+  say('Done. Thank you.', 'Please send this result, or a screenshot of it.', [['Send the result', async () => { try { await navigator.share({ text: txt }); } catch (e) { try { await navigator.clipboard.writeText(txt); $('p').textContent = 'Copied. Paste it into a message.'; } catch (x) {} } }]]); $('out').hidden = false; $('out').textContent = txt;
+};
+say('Sound check', $('p').textContent, [['Start', () => test(0)]]);
+</script></body></html>
