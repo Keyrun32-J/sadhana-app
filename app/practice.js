@@ -1,7 +1,13 @@
 // The practice screens of stages 2 to 6: lines to sing, beat cycles, ear quizzes, the ladder of notes and the performance.
 // Times here are on the lesson clock, clk(), which runs with the sound, so voice, tabla and picture stay together.
 const clk = () => ec.currentTime * SPEED;
-const ear = () => clk() - lag() * SPEED; // the lesson clock as the learner hears it. Pictures and scores go by this one
+// the clock of the sound moves in jumps: a phone makes its sound in pieces of up to a tenth of a second. Pictures that follow it directly jump too. This one goes with the screen's clock and is only drawn gently towards the sound
+let drift = null, driftAt = 0;
+const even = () => {
+  const c = ec.currentTime, p = performance.now() / 1000; if (ec.state !== 'running') { drift = null; return c; }
+  if (drift === null || Math.abs(c - p - drift) > .3) drift = c - p; else drift += (c - p - drift) * (1 - Math.exp((driftAt - p) / .6)); driftAt = p; return p + drift;
+};
+const ear = () => (even() - lag()) * SPEED; // the lesson clock as the learner hears it. Pictures and scores go by this one
 const till = async (T) => { for (let d = T - clk(); d > .004 * SPEED; d = T - clk()) { if (ec.state !== 'running') ec.resume(); await wait(Math.max(d, .01)); } };
 const TWELVE = ['Sa', 'komal Re', 'Re', 'komal Ga', 'Ga', 'Ma', 'tivra Ma', 'Pa', 'komal Dha', 'Dha', 'komal Ni', 'Ni'];
 
@@ -15,7 +21,8 @@ const hit = (bol, T, v = 1) => { v *= vol('d'); struck++; for (const k of BOL[bo
   if (was && was.at < t && was.at + 3 > t && playing.includes(was.pair)) was.pair[1].gain.setTargetAtTime(0, t, .025);
   n.buffer = sb; if (!big) n.playbackRate.value = 2 ** ((sa + .9) / 12); g.gain.value = v * FORCE[k] * (.94 + Math.random() * .08); n.connect(g).connect(main()); n.start(t, i * 3 + .1, 2.8); const pair = [n, g]; playing.push(pair); skin[big] = { at: t, pair };
 } };
-const tabla = (name, T, beats, bt, from = 0, v = 1) => { const t = TAAL[name]; for (let i = 0; i < beats; i++) { const b = (from + i) % t.n; hit(t.b[b], T + i * bt, v * (b === 0 ? 1 : .8)); } };
+const SPLIT = { DhaGe: ['Dha', 'Ge'], TiRaKiTa: ['Ta', 'Ka', 'Ta', 'Ka'] }; // several strokes inside one beat
+const tabla = (name, T, beats, bt, from = 0, v = 1) => { const t = TAAL[name]; for (let i = 0; i < beats; i++) { const b = (from + i) % t.n, s = SPLIT[t.b[b]] || [t.b[b]]; s.forEach((x, j) => hit(x, T + (i + j / s.length) * bt, v * (b === 0 ? 1 : .8) * (s.length > 2 ? .75 : 1))); } };
 // a line on the harmonium, legato: the next reed opens while the last one closes, and the bellows never stop. A note that is struck again only dips
 const notesOf = (L, bt, v, from, put) => L.n.forEach((n, i) => {
   const prev = L.n[i - 1], next = L.n[i + 1], T = (m) => m.at * bt / SPEED - from, len = (m) => m.b * bt / SPEED, x = (p, q) => clamp(Math.min(len(p), len(q)) * .4, .04, .1), again = (p, q) => p && q && p.s === q.s;
@@ -77,7 +84,7 @@ const drawLane = () => {
 // the strings stand at even distances. rungAt gives the place of a pitch between them, 0 for the lowest and 1 for the highest
 const rungAt = (R, s) => { const i = clamp(R.findIndex((n) => n.s > s) - 1, -1, R.length - 2), k = s >= R.at(-1).s ? R.length - 2 : Math.max(0, i); return clamp((k + (s - R[k].s) / (R[k + 1].s - R[k].s)) / (R.length - 1), -.04, 1.04); };
 const drawLadder = (g, w, h) => {
-  const { rungs, p } = view, Y = (s) => h - 14 - rungAt(rungs, s) * (h - 36), T = clk(), X = (q) => w - 10 - (T - q) / 7 * (w - 62), v = view.v;
+  const { rungs, p } = view, Y = (s) => h - 14 - rungAt(rungs, s) * (h - 36), T = even() * SPEED, X = (q) => w - 10 - (T - q) / 7 * (w - 62), v = view.v;
   for (const n of rungs) { const on = v !== null && Math.abs(v - n.s) < .5; g.strokeStyle = on ? OK : n.k === 'S' ? SUN + 'aa' : INK + '4d'; g.lineWidth = on ? 4 : n.k === 'S' ? 2.4 : 1.6; g.beginPath(); g.moveTo(50, Y(n.s)); g.lineTo(w - 4, Y(n.s)); g.stroke(); mark(g, n, 24, Y(n.s) + 5, clamp((h - 36) / (rungs.length - 1) - 1, 12, 16), on ? OK : INK); }
   view.p = p.filter((q) => T - q[0] < 7); trail(g, view.p, X, Y, 0, 1e9);
 };
@@ -146,6 +153,8 @@ const fix = (n, back) => {
     if (me !== run) throw 'left'; ring = () => 1; cue('That is it.', 'ok'); tip(cur?.k === 'one' ? 'Well held.' : 'Now sing it in the line again.'); await wait(1.6); done();
   });
 };
+// a long note is held for five seconds (KJ). Only where there is no beat to keep, and not in tunes and songs
+const HOLD = 5, held5 = (L, q) => { if (q.taal || q.both || q.song || q.how === 'words' || q.bt !== 1 || !L.n.some((n) => n.b >= 3 && n.b < HOLD)) return L; let at = 0; const n = L.n.map((x) => { const y = { ...x, at, b: x.b >= 3 ? Math.max(HOLD, x.b) : x.b }; at += y.b; return y; }); return { ...L, n, beats: at, rows: null }; };
 const place = (i, n) => { const e = $('turns'); if (e) e.textContent = `${i + 1} of ${n}`; at_ = { i, n, t: 0 }; };
 const lyric = (it) => { const e = $('txt'); if (e) e.innerHTML = it[2] ? `<span lang="hi">${it[2]}</span><small>${it[3]}</small>` : ''; };
 const laneHtml = (q) => `<div id="strip" aria-hidden="true"></div>${q.how === 'words' ? '<p id="txt"></p>' : ''}<canvas id="lane" role="img" aria-label="The notes of this line"></canvas>${liveLine}${status}`;
@@ -157,7 +166,7 @@ const strip = (q, n, at) => { const e = $('strip'); if (e) e.innerHTML = n < 2 ?
 Object.assign(STEP, {
   // a line: the harmonium sings it, then the learner does. With both, they sing it together
   async phrase(q) {
-    const items = q.L.map((x) => [].concat(x)), Ls = items.map((x) => line_(x[0], x[1])), bt = tempo(q.bt), with_ = !!q.with && !q.both, one = q.both ? 1 : q.solo ? 3 : 2, gap = q.taal ? 0 : .9, rest = .6;
+    const items = q.L.map((x) => [].concat(x)), Ls = items.map((x) => held5(line_(x[0], x[1]), q)), bt = tempo(q.bt), with_ = !!q.with && !q.both, one = q.both ? 1 : q.solo ? 3 : 2, gap = q.taal ? 0 : .9, rest = .6;
     const wait5 = (L) => (with_ && !q.taal ? Math.max(0, Math.ceil((5 - L.beats * bt) / bt - .01)) * bt : gap); // with the harmonium: no breath, only until the line has been there for five seconds
     const long = Ls.reduce((c, L) => c + L.beats * bt * one + (q.taal ? 0 : wait5(L) + rest), 0), more = Ls.reduce((c, L) => c + L.beats * bt + (q.taal ? 0 : rest), 0);
     // a new line is sung together once before the learner sings it alone, where there is time for it
@@ -198,9 +207,9 @@ Object.assign(STEP, {
     await warm(); await drums(); drone(true); T = clk() + .4 - S.turn * cyc; tabla(q.taal, T + S.turn * cyc, t.n, bt);
     picture = () => {
       const c = pen('wheel'); if (!c) return; const [g, w, h] = c, R = Math.min(w, h) / 2 - 22, cx = w / 2, cy = h / 2, b = Math.floor((ear() - T) / bt), now = b < 0 ? -1 : b % t.n;
-      for (let i = 0; i < t.n; i++) { const a = i / t.n * 2 * Math.PI - Math.PI / 2, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), clap = t.clap.includes(i), wave = i === t.wave, on = i === now, r = clap || wave ? 17 : 11;
-        g.beginPath(); g.arc(x, y, r + (on ? 3 : 0), 0, 7); g.fillStyle = on ? SUN : clap ? SUN + '40' : '#ffffff1f'; g.fill(); g.lineWidth = clap ? 2.5 : 1.5; g.setLineDash(wave ? [4, 5] : []); g.strokeStyle = clap || wave ? SUN : INK + '80'; g.stroke(); g.setLineDash([]); g.fillStyle = on ? '#2b1a08' : INK; g.font = `600 15px ${FONT}`; g.fillText(i + 1, x, y + 5); }
-      g.fillStyle = INK; g.font = `500 44px ${FONT}`; g.fillText(now < 0 ? '' : t.b[now], cx, cy + 8); g.fillStyle = SOFT; g.font = `500 16px ${FONT}`; g.fillText(now < 0 ? 'Ready' : t.clap.includes(now) ? 'Clap' : now === t.wave ? 'Wave' : '', cx, cy + 36);
+      for (let i = 0; i < t.n; i++) { const a = i / t.n * 2 * Math.PI - Math.PI / 2, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), clap = t.clap.includes(i), wave = waves(t).includes(i), on = i === now, z = Math.min(1, R / (t.n > 10 ? 92 : 70)), r = (clap || wave ? 17 : 11) * z;
+        g.beginPath(); g.arc(x, y, r + (on ? 3 : 0), 0, 7); g.fillStyle = on ? SUN : clap ? SUN + '40' : INK + '1f'; g.fill(); g.lineWidth = clap ? 2.5 : 1.5; g.setLineDash(wave ? [4, 5] : []); g.strokeStyle = clap || wave ? SUN : INK + '80'; g.stroke(); g.setLineDash([]); g.fillStyle = on ? SUNT : INK; g.font = `600 ${15 * z}px ${FONT}`; g.fillText(i + 1, x, y + 5 * z); }
+      g.fillStyle = INK; const word = now < 0 ? '' : t.b[now]; g.font = `500 44px ${FONT}`; const size = Math.min(44, 44 * (2 * R - 56) / (g.measureText(word).width || 1)); g.font = `500 ${size}px ${FONT}`; g.fillText(word, cx, cy + 8); g.fillStyle = SOFT; g.font = `500 16px ${FONT}`; g.fillText(now < 0 ? 'Ready' : t.clap.includes(now) ? 'Clap' : waves(t).includes(now) ? 'Wave' : '', cx, cy + 36);
     };
     if ($('tap')) { const on = () => { taps.push(ear() - .03); $('tap').classList.add('hit'); setTimeout(() => $('tap')?.classList.remove('hit'), 90); }; $('tap').onpointerdown = on; $('tap').onclick = (e) => { if (e.detail === 0) on(); }; }
     for (; S.turn < n; S.turn++) {
@@ -211,13 +220,13 @@ Object.assign(STEP, {
     $('turns').textContent = ''; cue(all && good / all > .7 ? 'You kept the beat.' : 'You stayed with the cycle.', 'ok'); ready();
   },
   async quiz(q) {
-    const label = { raag: (o) => RAAG[o].n, note: (o) => NAME[o] }[q.kind] || ((o) => o), t0 = { v: 0 }, other = ['G M P D N D P:2', 'P M G R S:2', "P D N S' N D P:2", 'S R G M P:2'], pickOf = (a) => a[Math.floor(Math.random() * a.length)];
-    $('mid').innerHTML = `${strings('play')}${status}<div class="row${q.kind === 'taal' ? ' beat' : ''}" id="opts">${q.opts.map((o, i) => `<button data-i="${i}" disabled>${label(o)}</button>`).join('')}</div><button class="text" id="rep">Hear it again</button>`;
+    const label = { raag: (o) => raagOf(o).n, note: (o) => (q.opts.length > 7 ? cap(o) : NAME[o]) }[q.kind] || ((o) => o), t0 = { v: 0 }, other = ['G M P D N D P:2', 'P M G R S:2', "P D N S' N D P:2", 'S R G M P:2'], pickOf = (a) => a[Math.floor(Math.random() * a.length)];
+    $('mid').innerHTML = `${strings('play')}${status}<div class="row${q.kind === 'taal' ? ' beat' : ''}${q.opts.length > 5 && (q.opts.length > 7 || q.kind === 'taal') ? ' many' : q.kind === 'raag' && q.opts.length > 3 ? ' pair' : ''}" id="opts">${q.opts.map((o, i) => `<button data-i="${i}" disabled>${label(o)}</button>`).join('')}</div><button class="text" id="rep">Hear it again</button>`;
     await warm(); if (q.kind === 'taal') await drums(); drone(true); t0.v = clk(); let answer = null, last = -1, right = 0, asked = 0; const B = [...$('opts').children], free = (x) => B.forEach((b) => { b.disabled = !x; });
     $('opts').onclick = (e) => { const b = e.target.closest('button'); if (b) answer?.(+b.dataset.i); }; $('rep').onclick = () => answer?.(-1);
     while (asked < 4 || clk() - t0.v < q.m * 60 - 8 && asked < 14) {
       let i; do i = Math.floor(Math.random() * q.opts.length); while (i === last && Math.random() < .7); last = i; const o = q.opts[i];
-      const L = q.kind !== 'taal' && line_(q.kind === 'note' ? `S:2 ${o === 'S' && Math.random() < .5 ? "S'" : o}:2.6` : q.kind === 'pair' ? q.lines[i] : q.kind === 'raag' ? pickOf([RAAG[o].aroh, RAAG[o].avaroh, RAAG[o].song[0]]) : i === 0 ? pickOf([...RAAG.bhupali.pakad, RAAG.bhupali.aroh, RAAG.bhupali.avaroh]) : pickOf(other)), bt = q.kind === 'note' ? .55 : q.kind === 'pair' ? .8 : .5;
+      const L = q.kind !== 'taal' && line_(q.kind === 'note' ? `S:2 ${o === 'S' && Math.random() < .5 ? "S'" : o}:2.6` : q.kind === 'pair' ? q.lines[i] : q.kind === 'raag' ? pickOf([raagOf(o).aroh, raagOf(o).avaroh, RAAG[o] ? RAAG[o].song[0] : raagOf(o).pakad[0]]) : i === 0 ? pickOf([...RAAG.bhupali.pakad, RAAG.bhupali.aroh, RAAG.bhupali.avaroh]) : pickOf(other)), bt = q.kind === 'note' ? .55 : q.kind === 'pair' ? .8 : .5;
       const hear = async () => { quiet(playing); free(false); cue('Listen', 'q'); if (q.kind === 'taal') { const t = TAAL[o], n = Math.max(t.n, 16 - 16 % t.n), T = clk() + .3; tabla(o, T, n, t.bt); for (let b = 0; b < n; b++) { await till(T + b * t.bt); amp = b % t.n ? .45 : .95; } await till(T + n * t.bt); amp = .1; return; } await bake(L, bt); const T = clk() + .15; harm(L, T, bt, .8); amp = .8; for (const n of L.n) { await till(T + n.at * bt); ampK = n.s; } await till(T + L.beats * bt + .1); amp = .1; };
       let a = -1; tip(''); while (a < 0) { await hear(); cue(q.kind === 'note' ? 'Which note was it?' : 'Which one was it?'); free(true); const me = run; a = await new Promise((ok) => { answer = ok; }); if (me !== run) throw 'left'; }
       answer = null; free(false); asked++; keepEar(a === i); if (a === i) { right++; cue(`Yes, ${label(o)}.`, 'ok'); await wait(1.3); } else { cue(`It was ${label(o)}. Listen again.`, 'q'); await wait(1); await hear(); await wait(.5); } $('turns').textContent = `${right} of ${asked}`;

@@ -7,7 +7,7 @@ ICON.rep = '<path d="M4 11V9.500a3 3 0 0 1 3-3h12M16 3l3.500 3.500L16 10M20 13v1
 const playIcon = (on) => { const b = $('pause'); if (on) delete b.dataset.on; else b.dataset.on = 1; b.innerHTML = icon(on ? 'pause' : 'play') + `<span>${on ? 'Pause' : 'Play'}</span>`; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
 
 // ---- keys
-const LOWEST = -3, HIGHEST = 16, UNDER = [1, 3, 8, 10], NOKEYS = ['rec', 'play', 'pick', 'raag', 'choose', 'speak', 'breathe', 'taal', 'hold'];
+const LOWEST = -3, HIGHEST = 16, UNDER = [1, 3, 8, 10], NOKEYS = ['rec', 'play', 'pick', 'raag', 'choose', 'speak', 'breathe', 'taal', 'hold', 'write'];
 let lit = null, sang = null;
 const black = (s) => [1, 3, 6, 8, 10].includes(((s + S.sa + 2) % 12 + 12) % 12);
 const drawKeys = () => {
@@ -17,11 +17,18 @@ const drawKeys = () => {
   const lo = LOWEST - black(LOWEST), hi = HIGHEST + black(HIGHEST), K = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i), W = W0 / K.filter((s) => !black(s)).length; let x = 0, a = '', b = '';
   for (const s of K) {
     const m = (s % 12 + 12) % 12, t = names.has(m) ? ['Sa', 'Re', 'Re', 'Ga', 'Ga', 'Ma', 'Ma', 'Pa', 'Dha', 'Dha', 'Ni', 'Ni'][m] : '', deco = UNDER.includes(m) ? 'text-decoration="underline"' : m === 6 ? 'text-decoration="overline"' : '';
-    if (!black(s)) { a += `<g data-s="${s}" id="k${s}" class="w"><rect x="${(x + .8).toFixed(1)}" y="0" width="${(W - 1.6).toFixed(1)}" height="${H}" rx="6"/><text x="${(x + W / 2).toFixed(1)}" y="${H - 9}" ${deco}>${t}</text></g>`; x += W; }
-    else b += `<g data-s="${s}" id="k${s}" class="b"><rect x="${(x - W * .33).toFixed(1)}" y="-4" width="${(W * .66).toFixed(1)}" height="${H * .6 + 4}" rx="5"/><text x="${x.toFixed(1)}" y="${H * .6 - 7}" ${deco}>${t}</text></g>`;
+    if (!black(s)) { a += `<g data-s="${s}" id="k${s}" class="w"><rect x="${(x + .8).toFixed(1)}" y="0" width="${(W - 1.6).toFixed(1)}" height="${H}" rx="6"/><text x="${(x + W / 2).toFixed(1)}" y="${H - (H < 62 ? 6 : 9)}" ${deco}>${T(t)}</text></g>`; x += W; }
+    else b += `<g data-s="${s}" id="k${s}" class="b"><rect x="${(x - W * .33).toFixed(1)}" y="-4" width="${(W * .66).toFixed(1)}" height="${H * .6 + 4}" rx="5"/><text x="${x.toFixed(1)}" y="${H * .6 - 7}" ${deco}>${T(t)}</text></g>`;
   }
-  v.innerHTML = a + b;
+  v.innerHTML = a + b; keyNames(v);
 };
+// a name never leaves its key, whatever the size of the letters and the language: it is drawn smaller when the key is narrow
+const keyNames = (v) => { for (const c of ['.w', '.b']) { const A = [...v.querySelectorAll(c + ' text')], tall = c === '.w' ? (v.clientHeight * .4 - (v.clientHeight < 62 ? 7 : 10)) / (parseFloat(getComputedStyle(A[0] || v).fontSize) * (LANG === 'en' ? .74 : .95)) : 1, k = Math.min(1, tall, ...A.map((t) => (+t.parentElement.firstElementChild.getAttribute('width') - 2) / (t.getComputedTextLength() || 1))); if (k < 1) for (const t of A) { const x = t.getAttribute('x'), y = t.getAttribute('y'); t.setAttribute('transform', `translate(${x} ${y}) scale(${k.toFixed(3)}) translate(${-x} ${-y})`); } } };
+// a lesson is always seen whole, down to the last row of buttons. When large letters or a long language need more room than the window has, the least needed things give way, in the order of [data-t] in sizes.css
+// It is measured again when the words change. Within one part things only give way, so nothing jumps back and forth
+let fitted = '';
+const fitLesson = () => { const L = $('les'); if (L.hidden) return; const k = [P ? 'p' + (P.at || 0) : S.day + '.' + S.step, cur?.k, innerWidth, innerHeight, LANG].join(); if (k !== fitted) { fitted = k; delete L.dataset.t; } let n = +L.dataset.t || 0; while (n < 5 && L.scrollHeight > L.clientHeight + 1) L.dataset.t = ++n; };
+{ const o = new MutationObserver(fitLesson); for (const i of ['say', 'mid', 'over', 'foot']) o.observe($(i), { childList: true, characterData: true, subtree: true }); o.observe($('deck'), { attributes: true, attributeFilter: ['hidden', 'class'] }); o.observe($('les'), { attributes: true, attributeFilter: ['hidden'] }); addEventListener('resize', fitLesson); document.fonts?.ready.then(fitLesson); }
 // a small still keyboard with the notes of a lesson lit, for the pages
 const keyArt = (set) => {
   const on = new Set(set.split(' ').filter(Boolean).map((k) => SEMI[k])); if (!on.size) on.add(0); if (on.size > 4) on.add(12); const K = Array.from({ length: 13 + black(12) }, (_, i) => i), first = black(0) ? [-1] : [], all = [...first, ...K], W = 320 / all.filter((s) => !black(s)).length; let x = 0, a = '', b = '';
@@ -38,7 +45,7 @@ const plan = () => (P ? P.s : lesson(S.day).s).map((q) => q.m * 60);
 let mins = [];
 // one line over the keys says what comes next, as in the first app
 const upNext = () => {
-  const c = $('cue')?.textContent || '', name = (L) => { const w = L.n.slice(0, 6).map((n) => cap(n.k)).join(' '); return L.n.length > 6 ? w + ' ...' : w; };
+  const c = said($('cue')), name = (L) => { const w = L.n.slice(0, 6).map((n) => cap(n.k)).join(' '); return L.n.length > 6 ? w + ' ...' : w; };
   if ($('pause').dataset.on || WAITS.includes(cur?.k)) return ''; if (cur?.k === 'phrase' && view?.L && at_) { if (/^Listen/.test(c)) return 'Next: now you sing'; if (/^Breathe/.test(c)) return 'Next: ' + name(view.L); if (at_.i + 1 < at_.n) return 'Next: ' + (cur.both ? 'the next line' : 'listen again'); }
   if (cur?.k === 'flow' && at_) return /^(Listen|Breathe)/.test(c) ? 'Then sing' : view?.soon ? 'Next: ' + name(view.L) : view?.after ? 'Then: ' + name(view.after.L) : 'The last note';
   if (P && !P.min) return ''; const q = P ? P.s[(P.at || 0) + 1] : lesson(S.day).s[S.step + 1], z = q?.make ? q.make() : q; return z ? 'After this: ' + z.h : P ? 'Last part' : 'Last part of today';
@@ -47,11 +54,11 @@ const deckFrame = (dt) => {
   if ($('deck').hidden) return;
   if (!$('pause').dataset.on) { since += dt * SPEED; if (at_) at_.t += dt * SPEED; }
   const i = P ? P.at || 0 : S.step, len = mins[i] || 60, f = Math.min(1, at_?.all ? (at_.a + at_.t) / at_.all : at_ ? (at_.i + Math.min(.98, at_.t / (len / at_.n))) / at_.n : since / len), all = mins.reduce((a, b) => a + b, 0), now = mins.slice(0, i).reduce((a, b) => a + b, 0) + f * len;
-  if (held === null) { $('pos').value = now / all * 1000; const t = mmss(now); if ($('t0').textContent !== t) { $('t0').textContent = t; $('pos').setAttribute('aria-valuetext', `${t} of ${mmss(all)}`); } }
+  if (held === null) { const at = now / all * 1000; if (Math.abs($('pos').value - at) >= 2) { $('pos').value = at; fillRange($('pos')); } const t = mmss(now); if ($('t0').textContent !== t) { $('t0').textContent = t; $('pos').setAttribute('aria-valuetext', `${t} of ${mmss(all)}`); } }
   // a key lights while the harmonium plays it, and gets a violet mark while the voice is on it. In the ear games the keys keep the secret
   const secret = ['quiz', 'ear'].includes(cur?.k), t = view?.L ? (ear() - view.T) / view.bt : 0, on = secret ? null : view?.L ? (view.play ? view.L.n.find((n) => t >= n.at && t < n.at + n.b)?.s ?? null : null) : amp > .5 ? ampK : null;
   let v = V === null || secret || !hearing ? null : Math.round(V); while (v !== null && v < LOWEST) v += 12; while (v !== null && v > HIGHEST) v -= 12;
-  mark1(lit, on, 'on'); lit = on; const u = upNext(); if ($('nxt').textContent !== u) $('nxt').textContent = u; mark1(sang, v, 'v'); sang = v; flyFrame();
+  mark1(lit, on, 'on'); lit = on; const u = upNext(); if (said($('nxt')) !== u) $('nxt').textContent = u; mark1(sang, v, 'v'); sang = v; flyFrame();
 };
 $('pos').oninput = () => { held = $('pos').value / 1000; const all = mins.reduce((a, b) => a + b, 0); $('t0').textContent = mmss(held * all); };
 $('pos').onchange = () => {
@@ -63,7 +70,7 @@ const startAt = (n) => { if (into) { S.turn = cur?.k === 'gate' ? 0 : Math.floor
 
 // ---- which buttons this part has
 const dress = () => {
-  mins = plan(); at_ = null; since = 0; const k = cur?.k, line = k === 'phrase', bare = NOKEYS.includes(k) || cur?.kind === 'taal'; $('t1').textContent = mmss(mins.reduce((a, b) => a + b, 0)); for (const id of ['keys', 'fly']) $(id).toggleAttribute('hidden', bare); $('see').hidden = bare; seeing(); $('deck').dataset.k = k; meDress(k);
+  mins = plan(); at_ = null; since = 0; const k = cur?.k, line = k === 'phrase', bare = NOKEYS.includes(k) || cur?.kind === 'taal' || cur?.opts?.length > 7; $('t1').textContent = mmss(mins.reduce((a, b) => a + b, 0)); for (const id of ['keys', 'fly']) $(id).toggleAttribute('hidden', bare); $('see').hidden = bare; seeing(); $('deck').dataset.k = k; meDress(k);
   $('pause').disabled = ['rec', 'play', 'pick', 'raag', 'choose'].includes(k); $('pos').disabled = false; $('skip').classList.remove('go'); $('deck').classList.toggle('waits', WAITS.includes(k)); $('slow').disabled = !['phrase', 'gate', 'taal', 'flow'].includes(k); $('rep1').disabled = !line; $('slow').setAttribute('aria-pressed', !!S.slow); $('rep1').setAttribute('aria-pressed', rep); drawKeys();
 };
 $('slow').onclick = () => { S.slow = S.slow ? 0 : 1; $('slow').setAttribute('aria-pressed', !!S.slow); save(); if (!$('pause').dataset.on) redo(); };

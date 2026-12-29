@@ -10,7 +10,7 @@ soundFor('playback');
 let worn = false; const micAsk = () => ({ echoCancellation: IPHONE && !worn && !S.ear, noiseSuppression: false, autoGainControl: false });
 // true when they were put in or taken out, so that the microphone has to be asked for again
 const earphones = async () => { if (!IPHONE) return false; const was = worn; worn = (await navigator.mediaDevices.enumerateDevices()).some((d) => d.kind === 'audioinput' && /bluetooth|airpods|buds|head(set|phone)|hands-?free/i.test(d.label)); return worn !== was && !S.ear; };
-const earSet = () => (IPHONE ? `<div class="set"><span><b>I use earphones</b><span class="soft small">${S.ear ? 'Best sound in earphones' : 'Off: sound comes from the loudspeaker'}</span></span><button id="eb" aria-pressed="${!!S.ear}">${S.ear ? 'On' : 'Off'}</button></div>` : '');
+const earSet = () => (IPHONE ? `<div class="set"><span><b>I use earphones</b><span class="soft small">${S.ear ? 'Best sound in earphones' : 'Off: sound comes from the loudspeaker'}</span></span><button class="sw" id="eb" aria-pressed="${!!S.ear}">${S.ear ? 'On' : 'Off'}</button></div>` : '');
 // keeps the whole app on the phone, so that it opens without internet, like the Android app
 if ('serviceWorker' in navigator && isSecureContext) addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));
 if (HOMEAPP) navigator.storage?.persist?.().catch(() => {});

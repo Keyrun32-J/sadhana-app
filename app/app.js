@@ -50,16 +50,16 @@ const room = (ec) => {
   }
   v.buffer = hall; g.gain.value = .3; bus.connect(ec.destination); bus.connect(v).connect(g).connect(ec.destination); return bus;
 };
-const newSound = () => new AudioContext({ latencyHint: S.buf || .12 }); // a phone gets time to breathe, so the sound does not crackle when it is busy
+const newSound = () => new AudioContext({ latencyHint: S.buf || .2 }); // a phone gets time to breathe, so the sound does not crackle when it is busy
 // where the browser counts gaps in its sound, a phone that had some gets more time from the next opening on
-let gaps = 0; const soundCheck = () => { const n = ec?.playbackStats?.underrunEvents; if (n === undefined) return null; if (n - gaps > 2 && !S.buf) { S.buf = .25; } gaps = n; return n; };
+let gaps = 0; const soundCheck = () => { const n = ec?.playbackStats?.underrunEvents; if (n === undefined) return null; if (n - gaps > 2 && !S.buf) { S.buf = .35; } gaps = n; return n; };
 // how long the sound takes to reach the ear. Bluetooth takes longer, and not every phone says so
 let late_ = 0, wireless = false, askedAt = 0; const lag = () => { const now = performance.now(); if (window.SadhanaPhone?.wireless && now - askedAt > 4000) { askedAt = now; wireless = SadhanaPhone.wireless(); } const o = ec.outputLatency || 0; late_ += (Math.min(.4, wireless && o < .1 ? .18 : o) - late_) * .1; return late_; };
 // everything meets here. A limiter catches the loudest moments, when the harmonium, a Dha and the tanpura fall together, so nothing ever crackles
-let way = null; const main = () => { if (!way) { const l = ec.createDynamicsCompressor(); way = ec.createGain(); way.gain.value = .8; l.threshold.value = -7; l.knee.value = 6; l.ratio.value = 10; l.attack.value = .002; l.release.value = .2; way.connect(l).connect(ec.destination); } return way; };
+let way = null; const main = () => { if (!way) { const l = ec.createDynamicsCompressor(); way = ec.createGain(); way.gain.value = IPHONE && alone ? 1.6 : .8; l.threshold.value = -7; l.knee.value = 6; l.ratio.value = 10; l.attack.value = .002; l.release.value = .2; way.connect(l).connect(ec.destination); } return way; };
 const cut = {}, playing = [], droning = [];
 let loading = null; const load = () => { ec ??= newSound(); return (loading ??= Promise.all(['notes.mp3', 'tanpura-low.mp3', 'tanpura-high.mp3'].map(async (f) => ec.decodeAudioData(await (await fetch(f)).arrayBuffer()))).then(([a, ...t]) => { eb = a; tb = t; }).catch((e) => { loading = null; throw e; })); };
-const warm = async () => { const me = run; ec ??= newSound(); await ec.resume(); if (!eb) await load(); if (me !== run) throw 'left'; };
+const warm = async () => { const me = run; ec ??= newSound(); await Promise.race([ec.resume(), new Promise((ok) => setTimeout(ok, 1500))]); if (!eb) await load(); if (me !== run) throw 'left'; };
 // where the first note begins in the file: every decoder adds its own few milliseconds
 let first = null; const firstNote = () => { if (first === null) { const x = eb.getChannelData(0); let i = 0; while (Math.abs(x[i]) < .004) i++; first = Math.max(0, i - Math.round(.002 * eb.sampleRate)); } return first; };
 const UP = Float32Array.from({ length: 33 }, (_, i) => Math.sin(i / 32 * Math.PI / 2)), DOWN = UP.slice().reverse(); // two notes that cross over this way stay equally loud together
@@ -89,8 +89,16 @@ const hush = () => { quiet(playing); quiet(droning); amp = 0; };
 
 // ---- microphone. In the Android app the phone's own microphone is read by the app itself (Mic.java). A browser would take the microphone of
 // Bluetooth earphones, and the phone then turns all their sound down to the quality of a telephone call
+let alone = true; // the microphone is closed. An iPhone is then quieter: it has one loudness for calls and one for everything else
+const anew = (open) => {
+  alone = !open;
+  const old = ec, d = droning.length > 0; if (old) { hush(); droning.length = playing.length = 0; old.suspend().catch(() => {}); Promise.resolve(loading).catch(() => {}).then(() => old.close()).catch(() => {}); }
+  way = null; late_ = 0; gaps = 0; const c = ec = newSound(); c.resume().catch(() => {}); if (d) drone(true);
+  // WebKit can say that the engine runs while its clock stands still (bug 276016)
+  setTimeout(() => { if (ec === c && c.state === 'running' && c.currentTime < .05) c.suspend().then(() => c.resume()).catch(() => {}); }, 1200); return c;
+};
 let mic = null, amp = 0, ampK = 0; const PHONE = window.SadhanaPhone?.micStart ? window.SadhanaPhone : null;
-const micOff = () => { if (!mic) return; if (mic.phone) PHONE.micStop(); else { mic.st.getTracks().forEach((t) => t.stop()); mic.src.disconnect(); } mic = null; soundFor('playback'); };
+const micOff = () => { if (!mic) return; if (mic.phone) PHONE.micStop(); else { mic.st.getTracks().forEach((t) => t.stop()); mic.src.disconnect(); } mic = null; soundFor('playback'); if (IPHONE) anew(); };
 let micSaid = null; const phoneMic = (yes) => micSaid?.(yes); // the answer to the phone's question about the microphone
 const freshMic = (o) => ({ raw: [], f: 0, no: 0, v: null, leak: .012, ...o });
 const micOn = async () => {
@@ -104,10 +112,10 @@ const micOn = async () => {
     if (await earphones()) { st.getTracks().forEach((t) => t.stop()); plain = micAsk(); st = await navigator.mediaDevices.getUserMedia({ audio: plain }); }
     // never the microphone of Bluetooth earphones, if there is another one
     const far_ = /bluetooth|airpods|buds|headset|hands-?free/i; if (far_.test(st.getAudioTracks()[0]?.label || '')) { const o = (await navigator.mediaDevices.enumerateDevices()).find((d) => d.kind === 'audioinput' && d.label && !['default', 'communications'].includes(d.deviceId) && !far_.test(d.label)); if (o) { st.getTracks().forEach((t) => t.stop()); st = await navigator.mediaDevices.getUserMedia({ audio: { ...plain, deviceId: { exact: o.deviceId } } }); } }
-    const c = (ec ??= newSound()), an = c.createAnalyser(), h = c.createBiquadFilter(), l = c.createBiquadFilter(), src = c.createMediaStreamSource(st); c.resume(); // one sound engine for the harmonium and the microphone
+    const c = IPHONE ? anew(1) : (ec ??= newSound()), an = c.createAnalyser(), h = c.createBiquadFilter(), l = c.createBiquadFilter(), src = c.createMediaStreamSource(st); c.resume(); // one sound engine for the harmonium and the microphone
     an.fftSize = 4096; h.type = 'highpass'; h.frequency.value = 70; l.type = 'lowpass'; l.frequency.value = 2500;
-    src.connect(h).connect(l).connect(an);
-    mic = freshMic({ st, src, an, sr: c.sampleRate, b: new Float32Array(4096) });
+    const clean = IPHONE && st.getAudioTracks()[0].getSettings().echoCancellation === true, up = c.createGain(); up.gain.value = clean ? 16 : 1; src.connect(up).connect(h).connect(l).connect(an);
+    mic = freshMic({ clean, st, src, an, sr: c.sampleRate, b: new Float32Array(4096) });
     st.getAudioTracks()[0].onended = () => { mic = null; };
     return true;
   } catch (e) { soundFor('playback'); return false; }
@@ -136,7 +144,7 @@ const listen = (now, dt) => {
   if (!mic) { V = null; return; } if (now - heardAt < .03) return; dt = Math.min(.1, now - heardAt); heardAt = now; V = null; // about 30 times a second is enough, and leaves room for the sound
   const w = micFrame(); if (!w) return; const f = pitch(w[0], w[1], now - mic.no < .3 ? mic.f : 0); echo?.push(loud);
   if (inGap) { gapLeak = Math.max(gapLeak, Math.min(.03, loud)); return; }
-  if (f && loud > 1.5 * mic.leak + .001) {
+  if (f && loud > (mic.clean ? .003 : 1.5 * mic.leak + .001)) {
     mic.f = f; mic.no = now; const x = 12 * Math.log2(f / (D3 * 2 ** (S.sa / 12)));
     mic.raw.push(x); if (mic.raw.length > 3) mic.raw.shift();
     const m = [...mic.raw].sort((a, b) => a - b)[mic.raw.length >> 1];
@@ -146,7 +154,7 @@ const listen = (now, dt) => {
 // singing together with the harmonium: without earphones the microphone hears the harmonium too. How loud that is, is measured while the harmonium plays alone,
 // and only what is clearly louder counts as the learner's voice. The lowest of the last four measures is used, because the learner may hum along in one of them
 let echo = null; const echoOn = () => { echo = mic ? [] : null; };
-const echoOff = (k) => { const x = echo; echo = null; if (!mic || !x || x.length < 5) return; x.sort((a, b) => a - b); (mic.echo ??= []).push(x[Math.floor(x.length * .9)] * k); if (mic.echo.length > 4) mic.echo.shift(); mic.back = Math.min(...mic.echo); mic.leak = clamp(mic.back * 1.2, .002, .06); };
+const echoOff = (k) => { const x = echo; echo = null; if (mic?.clean) { mic.back = .002; return; } if (!mic || !x || x.length < 5) return; x.sort((a, b) => a - b); (mic.echo ??= []).push(x[Math.floor(x.length * .9)] * k); if (mic.echo.length > 4) mic.echo.shift(); mic.back = Math.min(...mic.echo); mic.leak = clamp(mic.back * 1.2, .002, .06); };
 const sure = () => !!mic && mic.back !== undefined && mic.back <= .015; // quiet enough to be certain that it was the learner. Only then it goes into the progress
 const unheard = () => (mic?.back > .015 ? 'I mostly hear the harmonium. With earphones I can hear you.' : 'I cannot hear you yet. Come closer, or sing a little louder.');
 const fold = (v, to) => { const c = v - to; return c - 12 * Math.round(c / 12); }; // any octave counts
@@ -155,8 +163,8 @@ const fold = (v, to) => { const c = v - to; return c - 12 * Math.round(c / 12); 
 let les = null, run = 0;
 const wait = (sec, me = run) => new Promise((ok, no) => setTimeout(() => (me === run ? ok() : no('left')), sec * 1000 / SPEED));
 const step = (f) => { const me = ++run; hearing = null; inGap = false; Promise.resolve(f(me)).catch((e) => { if (e !== 'left') { console.error(e); if (me === run) { hush(); cue('Something went wrong. Tap Next to carry on.', 'q'); ready(); } } }); };
-const cue = (x, c = '') => { const e = $('cue'); if (e) { if (e.textContent !== x) e.textContent = x; e.className = c; } };
-const tip = (x) => { const e = $('tip'); if (e && e.textContent !== x) e.textContent = x; };
+const cue = (x, c = '') => { const e = $('cue'); if (e) { if (said(e) !== x) e.textContent = x; e.className = c; } };
+const tip = (x) => { const e = $('tip'); if (e && said(e) !== x) e.textContent = x; };
 const ready = () => { $('next')?.classList.add('go'); if (!$('deck').hidden) onward(); };
 
 // every frame: the strings, the voice line and the ring
@@ -169,7 +177,7 @@ const frame = (n) => {
   if (line) drawLine(now); if (ring) { const e = $('arc'); if (e) e.style.strokeDashoffset = 289 * (1 - clamp(ring(), 0, 1)); }
 };
 // the voice as a line that moves with time. l.p holds [when, cents from the wanted note, in tune, the wanted note], l.band is what counts as in tune, l.z how far the edges are
-const FAR = '#ff9f8f', trace = () => ({ p: [], hide: false, band: 50, z: 200, to: 0, said: 0, say: '' });
+const trace = () => ({ p: [], hide: false, band: 50, z: 200, to: 0, said: 0, say: '' });
 const keepAt = (l, now, c, ok, to) => { l.to = to; l.p.push([now, c, ok, to]); if (l.p.length > 700) l.p.splice(0, 200); if (now - l.said > .25) { l.said = now; const q = Math.round(c); l.say = Math.abs(q) <= 10 ? 'In tune' : `${Math.abs(q)} cents ${q < 0 ? 'low' : 'high'}`; l.ok = ok; } };
 const drawLine = (now, l = line, id = 'vl') => {
   const o = pen(id); if (!o) return; const [x, w, h] = o, SPAN = 6, Y = (q) => h / 2 - Math.tanh(q / l.z) * h * .46, X = (t) => w - 16 - (now - t) / SPAN * (w - 16), hue = (p) => (p[2] ? OK : Math.abs(p[1]) <= l.band * 2 ? SUN : FAR);
@@ -200,7 +208,7 @@ document.addEventListener('click', (e) => {
 // Screens where the voice is the big picture (voice() above) have it there instead. With a note to match it shows the distance from that note, otherwise from the nearest one
 const me = { l: null, c: 0, k: null, at: -9, said: 0, show: false };
 const meDress = (k) => {
-  const e = $('lv'), no = ['pick', 'raag', 'play'].includes(k); me.show = !no; e.hidden = no; if (no) return; me.l = { ...trace(), band: 50, z: 110, abs: k === 'speak' }; me.k = null; me.at = -9; me.want = null; me.till = 0; e.classList.toggle('off', !mic);
+  const e = $('lv'), no = ['pick', 'raag', 'play'].includes(k) || cur?.opts?.length > 7; me.show = !no; e.hidden = no; if (no) return; me.l = { ...trace(), band: 50, z: 110, abs: k === 'speak' }; me.k = null; me.at = -9; me.want = null; me.till = 0; e.classList.toggle('off', !mic);
   if (!mic) { e.innerHTML = `<button id="mm">${icon('mic')}<span>Turn on the microphone to see your voice</span></button>`; $('mm').onclick = async () => { S.mic = 1; S.asked = Date.now(); save(); if (await micOn()) paint(); else { S.mic = 0; save(); tip(NOMIC); } }; return; }
   e.innerHTML = `<canvas id="${lined() ? 'ml' : 'mc'}" aria-hidden="true"></canvas><p id="lvt"><b></b><small></small></p>${pvHtml(lined())}`; me.said = 0;
 };
@@ -280,7 +288,7 @@ const STEP = {
     go(S.sa); await wait(q.m * 60); tip('When it feels easy, tap Next.');
   },
   async sing(q) {
-    const air = q.how === 'air', H = HOW[q.how], ds = [].concat(q.d), n = Math.max(q.n > 3 ? 3 : q.n, Math.round(q.m * 60 / (Math.max(...ds) + (air ? 7 : 10.3) + ({ mind: 4, wait: 5 }[q.how] || 0)))); let miss = 0;
+    const air = q.how === 'air', H = HOW[q.how], ds = [].concat(q.d).map((d) => (air ? d : Math.max(HOLD, d))), n = Math.max(q.n > 3 ? 3 : q.n, Math.round(q.m * 60 / (Math.max(...ds) + (air ? 7 : 10.3) + ({ mind: 4, wait: 5 }[q.how] || 0)))); let miss = 0;
     startAt(n);
     $('mid').innerHTML = (air ? ringHtml('Sss') : voice('Sa', q.line)) + status;
     await warm(); await wait(.05);
@@ -291,8 +299,8 @@ const STEP = {
       if (!air) { // listen
         cue('Listen', 'q'); ampK = 0; amp = .8; if (line) line.hide = false; quiet(playing);
         if (q.how === 'slide' || q.how === 'srs') { [0, 2, 0].forEach((k, i) => sustain(k, i * 1.4, 1.4 + (i < 2 ? .2 : 0), .8, .12, .25)); }
-        else if (q.how === 'swell') sustain(0, 0, 4.5, .85, 1.8, 1.8); else if (!q.with) sustain(0, 0, 4.4, .8, .1, .8);
-        if (q.with) { sustain(0, 0, 5 + d + .3, .62, .1, .6); await pause(1); echoOn(); await pause(1); tip('Sing along in 3'); await pause(1); tip('Sing along in 2'); await pause(1); echoOff(1); tip('Sing along in 1'); await pause(1); tip('Match your voice to it.'); } // one long note: five seconds to hear it, then the learner joins else await pause(4.5); amp = .15;
+        else if (q.how === 'swell') sustain(0, 0, 4.5, .85, 1.8, 1.8); else if (!q.with) sustain(0, 0, HOLD - .1, .8, .1, .8);
+        if (q.with) { sustain(0, 0, 5 + d + .3, .62, .1, .6); await pause(1); echoOn(); await pause(1); tip('Sing along in 3'); await pause(1); tip('Sing along in 2'); await pause(1); echoOff(1); tip('Sing along in 1'); await pause(1); tip('Match your voice to it.'); } else await pause(HOLD); amp = .15; // together it is one long note: five seconds to hear it, then the learner joins
       }
       if (q.how === 'mind') { cue('Sing it silently', 'q'); await pause(4); }
       if (q.how === 'wait') { cue('Hold it in your mind', 'q'); drone(false); amp = 0; await pause(5); }
@@ -447,7 +455,7 @@ const show = () => { les = 1; $('les').hidden = false; $('sheet').close(); $('ho
 const close = () => { run++; whyEnd(); $('deck').hidden = true; hearing = null; if (P) { S.turn = P.keep; if (P.was) S.now = P.was; P = null; } save(); les = line = ring = picture = view = tgt = null; hush(); micOff(); lock?.release().catch(() => {}); lock = null; $('les').hidden = true; $('home').inert = $('nav').inert = false; document.body.style.overflow = ''; home(); $('hh').focus({ preventScroll: true }); };
 // day n from its start, or from the place where it was left
 const begin = async (n, keep, short) => {
-  if (!mayDay(n)) return plans('locked'); const sec = SECTIONS.findIndex((x) => x.a === n); if (sec >= 0 && !keep && !S[SEEN[sec]] && !(sec && window.__read)) return why(0, () => begin(n, keep, short), sec); sitDown(`Lesson ${lessonOf(n) + 1}, day ${dayIn(n)}: ${DAYS[n - 1].t}`);
+  if (!mayDay(n)) return locked(() => { $('sheet').close(); begin(n, keep, short); }); const sec = SECTIONS.findIndex((x) => x.a === n); if (sec >= 0 && !keep && !S[SEEN[sec]] && !(sec && window.__read)) return why(0, () => begin(n, keep, short), sec); sitDown(`Lesson ${lessonOf(n) + 1}, day ${dayIn(n)}: ${DAYS[n - 1].t}`);
   if (!keep) { S.day = n; S.step = S.turn = 0; S.now = {}; S.short = short ? n : 0; } S.open = 1; save(); show(); warm().catch(() => {});
   if (S.mic === null) return askMic(); if (S.mic && !(await micOn())) { S.mic = 0; save(); return askMic(NOMIC); } paint();
 };
@@ -468,7 +476,7 @@ addEventListener('keydown', (e) => {
 });
 // a call or another app: stop, and wait for the learner
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden || !les || $('deck').hidden || $('rb')?.textContent === 'Stop') return;
+  if (!document.hidden || !les || $('deck').hidden || said($('rb')) === 'Stop') return;
   run++; hearing = null; line = ring = picture = view = tgt = null; hush(); micOff(); $('deck').hidden = true; $('mid').innerHTML = '<p id="tip">You left for a moment. Carry on when you are ready.</p>'; $('foot').innerHTML = lastRow('<button class="go" id="next">Carry on</button>'); $('bk0').onclick = close;
   $('next').onclick = async () => { if (S.mic) await micOn(); paint(); };
 });

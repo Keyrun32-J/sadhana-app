@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-skin="res"><head><meta charset="utf-8">
+<script>{ let m; try { m = localStorage.getItem('sadhana-mode'); } catch (e) {} document.documentElement.dataset.mode = m === 'light' || m === 'dark' ? m : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; }</script>
 <title>Sadhana</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -13,7 +14,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="deck.css"><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="account.css"><link rel="stylesheet" href="sizes.css">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="deck.css"><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="account.css"><link rel="stylesheet" href="sizes.css"><link rel="stylesheet" href="more.css"><link rel="stylesheet" href="lang.css"><link rel="stylesheet" href="touch.css">
 <link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1320x2868.png">
 <link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1206x2622.png">
 <link rel="apple-touch-startup-image" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="open-1260x2736.png">
@@ -39,5 +40,5 @@
   <div id="trans"><button id="back" aria-label="Back"></button><button id="slow"></button><button id="pause" aria-label="Pause"></button><button id="rep1"></button><button id="skip" aria-label="Next part"></button></div></div>
  <div id="foot"></div>
 </div>
-<script>window.SADHANA_LIVE = 1</script><script src="config.js"></script><script src="server.js"></script><script src="chat.js"></script><script src="phone.js"></script><script src="look.js"></script><script src="strings.js"></script><script src="pitch.js"></script><script src="days.js"></script><script src="course.js"></script><script src="lessons.js"></script><script src="app.js"></script><script src="practice.js"></script><script src="deck.js"></script><script src="fly.js"></script><script src="extras.js"></script><script src="intro.js"></script><script src="journey.js"></script><script src="flow.js"></script><script src="growth.js"></script><script src="account.js"></script><script src="pages.js"></script><script src="add.js"></script>
+<script>window.SADHANA_LIVE = 1</script><script src="config.js"></script><script src="lang.js"></script><script src="server.js"></script><script src="chat.js"></script><script src="phone.js"></script><script src="look.js"></script><script src="touch.js"></script><script src="strings.js"></script><script src="pitch.js"></script><script src="days.js"></script><script src="course.js"></script><script src="lessons.js"></script><script src="app.js"></script><script src="practice.js"></script><script src="deck.js"></script><script src="fly.js"></script><script src="extras.js"></script><script src="intro.js"></script><script src="journey.js"></script><script src="flow.js"></script><script src="growth.js"></script><script src="account.js"></script><script src="more.js"></script><script src="pages.js"></script><script src="add.js"></script>
 </body></html>

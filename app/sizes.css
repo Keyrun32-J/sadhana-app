@@ -11,7 +11,6 @@ button.go{min-height:var(--b);font-size:17px;border-radius:24px}button.text{min-
 /* pages */
 .act .go{padding-inline:14px}.len{padding:4px;border-radius:24px}.len button{min-height:40px;padding:0 13px;border-radius:20px}.riy .len button{min-width:42px}.act .go svg{width:16px;height:16px}
 .play{width:42px;height:42px}.play svg{width:16px;height:16px}.mins button{min-height:44px;border-radius:22px}
-#nav{padding-block:8px calc(8px + env(safe-area-inset-bottom))}#nav button{min-height:62px;gap:4px;font-size:12px}#nav svg{width:42px;height:42px;padding:10px}
 .segs button{min-height:40px;padding:0 2px;font-size:14px}.skill:has(>i:empty){grid-template-columns:1fr auto}.skill>i:empty{display:none}#tn .str,#tk{height:min(280px,30vh)}#tk{margin-top:calc(-1*min(280px,30vh))}.path button{min-height:62px}.path b{width:46px;height:46px}.path button{grid-template-columns:46px 1fr}.days b{width:38px;height:38px;font-size:15px}.days button{grid-template-columns:38px 1fr 24px;min-height:50px}
 .top>.bk1{width:var(--bs);min-height:var(--bs);height:var(--bs);padding:0;display:grid;place-items:center;flex:none;border-radius:50%}.top>.bk1+h1{flex:1}.bk1 svg{width:20px;height:20px}
 /* a lesson: the bar */
@@ -29,7 +28,7 @@ button.go{min-height:var(--b);font-size:17px;border-radius:24px}button.text{min-
 #trans{grid-template-columns:repeat(5,1fr);padding-top:2px}#trans button{gap:4px;font-size:12px;align-content:end;border-radius:16px}#trans svg{width:44px;height:44px;padding:12px;margin-block:6px}#trans #pause svg{width:56px;height:56px;padding:15px;margin:0}
 /* a part with a choice has the same last row as every other screen */
 .waits #trans{grid-template-columns:1fr 1fr;gap:var(--gap);padding:10px 0 4px}.waits #trans>:not(#skip):not(#back){display:none!important}.waits #trans #back{display:grid!important}
-.waits #trans :is(#back,#skip){display:grid!important;place-items:center;align-content:center;width:100%;min-height:var(--b);border-radius:24px;font-size:16px;background:var(--shine),#ffffff14;box-shadow:var(--rim)}.waits #trans :is(#back,#skip) svg{display:none}.waits #trans #skip.go{font-size:17px}
+.waits #trans :is(#back,#skip){display:grid!important;place-items:center;align-content:center;width:100%;min-height:var(--b);border-radius:24px;font-size:16px;background:var(--shine),var(--panel);box-shadow:var(--rim)}.waits #trans :is(#back,#skip) svg{display:none}.waits #trans #skip.go{font-size:17px}
 /* parts without keys have room: the picture takes it */
 #les:has(#deck[data-k=breathe]:not([hidden])) #mid{--o:min(320px,42vh)}#les:has(#deck[data-k=speak]:not([hidden])) #mid{--o:min(260px,32vh)}#les:has(#deck[data-k=speak]:not([hidden])) .note{width:min(190px,25vh)}
 /* before the first exercise */
@@ -41,25 +40,25 @@ button.go{min-height:var(--b);font-size:17px;border-radius:24px}button.text{min-
 /* a low window on a computer */
 @media(max-height:600px){#les:has(#deck:not([hidden])) :is(#keys,#fly){height:54px}#les:has(#deck:not([hidden])) #mid>#lane{flex-basis:84px;min-height:84px}#les:has(#deck:not([hidden])) #tip{min-height:22px}#trans button{gap:1px}#over{min-height:30px}}
 /* a wide window: buttons keep the size they have on a phone */
-@media(min-width:600px){#foot>*,#mid>:is(.row,.stack,button,.plan,.lines,.facts),#trans,#seek{width:100%;max-width:440px;margin-inline:auto!important}#tg,#home .row{max-width:440px;margin-inline:auto}#tg{display:block}#sheet .go,#sheet>.wide{max-width:440px;margin-inline:auto}#sheet>.wide{display:block}#nav{padding-inline:max(8px,calc(50% - 220px))}}
+@media(min-width:600px){#foot>*,#mid>:is(.row,.stack,button,.plan,.lines,.facts),#trans,#seek{width:100%;max-width:440px;margin-inline:auto!important}#tg,#home .row{max-width:440px;margin-inline:auto}#tg{display:block}#sheet .go,#sheet>.wide{max-width:440px;margin-inline:auto}#sheet>.wide{display:block}}
 
 /* Circle or Line: beside the picture of the voice, always at the right edge */
-#mid{position:relative}.pv{position:absolute;z-index:2;display:grid;padding:3px;border-radius:20px;background:#0f1b4099;box-shadow:inset 0 0 0 1px #ffffff2e}
+#mid{position:relative}.pv{position:absolute;z-index:2;display:grid;padding:3px;border-radius:20px;background:var(--in);box-shadow:inset 0 0 0 1px var(--hair)}
 .note .pv{top:50%;transform:translateY(-50%);left:calc(50% + min(50vw,220px) - 80px)}#mid>.pv{right:20px;top:38px}#mid>#vl:has(+.pv){width:calc(100% - 70px);margin-right:70px}
 #les #mid .pv button,#tn .pv button{width:54px;min-height:44px;padding:3px 0;border-radius:17px;background:none;box-shadow:none;color:var(--soft);font-size:11px;font-weight:650;line-height:1.1;display:grid;place-items:center;align-content:center;gap:1px;margin:0}
-#les #mid .pv [aria-pressed=true],#tn .pv [aria-pressed=true]{background:#fff;color:var(--dark)}
+#les #mid .pv [aria-pressed=true],#tn .pv [aria-pressed=true]{background:var(--chip);color:var(--chipt)}
 #les .pv button svg,#tn .pv svg{position:static;inset:auto;width:20px;height:20px;transform:none}#les .pv svg :is(circle,path),#les .note .pv svg circle{fill:none;stroke:currentColor;stroke-width:2.2;stroke-dasharray:none;stroke-dashoffset:0}
-#tn .pv{right:12px;top:52px}#vt{display:none;width:100%;height:min(210px,24vh);margin:8px 0 4px;border-radius:24px;background:#16224ab8;box-shadow:var(--rim)}
+#tn .pv{right:12px;top:52px}#vt{display:none;width:100%;height:min(210px,24vh);margin:8px 0 4px;border-radius:24px;background:var(--well);box-shadow:var(--rim)}
 #tn.ln .str,#tn.ln #dial{display:none}#tn.ln #vt{display:block}#tn.ln #tk{height:100px;margin-top:0}
 @media(max-height:600px){#les:has(#deck:not([hidden])) #mid:has(#vl)>#vl{flex-basis:44px;min-height:44px}#mid>.pv{top:32px}}
 /* one note alone, on the line: the keys give way, so that the last row is always seen */
 @media(max-height:800px){#les:has(#vl):has(#fh) :is(#over,#keys,#fly){display:none!important}}
 
 /* your voice, on every class screen */
-#lv{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;min-height:62px;padding:4px 6px 4px 4px;border-radius:22px;background:#16224a99;box-shadow:inset 0 0 0 1px #ffffff2e}#lv[hidden],#les:has(#mid .pv) #lv{display:none}
-#lv canvas{height:54px;width:100%;border-radius:18px;min-width:0}#lv #ml{background:#0f1b4066}#ml+#lvt{display:none}#lv:has(#mc){grid-template-columns:64px 1fr auto}
+#lv{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;min-height:62px;padding:4px 6px 4px 4px;border-radius:22px;background:var(--well);box-shadow:inset 0 0 0 1px var(--hair)}#lv[hidden],#les:has(#mid .pv) #lv{display:none}
+#lv canvas{height:54px;width:100%;border-radius:18px;min-width:0}#lv #ml{background:var(--in)}#ml+#lvt{display:none}#lv:has(#mc){grid-template-columns:64px 1fr auto}
 #lvt{margin:0;min-width:92px;display:grid;line-height:1.15}#lvt :is(b,small){background:none}#lvt b{font-size:19px;font-weight:700;letter-spacing:-.02em}#lvt small{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}#lvt:not(.ok):not(.away) b{font-size:15px}#lvt.ok small{color:var(--ok)}#lvt.away small{color:var(--sun)}
-#lv .pv{position:static;grid-template-columns:1fr 1fr;padding:2px;border-radius:18px}#lv .pv button{width:44px;min-height:44px;padding:2px 0;border-radius:16px;background:none;box-shadow:none;color:var(--soft);font-size:10.5px;font-weight:650;line-height:1.1;display:grid;place-items:center;align-content:center;gap:1px}#lv .pv [aria-pressed=true]{background:#fff;color:var(--dark)}#lv .pv svg{width:18px;height:18px}
+#lv .pv{position:static;grid-template-columns:1fr 1fr;padding:2px;border-radius:18px}#lv .pv button{width:44px;min-height:44px;padding:2px 0;border-radius:16px;background:none;box-shadow:none;color:var(--soft);font-size:10.5px;font-weight:650;line-height:1.1;display:grid;place-items:center;align-content:center;gap:1px}#lv .pv [aria-pressed=true]{background:var(--chip);color:var(--chipt)}#lv .pv svg{width:18px;height:18px}
 #lv.off{display:block;padding:4px;min-height:0}#les:has(#mid .pv) #lv.off{display:none}#mm{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;background:none;box-shadow:none;padding:4px 10px}#mm svg{width:20px;height:20px}
 /* the strip says the note and the distance, so the older line of words keeps only the score and the help button */
 #live :is(#ln,#lh){display:none}#live:has(#fix[hidden]):has(#lp:empty){display:none}
@@ -75,7 +74,6 @@ button.go{min-height:var(--b);font-size:17px;border-radius:24px}button.text{min-
 
 /* large letters (an Android phone can make them 130% or more): a button is as wide as its word needs, and the others share what is left */
 .segs{display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr))}.segs button{padding:0 4px}
-#nav{display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr))}#nav button{padding-inline:3px}
 .notice.line button{flex:none}.sum>b.words{font-size:36px;letter-spacing:-.04em;line-height:1.12;margin-block:2px}
 .lev b{width:auto;min-width:0;flex:0 0 6.4em}
 /* the page inside the Claude app on a phone is about 626 high: the last row of buttons must still be seen whole */
@@ -91,5 +89,23 @@ button.go{min-height:var(--b);font-size:17px;border-radius:24px}button.text{min-
 .rz .mins{grid-template-columns:1fr 1fr}.riy .kd{margin:0 0 14px}
 @media(max-height:660px){#les:has(#deck[data-k=flow]) #live{display:none}}
 /* the three raag sessions, and the hit songs */
-.raags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.raags button{border-radius:24px;min-height:76px;padding:12px;text-align:left;display:grid;align-content:space-between;min-width:0}.raags b{font-size:17px;letter-spacing:-.02em}.raags small{font-size:14px;color:#ffffffd9}
-.hits{margin-bottom:30px}.hits h2{margin:0}.hits>p{margin:2px 0 10px}.hits .songs button{min-height:0}#sheet .link{font:600 16px/1.25 var(--f);color:var(--ink);min-height:48px;border-radius:24px;background:var(--shine),#ffffff14;box-shadow:var(--rim);display:flex;align-items:center;justify-content:center;text-decoration:none;margin:10px 0}
+.raags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.raags button{border-radius:24px;min-height:76px;padding:12px;text-align:left;display:grid;align-content:space-between;min-width:0}.raags b{font-size:17px;letter-spacing:-.02em}.raags small{font-size:14px;color:var(--ink2)}
+.hits{margin-bottom:30px}.hits h2{margin:0}.hits>p{margin:2px 0 10px}.hits .songs button{min-height:0}#sheet .link{font:600 16px/1.25 var(--f);color:var(--ink);min-height:48px;border-radius:24px;background:var(--shine),var(--panel);box-shadow:var(--rim);display:flex;align-items:center;justify-content:center;text-decoration:none;margin:10px 0}
+
+/* room between the rows of a lesson, so that nothing touches */
+#deck{gap:6px}#les:has(#deck:not([hidden])) #mid{gap:8px}#les #mid{padding-bottom:6px!important}#strip{margin-top:2px}
+#nxt{max-height:2.5em}
+/* a lesson that is higher than the window: what gives way first (fitLesson in deck.js) */
+#les[data-t] #mid{gap:5px!important}#les[data-t] :is(#keys,#fly){height:46px!important}#les[data-t] #trans svg{margin-block:0!important}#les[data-t] #tip{min-height:0!important;line-height:1.25!important}#les[data-t]:not(:has(#deck:not([hidden]))) #mid{--o:17vh!important}
+#les:is([data-t="2"],[data-t="3"],[data-t="4"],[data-t="5"]) #over{display:none!important}
+#les:is([data-t="3"],[data-t="4"],[data-t="5"]) :is(#keys,#fly){display:none!important}
+#les:is([data-t="4"],[data-t="5"]) #say{min-height:0!important}#les:is([data-t="4"],[data-t="5"]) #say h2{font-size:16px!important}#les:is([data-t="4"],[data-t="5"]) #mid>:is(#lane,#wheel,#vl,.str:not(:has(+.note))){min-height:0!important;flex-basis:72px!important}
+#les[data-t]:has(#deck[data-k=choose]:not([hidden])) #mid{--o:15vh!important}#les:has(#deck[data-k=sa3]:not([hidden])) #mid>.str{min-height:52px!important}
+#les[data-t="5"] :is(#tip,#txt small){display:none!important}
+/* today: air around the small keyboard, and it stays small in a wide window */
+.hero>.art{margin:12px auto 16px;flex:none}
+@media(max-height:700px) and (max-width:599px){.hero{min-height:0}.hero>.art{display:none}.hero h1{margin-top:6px}}
+@media(min-width:600px){.hero{min-height:0}.hero:has(>.art){min-height:180px;padding-right:310px;justify-content:center}.hero>.art{position:absolute;right:22px;top:50%;width:260px;margin:-61px 0 0}}
+/* sheets: two buttons never touch */
+#sheet button.full,#sheet button.full+.wide,#sheet .wide+.wide,#sheet .go+button{margin-top:10px}.fine{line-height:1.7;margin-bottom:12px}
+#les #mid .pv [aria-pressed=true],#tn .pv [aria-pressed=true]{background:var(--chip)!important;color:var(--chipt)}
