@@ -1,12 +1,12 @@
 // The visitor counter: sadhanaapp.in only, no cookies and nothing kept on the phone. The server side is app/server/visits.sql; KJ sees the numbers on customers/index.html.
-// Where people came from: ?from=... in a posted link (instagram, whatsapp, ...), else the app or site they came from. privacy.html has the button that sets no-count.
+// Where people came from: ?from=... in a posted link (instagram, whatsapp, ...), else the app or site they came from. No button to turn it off (KJ, 2026-12-30: "i don't want to ask"); a no-count set earlier in a browser, and the browser's own privacy signal, are still respected.
 const Count = (() => {
   const q = new URLSearchParams(location.search), ref = document.referrer, ua = navigator.userAgent;
   const host = (() => { try { return new URL(ref).hostname.replace(/^(www|m|l|lm|out)\./, ''); } catch (e) { return ''; } })(), inside = host === location.hostname.replace(/^www\./, '');
   const known = [[/instagram|threads/, 'instagram'], [/facebook|messenger|fb\.|katana/, 'facebook'], [/whatsapp|wa\.me/, 'whatsapp'], [/youtu/, 'youtube'], [/google/, 'google'], [/telegram|t\.me/, 'telegram']];
   const app = /Instagram|Threads|Barcelona/i.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB|Messenger/i.test(ua) ? 'facebook' : '';
   const source = (q.get('from') || q.get('utm_source') || app || known.find(([r]) => r.test(host))?.[1] || (inside ? '' : host) || 'direct').toLowerCase().slice(0, 40), again = q.has('again');
-  const ON = false; // KJ, 2026-12-28: "let's skip that one". To switch it on: true, and bring back the text and the button in privacy.html (git show 38244bf:site/privacy.html)
+  const ON = true; // KJ, 2026-12-30: yes to counting, for the admin page. privacy.html says what is counted: change both together
   let off = !ON || navigator.globalPrivacyControl === true || !/(^|\.)sadhanaapp\.in$/.test(location.hostname); try { off ||= !!localStorage.getItem('no-count'); } catch (e) {}
   const count = (kind) => { if (!off) fetch(`${CONFIG.server.url}/rest/v1/rpc/site_count`, { method: 'POST', keepalive: true, headers: { apikey: CONFIG.server.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_kind: kind, p_source: source, p_test: location.pathname.startsWith('/dev/') }) }).catch(() => {}); };
   // again = sent on to Chrome from inside Instagram or Facebook, so already counted there
@@ -47,7 +47,8 @@ const Count = (() => {
   // the chat. #chat in the address opens it at once
   const talk = $('talk'), dot = document.querySelector('#bub i');
   const chat = () => { if (!talk.open) talk.showModal(); Chat.open($('tb'), 'website'); dot.hidden = true; $('bub').removeAttribute('aria-label'); $('tt').focus(); };
-  for (const b of document.querySelectorAll('[data-chat]')) b.onclick = chat;
+  for (const b of document.querySelectorAll('[data-chat]')) b.onclick = () => { Count.count('chat'); chat(); };
+  for (const a of document.querySelectorAll('a[href="#install"]')) a.addEventListener('click', () => Count.count('how'));
   $('tx').onclick = () => talk.close(); talk.onclick = (e) => { if (e.target === talk) talk.close(); };
   if (location.hash === '#chat') chat(); else if (Chat.used()) Chat.load().then((n) => { dot.hidden = !n; if (n) $('bub').setAttribute('aria-label', 'Chat, we have answered you'); }).catch(() => {});
 }
