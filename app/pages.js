@@ -11,7 +11,7 @@ const week = () => {
   const D = Array.from({ length: 7 }, (_, i) => { const t = new Date(); t.setHours(12); t.setDate(t.getDate() - 6 + i); return [t, (S.log?.[dayKey(+t)] || 0) / 60]; }), n = D.filter((d) => d[1] >= 1).length, m = Math.round(D.reduce((c, d) => c + d[1], 0)), row = inARow();
   return `<h3>${n ? `${m} minute${m === 1 ? '' : 's'} in the last 7 days${row > 1 ? `, ${row} days in a row` : ''}` : 'Your week fills up as you sing'}</h3><div class="week" role="img" aria-label="Practice on ${n} of the last 7 days">${D.map(([t, x], i) => `<span class="${x >= 1 ? 'on' : ''} ${i === 6 ? 'now' : ''}"><i></i>${t.toLocaleDateString('en', { weekday: 'narrow' })}</span>`).join('')}</div>`;
 };
-const saChip = () => `<button class="face" id="set" aria-label="Settings">${icon('set')}</button>${face()}`;
+const saChip = () => `<button class="face" id="odd" aria-label="Tell us">${icon('tell')}</button><button class="face" id="set" aria-label="Settings">${icon('set')}</button>${face()}`;
 // a page shows little at first: the rest of a list, or something that is not needed every day, stands folded under one line
 const folded = (t, inner, open) => `<details class="past" ${open ? 'open' : ''}><summary><span>${t}</span>${icon('down').replace('<svg', '<svg class="cv"')}</summary>${inner}</details>`;
 const tuck = (L, n, t, cls, tag) => { const list = (x) => `<${tag} class="${cls}">${x.join('')}</${tag}>`; return list(L.slice(0, n)) + (L.length > n ? folded(t, list(L.slice(n))) : ''); };

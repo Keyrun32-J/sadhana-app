@@ -133,7 +133,7 @@ const notices = () => {
   if (['trial', 'launch'].includes(a.k) && (near || told)) L.push({ push: told, id: near ? 'trial' + n : 'say' + msg.id, t: `Your free time ends ${inDays(n)}`, d: `${n > 1 ? `On ${longDay(a.end)}. ` : ''}Nothing is charged by itself.`, b: shopOpen() ? 'See memberships' : 'What stays free', go: () => plans() });
   if (a.k === 'leaving' && n <= 7) L.push({ id: 'leaving' + n, t: `Your membership ends ${inDays(n)}`, d: 'You cancelled it. You can still keep it.', b: 'Keep it', go: resume });
   if (a.k === 'member' && Plan.sub.plan === 'year' && n <= 7) L.push({ id: 'renew' + n, t: `Your membership renews ${inDays(n)}`, d: `${CONFIG.plans.year.price} for one more year.`, b: 'Manage', go: () => account() });
-  if (Chat.unread()) L.push({ id: 'chat', t: 'We have answered you', d: 'Your message to Sadhana has an answer.', b: 'Read it', go: () => contact() });
+  if (Chat.unread()) L.unshift({ /* before the ask to sign up, which would hide it */ id: 'chat', t: 'We have answered you', d: 'Your message to Sadhana has an answer.', b: 'Read it', go: () => contact() });
   if (newer()) L.push({ id: 'new' + Plan.settings.version, t: 'A newer Sadhana is ready', d: 'Download it and open the file. Your progress stays.', b: 'Get it', go: () => { location.href = CONFIG.site; } });
   if (mayJoin() && !needJoin() && !Me.now && Object.keys(S.done).length) L.push({ id: 'account', t: 'Keep your progress safe', d: 'With a free account it also comes to a new phone.', b: 'Create account', go: () => signUp() });
   return L.filter((x) => ['problem', 'chat'].includes(x.id) || (x.id === 'join' ? !joinLater : x.id.startsWith('say') ? !Plan.seen[x.id] : Plan.seen[x.id] !== dayKey())); // a sent message that was put away stays away
