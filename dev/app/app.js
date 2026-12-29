@@ -470,7 +470,7 @@ const askMic = (err) => {
 };
 $('x').onclick = () => results() || close(); $('hurt').onclick = hurt;
 addEventListener('keydown', (e) => {
-  if (!les) return; if (e.key === 'Escape') return close(); if (e.key !== 'Tab') return;
+  if (!les || $('sheet').open || pointing) return; if (e.key === 'Escape') return close(); if (e.key !== 'Tab') return;
   const f = [...$('les').querySelectorAll('button,audio,input,[tabindex="0"]')].filter((b) => !b.disabled && b.offsetParent); const a = f[0], z = f.at(-1);
   if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
 });

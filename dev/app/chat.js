@@ -6,9 +6,16 @@ const Chat = (() => {
   let me = ls('sadhana-chat'), lines = [], timer = 0;
   const newKey = () => [...crypto.getRandomValues(new Uint8Array(24))].map((x) => x.toString(16).padStart(2, '0')).join('');
   const call = async (f, body) => {
-    if (!LIVE_) { const L = ls('sadhana-chat-test') || []; if (f === 'chat_send') L.push({ id: L.length + 1, ours: false, body: body.p_body, at: new Date() }); ls('sadhana-chat-test', f === 'chat_delete' ? null : L); return L; }
+    if (!LIVE_) { return played(f, body); }
     let r; try { r = await fetch(`${CONFIG.server.url}/rest/v1/rpc/${f}`, { method: 'POST', headers: { apikey: CONFIG.server.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); } catch (e) { throw Error(OFF); }
     const j = await r.json().catch(() => null); if (!r.ok) throw Error({ chat_slow: SLOW, chat_full: FULL }[j?.message] || 'That did not work. Please try again.'); return j;
+  };
+  // the test version plays our side too: a report moves on after 8 and 20 seconds, a question is answered after 12
+  const played = (f, body) => {
+    let L = ls('sadhana-chat-test') || []; const add = (x) => L.push({ id: L.length + 1, ours: false, at: new Date(), ...x });
+    if (f === 'chat_send' || f === 'chat_report') add({ body: body.p_body, ...(body.p_report && { report: body.p_report, st: 0 }) });
+    for (const l of [...L]) { if (l.ours || l.told) continue; const s = (Date.now() - new Date(l.at)) / 1000; if (l.report) l.st = s > 20 ? 2 : s > 8 ? 1 : 0; if (s > (l.report ? 20 : 12)) { l.told = 1; add({ ours: true, body: l.report ? 'This is fixed now. Thank you for telling us, you made Sadhana better for everyone. (Sample answer of the test version)' : 'Thank you for your question. This is a sample answer of the test version.' }); } }
+    if (f === 'chat_delete') L = []; ls('sadhana-chat-test', L.length ? L : null); return L;
   };
   const last = () => lines.filter((l) => l.ours).at(-1)?.id || 0, unread = () => !!me && last() > (me.seen || 0);
   const load = async () => { if (me) lines = await call('chat_read', { p_key: me.key }) || []; return unread(); };
@@ -16,6 +23,9 @@ const Chat = (() => {
     me ??= { key: newKey(), seen: 0 }; ls('sadhana-chat', me); // kept first, so that an answer is never lost
     lines = await call('chat_send', { p_key: me.key, p_body: text, p_name: name || null, p_email: email || null, p_source: from }); me.known = 1; ls('sadhana-chat', me);
   };
+  // something odd (report.js). what: the drawing of the screen, the page and the phone. The same chat, so the answer comes to the same place
+  const report = async (text, what, from) => { me ??= { key: newKey(), seen: 0 }; ls('sadhana-chat', me); lines = await call('chat_report', { p_key: me.key, p_body: text, p_report: what, p_source: from }); me.known = 1; ls('sadhana-chat', me); };
+  const steps = (n) => { const d = el('div', 'st3'); d.setAttribute('role', 'img'); d.setAttribute('aria-label', ['We got it', 'Looking at it', 'Fixed'][n] || 'We got it'); [['Sa', 'We got it'], ['Re', 'Looking at it'], ['Ga', 'Fixed']].forEach(([s, t], i) => { const k = el('span', i <= n ? 'on' : ''); k.append(el('b', '', s), el('small', '', t)); d.append(k); }); return d; };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const when = (t) => { const d = new Date(t), day = d.toDateString() === new Date().toDateString(); return d.toLocaleString('en-IN', { ...(!day && { day: 'numeric', month: 'short' }), hour: 'numeric', minute: '2-digit' }); };
   // puts the chat into box, and looks for answers as long as it is on the screen
@@ -24,10 +34,10 @@ const Chat = (() => {
     box.className = 'chat'; box.innerHTML = `<p class="chint">Ask us anything about Sadhana. We read every message ourselves, and the answer comes here.</p><div class="clines" role="log" aria-label="Messages" tabindex="0"></div>
       <form novalidate><div class="cwho"><label>Your name <small>if you like</small><input name="who" autocomplete="name" maxlength="60"></label><label>Email <small>if you want the answer there too</small><input name="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120"></label></div>
       <label class="cmsg">Message<textarea name="text" rows="3" maxlength="2000"></textarea></label><p class="cerr" role="alert"></p><button class="go" type="submit">Send</button></form><button type="button" class="text cdel">Delete this chat</button>`;
-    const q = (s) => box.querySelector(s), f = q('form'), list = q('.clines'), err = q('.cerr'); let shown = -1;
+    const q = (s) => box.querySelector(s), f = q('form'), list = q('.clines'), err = q('.cerr'); let shown = '-';
     const draw = () => {
       q('.cwho').hidden = !!me?.known; q('.cdel').hidden = !lines.length; list.hidden = !lines.length; q('.chint').hidden = !!lines.length;
-      if (lines.length !== shown) { shown = lines.length; list.replaceChildren(...lines.map((l) => { const d = el('div', l.ours ? 'cl us' : 'cl'); d.append(el('small', '', `${l.ours ? 'Sadhana' : 'You'}, ${when(l.at)}`), Object.assign(el('p', '', l.body), { translate: false })); return d; })); list.scrollTop = list.scrollHeight; }
+      const sum = lines.map((l) => l.id + ':' + (l.st ?? '')).join(); if (sum !== shown) { shown = sum; list.replaceChildren(...lines.map((l) => { const d = el('div', l.ours ? 'cl us' : 'cl'); d.append(el('small', '', `${l.ours ? 'Sadhana' : 'You'}, ${when(l.at)}`), ...(l.report ? [el('p', '', l.report.what || 'Something is odd'), ...(l.report.why ? [el('p', '', l.report.why)] : [])] : []), ...(l.report && l.body === l.report.why ? [] : [Object.assign(el('p', '', l.body), { translate: false })])); if (l.report) { d.classList.add('rep'); d.append(steps(l.st || 0)); } return d; })); list.scrollTop = list.scrollHeight; }
       if (me && unread()) { me.seen = last(); ls('sadhana-chat', me); }
     };
     const look = async () => { if (!box.isConnected || !box.getClientRects().length) return clearInterval(timer); if (!document.hidden && me?.known) try { await load(); draw(); } catch (e) { /* the next look tries again */ } };
@@ -43,5 +53,5 @@ const Chat = (() => {
     };
     draw(); look(); timer = setInterval(look, 7000);
   };
-  return { open, load, unread, used: () => !!me };
+  return { open, load, unread, report, steps, used: () => !!me };
 })();

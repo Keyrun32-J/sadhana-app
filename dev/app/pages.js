@@ -1,5 +1,6 @@
 // The four pages: Today, Course, Practice and Tuner
-let tab = S.tab || 'today';
+const TABS_ = ['today', 'course', 'practice', 'tuner', 'progress', 'songs', 'more', 'play']; // an unknown page would leave the app empty. #les also has data-t (fitLesson), but is no link
+let tab = TABS_.includes(S.tab) ? S.tab : 'today';
 const TABS = { today: 'Today', course: 'Course', practice: 'Riyaaz', tuner: 'Tuner', progress: 'Progress' }; // Songs opens from Today and Riyaaz
 let songsFrom = 'practice'; // the page from which Songs was opened, for its Back button
 const go2 = (t) => { tuneOff(); if (tab === 'play') jamOff(); if (t === 'songs' && tab !== 'songs') songsFrom = tab; tab = S.tab = t; stage = group = null; save(); home(); scrollTo(0, 0); $('hh').focus({ preventScroll: true }); };
@@ -10,7 +11,7 @@ const week = () => {
   const D = Array.from({ length: 7 }, (_, i) => { const t = new Date(); t.setHours(12); t.setDate(t.getDate() - 6 + i); return [t, (S.log?.[dayKey(+t)] || 0) / 60]; }), n = D.filter((d) => d[1] >= 1).length, m = Math.round(D.reduce((c, d) => c + d[1], 0)), row = inARow();
   return `<h3>${n ? `${m} minute${m === 1 ? '' : 's'} in the last 7 days${row > 1 ? `, ${row} days in a row` : ''}` : 'Your week fills up as you sing'}</h3><div class="week" role="img" aria-label="Practice on ${n} of the last 7 days">${D.map(([t, x], i) => `<span class="${x >= 1 ? 'on' : ''} ${i === 6 ? 'now' : ''}"><i></i>${t.toLocaleDateString('en', { weekday: 'narrow' })}</span>`).join('')}</div>`;
 };
-const saChip = () => `<button class="face" id="set" aria-label="Settings">${icon('set')}</button>${face()}`;
+const saChip = () => `<button class="face" id="odd" aria-label="Tell us">${icon('tell')}</button><button class="face" id="set" aria-label="Settings">${icon('set')}</button>${face()}`;
 // a page shows little at first: the rest of a list, or something that is not needed every day, stands folded under one line
 const folded = (t, inner, open) => `<details class="past" ${open ? 'open' : ''}><summary><span>${t}</span>${icon('down').replace('<svg', '<svg class="cv"')}</summary>${inner}</details>`;
 const tuck = (L, n, t, cls, tag) => { const list = (x) => `<${tag} class="${cls}">${x.join('')}</${tag}>`; return list(L.slice(0, n)) + (L.length > n ? folded(t, list(L.slice(n))) : ''); };
@@ -86,7 +87,7 @@ const dock = () => {
   const at = ['songs', 'more', 'play'].includes(tab) ? 'practice' : tab; for (const b of $('nav').querySelectorAll('button')) if (b.dataset.t === at) { b.setAttribute('aria-current', 'page'); const w = OS === 'android' ? 60 : b.offsetWidth; $('drop').style.left = b.offsetLeft + (b.offsetWidth - w) / 2 + 'px'; $('drop').style.width = w + 'px'; } else b.removeAttribute('aria-current');
 };
 new ResizeObserver(() => dock()).observe($('nav'));
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) go2(b.dataset.t); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (b) go2(b.dataset.t); });
 const changeSa = (then) => { show(); const f = S.mic; P = { s: [], keep: S.turn }; $('dots').innerHTML = ''; $('say').innerHTML = '<p>Sa is your home note</p><h2 id="h" tabindex="-1">Find the Sa that feels easy.</h2><span id="turns" hidden></span>'; const was = S.sa; $('foot').innerHTML = lastRow('<button id="next" class="go">This is easy</button>'); $('next').onclick = () => { S.saok = 1; close(); then?.(); }; $('bk0').onclick = () => { S.sa = was; close(); }; $('h').focus({ preventScroll: true }); step(async () => { if (f) await micOn(); return STEP.choose({ m: 3 }); }); };
 // one practice on its own, outside the course: the place in the day's lesson is kept
 // one practice, or a riyaaz of min minutes with several parts

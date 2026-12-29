@@ -35,8 +35,8 @@ let leftAt = 0; document.addEventListener('visibilitychange', () => { if (docume
 // the phone's own Back button closes what is open, instead of leaving the app. One extra step in the browser's history stands for "something is open".
 // The Android app has its own way (phoneBack in native.js)
 {
-  let step_ = false, mine_ = false; const deep = () => !!les || $('sheet').open || tab !== 'today';
+  let step_ = false, mine_ = false; const deep = () => !!les || !!pointing || $('sheet').open || tab !== 'today';
   const keep = () => { if (typeof phoneBack !== 'undefined') return; try { if (deep() && !step_) { history.pushState({ open: 1 }, ''); step_ = true; } else if (!deep() && step_) { step_ = false; mine_ = true; history.back(); } } catch (e) {} };
-  addEventListener('popstate', () => { if (mine_) { mine_ = false; return keep(); } if (!step_) return; step_ = false; if ($('sheet').open) $('sheet').close(); else if (les) close(); else if (tab !== 'today') go2('today'); keep(); });
+  addEventListener('popstate', () => { if (mine_) { mine_ = false; return keep(); } if (!step_) return; step_ = false; if (pointing) unpoint(); else if ($('sheet').open) $('sheet').close(); else if (les) close(); else if (tab !== 'today') go2('today'); keep(); });
   const o = new MutationObserver(keep); o.observe($('les'), { attributeFilter: ['hidden'] }); o.observe($('sheet'), { attributeFilter: ['open'] }); o.observe(document.documentElement, { attributeFilter: ['data-tab'] });
 }

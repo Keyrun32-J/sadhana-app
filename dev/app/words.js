@@ -2031,4 +2031,37 @@ In this lesson: {n} parts|इस पाठ में: {1} हिस्से|य
 More film songs|और फ़िल्मी गाने|आणखी चित्रपट गीते
 Earlier sessions|पहले के सत्र|आधीची सत्रे
 Warm up, songs and practice|वॉर्म-अप, गाने और अभ्यास|वॉर्म-अप, गाणी आणि सराव
+Tell us|हमें बताएँ|आम्हाला सांगा
+Something is odd|कुछ अजीब लग रहा है|काहीतरी विचित्र वाटतंय
+Touch it on the screen, and we will look at it|स्क्रीन पर उसे छुएँ, हम देखेंगे|स्क्रीनवर त्याला स्पर्श करा, आम्ही पाहू
+I have a question|मेरा एक सवाल है|माझा एक प्रश्न आहे
+We answer you here, in the app|हम यहीं ऐप में जवाब देंगे|आम्ही इथेच ॲपमध्ये उत्तर देऊ
+Your messages and our answers|आपके संदेश और हमारे जवाब|तुमचे संदेश आणि आमची उत्तरे
+Touch whatever seems odd|जो अजीब लगे, उसे छुएँ|जे विचित्र वाटते त्याला स्पर्श करा
+Is this the one?|क्या यही है?|हेच आहे का?
+Yes, this|हाँ, यही|हो, हेच
+Not here|यहाँ नहीं|इथे नाही
+What is odd about it?|इसमें क्या अजीब है?|यात काय विचित्र आहे?
+What is odd?|क्या अजीब है?|काय विचित्र आहे?
+Does not work|काम नहीं करता|चालत नाही
+Looks wrong|गलत दिखता है|चुकीचे दिसते
+Sounds wrong|गलत सुनाई देता है|चुकीचे ऐकू येते
+Does not hear me|मुझे नहीं सुनता|माझा आवाज ऐकत नाही
+I do not understand it|समझ नहीं आता|समजत नाही
+Just feels odd|बस अजीब लगता है|फक्त विचित्र वाटते
+Say more, if you like|चाहें तो और लिखें|हवे असल्यास आणखी लिहा
+Send this drawing of the screen|स्क्रीन का यह चित्र भेजें|स्क्रीनचे हे चित्र पाठवा
+Drawing of the screen|स्क्रीन का चित्र|स्क्रीनचे चित्र
+We also get the page, the app version and your kind of phone. Never your voice.|हमें पेज, ऐप का वर्शन और फ़ोन का प्रकार भी मिलता है। आपकी आवाज़ कभी नहीं।|आम्हाला पान, ॲपची आवृत्ती आणि फोनचा प्रकारही मिळतो. तुमचा आवाज कधीच नाही.
+Please tap what is odd, or write a few words.|कृपया चुनें कि क्या अजीब है, या कुछ शब्द लिखें।|काय विचित्र आहे ते निवडा, किंवा थोडे शब्द लिहा.
+Thank you, we got it|धन्यवाद, हमें मिल गया|धन्यवाद, आम्हाला मिळाले
+Each step lights up one more note. At Ga it is fixed.|हर कदम पर एक और सुर जलता है। ग पर वह ठीक हो चुका है।|प्रत्येक टप्प्यावर आणखी एक स्वर उजळतो. ग वर ते दुरुस्त झालेले असते.
+Our answer comes to you here, in the app.|हमारा जवाब यहीं ऐप में आएगा।|आमचे उत्तर इथेच ॲपमध्ये येईल.
+Back to the lesson|पाठ पर वापस|धड्याकडे परत
+We got it|हमें मिला|मिळाले
+Looking at it|देख रहे हैं|पाहत आहोत
+Fixed|ठीक हुआ|दुरुस्त
+When you report something odd|जब आप कुछ अजीब बताते हैं|तुम्ही काही विचित्र कळवता तेव्हा
+We get what you wrote, the page and lesson, a drawing of the screen made from its buttons and words if you leave it ticked, the last faults of the app, its version, its language, and your kind of phone. No photo, and never your voice. It belongs to the same chat, so deleting the chat removes it too.|हमें आपका लिखा हुआ, पेज और पाठ, टिक रहने पर स्क्रीन के बटनों और शब्दों से बना चित्र, ऐप की पिछली गड़बड़ियाँ, उसका वर्शन, उसकी भाषा और आपके फ़ोन का प्रकार मिलता है। कोई फ़ोटो नहीं, और आपकी आवाज़ कभी नहीं। यह उसी चैट का हिस्सा है, इसलिए चैट हटाने पर यह भी हट जाता है।|आम्हाला तुम्ही लिहिलेले, पान आणि धडा, टिक ठेवल्यास स्क्रीनवरील बटणे आणि शब्दांपासून बनवलेले चित्र, ॲपमधील शेवटचे बिघाड, त्याची आवृत्ती, त्याची भाषा आणि तुमच्या फोनचा प्रकार मिळतो. फोटो नाही, आणि तुमचा आवाज कधीच नाही. हे त्याच चॅटचा भाग आहे, त्यामुळे चॅट काढल्यास हेही निघून जाते.
+Cancel|रद्द करें|रद्द करा
 `;

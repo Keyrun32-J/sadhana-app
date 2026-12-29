@@ -54,6 +54,7 @@ const T = (() => {
   T.page = () => { walk(document.documentElement); eye.takeRecords(); };
   if (LANG !== 'en') document.addEventListener('DOMContentLoaded', T.page); // what was on the page before this file
   T.missed = missed;
+  T.en = (n) => { const x = was.get(n); return x && x[1] === n.data ? x[0] : n.data; }; // the English of one piece of text
   T.said = (e) => { if (!e) return ''; let s = ''; const w = document.createTreeWalker(e, 4); for (let n; n = w.nextNode();) { const x = was.get(n); s += x && x[1] === n.data ? x[0] : n.data; } return s; };
   return T;
 })();
