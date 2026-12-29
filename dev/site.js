@@ -1,5 +1,5 @@
 // The visitor counter: sadhanaapp.in only, no cookies and nothing kept on the phone. The server side is app/server/visits.sql; KJ sees the numbers on customers/index.html.
-// Where people came from: ?from=... in a posted link (instagram, whatsapp, ...), else the app or site they came from. privacy.html has the button that sets no-count.
+// Where people came from: ?from=... in a posted link (instagram, whatsapp, ...), else the app or site they came from. No button to turn it off (KJ, 2026-12-30: "i don't want to ask"); a no-count set earlier in a browser, and the browser's own privacy signal, are still respected.
 const Count = (() => {
   const q = new URLSearchParams(location.search), ref = document.referrer, ua = navigator.userAgent;
   const host = (() => { try { return new URL(ref).hostname.replace(/^(www|m|l|lm|out)\./, ''); } catch (e) { return ''; } })(), inside = host === location.hostname.replace(/^www\./, '');
