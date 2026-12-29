@@ -94,13 +94,16 @@ $('moreb').onclick = () => { fold($('more').hidden); if (!$('more').hidden) $('m
 const OS = /Android/.test(navigator.userAgent) ? 'android' : /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ios' : 'pc'; document.documentElement.dataset.os = OS;
 const glide = (box) => {
   const p = el('i', '', 'pill'), B = () => [...box.querySelectorAll('button')].filter((b) => b.offsetWidth); p.setAttribute('aria-hidden', true); box.prepend(p); let x0 = null, held = false, first = true, over = null;
-  const at = (x, w) => { p.style.width = w + 'px'; p.style.transform = `translateX(${x}px)`; }, near = (x) => B().reduce((a, b) => (Math.abs(b.offsetLeft + b.offsetWidth / 2 - x) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - x) ? b : a));
+  const at = (x, w) => { p.style.width = w + 'px'; p.style.transform = `translateX(${x}px) scale(${held ? '1.07,1.1' : '1,1'})`; }, near = (x) => B().reduce((a, b) => (Math.abs(b.offsetLeft + b.offsetWidth / 2 - x) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - x) ? b : a));
   const snug = () => { box.style.setProperty('--k', 1); const L = B(); if (!L.length) return; const words = L.map((b) => b.querySelector('span')).filter(Boolean), k = words.length ? Math.min(...words.map((t) => (t.parentElement.offsetWidth - 5) / t.offsetWidth)) : (box.parentElement.clientWidth - 14) / (L.at(-1).offsetLeft + L.at(-1).offsetWidth); if (k < 1) box.style.setProperty('--k', Math.max(.6, k * .99).toFixed(3)); };
   box.glide = () => { snug(); const b = B().find((x) => x.getAttribute('aria-pressed') === 'true'); if (!b || held) return; if (first) { p.style.transition = 'none'; at(b.offsetLeft, b.offsetWidth); p.offsetWidth; p.style.transition = ''; first = false; } else at(b.offsetLeft, b.offsetWidth); };
   const mark = (b) => { if (over === b) return; over?.classList.remove('over'); over = b; b?.classList.add('over'); }, end = () => { x0 = null; held = false; box.classList.remove('held'); mark(null); };
-  box.addEventListener('pointerdown', (e) => { if (OS === 'ios' && e.isPrimary && !e.button) x0 = e.clientX; });
-  box.addEventListener('pointermove', (e) => { if (x0 === null || !e.isPrimary) return; if (!held) { if (Math.abs(e.clientX - x0) < 6) return; held = true; box.setPointerCapture(e.pointerId); box.classList.add('held'); } const L = B(), x = e.clientX - box.getBoundingClientRect().left - box.clientLeft, b = near(x), w = b.offsetWidth; mark(b); at(Math.max(L[0].offsetLeft, Math.min(L.at(-1).offsetLeft + L.at(-1).offsetWidth - w, x - w / 2)), w); });
-  box.addEventListener('pointerup', () => { const b = held && over; end(); if (b) { b.click(); box.glide(); } }); box.addEventListener('pointercancel', () => { end(); box.glide(); }); box.addEventListener('lostpointercapture', () => { if (held) { end(); box.glide(); } });
+  // no pointer capture: a finger is already held by the button it touched, and taking it over ends the movement
+  let eat = 0; box.addEventListener('pointerdown', (e) => { if (OS === 'ios' && e.isPrimary && !e.button) x0 = e.clientX; });
+  addEventListener('pointermove', (e) => { if (x0 === null || !e.isPrimary) return; if (!held) { if (Math.abs(e.clientX - x0) < 6) return; held = true; box.classList.add('held'); } const L = B(), x = e.clientX - box.getBoundingClientRect().left - box.clientLeft, b = near(x), w = b.offsetWidth; mark(b); at(Math.max(L[0].offsetLeft, Math.min(L.at(-1).offsetLeft + L.at(-1).offsetWidth - w, x - w / 2)), w); });
+  addEventListener('pointerup', () => { const b = held && over; end(); if (b) { eat = 0; b.click(); eat = Date.now(); box.glide(); } }); addEventListener('pointercancel', () => { if (x0 !== null) { end(); box.glide(); } });
+  box.addEventListener('click', (e) => { if (Date.now() - eat < 400) { eat = 0; e.stopPropagation(); e.preventDefault(); } }, true); // the finger's own click after a slide
+  box.addEventListener('touchmove', (e) => { if (held) e.preventDefault(); }, { passive: false });
   new ResizeObserver(() => box.glide()).observe(box); document.fonts?.ready.then(() => box.glide());
 };
 glide($('views'));
