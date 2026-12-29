@@ -27,7 +27,7 @@ const Chat = (() => {
     const q = (s) => box.querySelector(s), f = q('form'), list = q('.clines'), err = q('.cerr'); let shown = -1;
     const draw = () => {
       q('.cwho').hidden = !!me?.known; q('.cdel').hidden = !lines.length; list.hidden = !lines.length; q('.chint').hidden = !!lines.length;
-      if (lines.length !== shown) { shown = lines.length; list.replaceChildren(...lines.map((l) => { const d = el('div', l.ours ? 'cl us' : 'cl'); d.append(el('small', '', `${l.ours ? 'Sadhana' : 'You'}, ${when(l.at)}`), el('p', '', l.body)); return d; })); list.scrollTop = list.scrollHeight; }
+      if (lines.length !== shown) { shown = lines.length; list.replaceChildren(...lines.map((l) => { const d = el('div', l.ours ? 'cl us' : 'cl'); d.append(el('small', '', `${l.ours ? 'Sadhana' : 'You'}, ${when(l.at)}`), Object.assign(el('p', '', l.body), { translate: false })); return d; })); list.scrollTop = list.scrollHeight; }
       if (me && unread()) { me.seen = last(); ls('sadhana-chat', me); }
     };
     const look = async () => { if (!box.isConnected || !box.getClientRects().length) return clearInterval(timer); if (!document.hidden && me?.known) try { await load(); draw(); } catch (e) { /* the next look tries again */ } };

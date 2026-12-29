@@ -155,8 +155,8 @@ const fold = (v, to) => { const c = v - to; return c - 12 * Math.round(c / 12); 
 let les = null, run = 0;
 const wait = (sec, me = run) => new Promise((ok, no) => setTimeout(() => (me === run ? ok() : no('left')), sec * 1000 / SPEED));
 const step = (f) => { const me = ++run; hearing = null; inGap = false; Promise.resolve(f(me)).catch((e) => { if (e !== 'left') { console.error(e); if (me === run) { hush(); cue('Something went wrong. Tap Next to carry on.', 'q'); ready(); } } }); };
-const cue = (x, c = '') => { const e = $('cue'); if (e) { if (e.textContent !== x) e.textContent = x; e.className = c; } };
-const tip = (x) => { const e = $('tip'); if (e && e.textContent !== x) e.textContent = x; };
+const cue = (x, c = '') => { const e = $('cue'); if (e) { if (said(e) !== x) e.textContent = x; e.className = c; } };
+const tip = (x) => { const e = $('tip'); if (e && said(e) !== x) e.textContent = x; };
 const ready = () => { $('next')?.classList.add('go'); if (!$('deck').hidden) onward(); };
 
 // every frame: the strings, the voice line and the ring
@@ -468,7 +468,7 @@ addEventListener('keydown', (e) => {
 });
 // a call or another app: stop, and wait for the learner
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden || !les || $('deck').hidden || $('rb')?.textContent === 'Stop') return;
+  if (!document.hidden || !les || $('deck').hidden || said($('rb')) === 'Stop') return;
   run++; hearing = null; line = ring = picture = view = tgt = null; hush(); micOff(); $('deck').hidden = true; $('mid').innerHTML = '<p id="tip">You left for a moment. Carry on when you are ready.</p>'; $('foot').innerHTML = lastRow('<button class="go" id="next">Carry on</button>'); $('bk0').onclick = close;
   $('next').onclick = async () => { if (S.mic) await micOn(); paint(); };
 });

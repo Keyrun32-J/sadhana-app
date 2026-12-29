@@ -38,7 +38,7 @@ const plan = () => (P ? P.s : lesson(S.day).s).map((q) => q.m * 60);
 let mins = [];
 // one line over the keys says what comes next, as in the first app
 const upNext = () => {
-  const c = $('cue')?.textContent || '', name = (L) => { const w = L.n.slice(0, 6).map((n) => cap(n.k)).join(' '); return L.n.length > 6 ? w + ' ...' : w; };
+  const c = said($('cue')), name = (L) => { const w = L.n.slice(0, 6).map((n) => cap(n.k)).join(' '); return L.n.length > 6 ? w + ' ...' : w; };
   if ($('pause').dataset.on || WAITS.includes(cur?.k)) return ''; if (cur?.k === 'phrase' && view?.L && at_) { if (/^Listen/.test(c)) return 'Next: now you sing'; if (/^Breathe/.test(c)) return 'Next: ' + name(view.L); if (at_.i + 1 < at_.n) return 'Next: ' + (cur.both ? 'the next line' : 'listen again'); }
   if (cur?.k === 'flow' && at_) return /^(Listen|Breathe)/.test(c) ? 'Then sing' : view?.soon ? 'Next: ' + name(view.L) : view?.after ? 'Then: ' + name(view.after.L) : 'The last note';
   if (P && !P.min) return ''; const q = P ? P.s[(P.at || 0) + 1] : lesson(S.day).s[S.step + 1], z = q?.make ? q.make() : q; return z ? 'After this: ' + z.h : P ? 'Last part' : 'Last part of today';
@@ -51,7 +51,7 @@ const deckFrame = (dt) => {
   // a key lights while the harmonium plays it, and gets a violet mark while the voice is on it. In the ear games the keys keep the secret
   const secret = ['quiz', 'ear'].includes(cur?.k), t = view?.L ? (ear() - view.T) / view.bt : 0, on = secret ? null : view?.L ? (view.play ? view.L.n.find((n) => t >= n.at && t < n.at + n.b)?.s ?? null : null) : amp > .5 ? ampK : null;
   let v = V === null || secret || !hearing ? null : Math.round(V); while (v !== null && v < LOWEST) v += 12; while (v !== null && v > HIGHEST) v -= 12;
-  mark1(lit, on, 'on'); lit = on; const u = upNext(); if ($('nxt').textContent !== u) $('nxt').textContent = u; mark1(sang, v, 'v'); sang = v; flyFrame();
+  mark1(lit, on, 'on'); lit = on; const u = upNext(); if (said($('nxt')) !== u) $('nxt').textContent = u; mark1(sang, v, 'v'); sang = v; flyFrame();
 };
 $('pos').oninput = () => { held = $('pos').value / 1000; const all = mins.reduce((a, b) => a + b, 0); $('t0').textContent = mmss(held * all); };
 $('pos').onchange = () => {

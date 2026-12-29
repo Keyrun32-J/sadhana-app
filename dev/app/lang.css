@@ -1,0 +1,9 @@
+/* the language switch, and room for Hindi and Marathi: their letters have signs above and below the line */
+.lang{display:flex;gap:4px;padding:4px;border-radius:24px;background:#0f1b4066;box-shadow:inset 0 0 0 1px #ffffff2e;width:100%;box-sizing:border-box}
+.lang button{flex:1;min-width:0;min-height:44px;border-radius:20px;padding:4px 6px;background:none;box-shadow:none;font-size:16px;font-weight:600;line-height:1.3}
+.lang button[aria-pressed=true]{background:var(--sun);color:var(--sunt)}
+.set.lng{display:block}.set.lng b{margin-bottom:8px}
+:is(html:lang(hi),html:lang(mr)) *{letter-spacing:0!important}
+:is(html:lang(hi),html:lang(mr)) :is(h1,h2,h3){line-height:1.3}
+:is(html:lang(hi),html:lang(mr)) .hero .act{flex-wrap:wrap}:is(html:lang(hi),html:lang(mr)) .hero .act .go{flex:1 0 auto}
+.hi .lang+.mark{margin-top:4px}.hi .lang~.wel .str{height:min(14.5vh,130px)}

@@ -4,8 +4,10 @@
 const SEMI = { S: 0, r: 1, R: 2, g: 3, G: 4, M: 5, 'M#': 6, P: 7, d: 8, D: 9, n: 10, N: 11 };
 const NAME = { S: 'Sa', r: 're', R: 'Re', g: 'ga', G: 'Ga', M: 'Ma', 'M#': 'Ma', P: 'Pa', d: 'dha', D: 'Dha', n: 'ni', N: 'Ni' };
 const SPOKEN = { r: 'komal Re', g: 'komal Ga', 'M#': 'tivra Ma', d: 'komal Dha', n: 'komal Ni' };
+// In Hindi and Marathi the same words are shown in Devanagari (dev in RAAG, one syllable for each syllable of words)
+const syllables = (words) => { if (LANG !== 'en') for (const r of Object.values(RAAG)) { const i = r.words.indexOf(words); if (i >= 0) return r.dev[i]; } return words; };
 const line_ = (str, words) => {
-  const half = str.startsWith('h:'), u = half ? .5 : 1, w = words?.split(' ').filter((x) => x !== '/'), n = []; let bar = 0, at = 0;
+  const half = str.startsWith('h:'), u = half ? .5 : 1, w = syllables(words)?.split(' ').filter((x) => x !== '/'), n = []; let bar = 0, at = 0;
   for (const tok of (half ? str.slice(2) : str).trim().split(/\s+/)) {
     if (tok === '/') { bar++; continue; }
     const [sw, b] = tok.split(':'), base = sw.replace(/['.]/g, ''), oct = sw.endsWith("'") ? 12 : sw.endsWith('.') ? -12 : 0, beats = (+b || 1) * u;
@@ -38,18 +40,21 @@ const RAAG = {
     ph: ['S:3 D. S R:2 S:3', 'S R G:3 R S R D. S:3', 'G:2 R G P:2 G:3 R S:2', 'G P D:2 P:2 G:4', 'P G D P:2 G R G:3', "G P D S':4 D P G:2", "S' R' G':2 R' S':2 D:2 S':3", "S' D P:2 G R G P G R S:4"],
     song: ["S' S' D P / G R S R / G:2 P G / D P G:2", "G P D S' / D P G R / G P D P / G R S:2", "G G P:2 / D P D:2 / S':2 S' S' / D R' S':2", "S' R' G' R' / S' S' D P / G P D P / G R S:2"],
     words: ['saan jha bha ii / a ba gaa o / saa re mi / la ka ra', 'su ra ke san / ga ma na ko / jo do dhii re / dhii re -', 'e ka e / ka taa raa / cham ke ga / ga na mein', 'ma na mein jaa / ge gii ta ha / maa re pyaa re / pyaa re -'],
+    dev: ['साँ झ भ ई / अ ब गा ओ / सा रे मि / ल क र', 'सु र के सं / ग म न को / जो ड़ो धी रे / धी रे -', 'ए क ए / क ता रा / चम के ग / ग न में', 'म न में जा / गे गी त ह / मा रे प्या रे / प्या रे -'],
     text: ['साँझ भई अब गाओ, सारे मिल कर', 'सुर के संग मन को जोड़ो धीरे धीरे', 'एक एक तारा चमके गगन में', 'मन में जागे गीत हमारे प्यारे प्यारे'], mean: ['Evening has come. Sing now, all together.', 'Join your mind to the note, slowly, slowly.', 'One by one, the stars shine in the sky.', 'Our dear songs wake in the heart.'],
     taan: ["h:S R G P D P G R / S R G R S R G P / G P D S' D P G P / D P G P G R S:2", "h:S' D P G D P G R / P G R S G R S D. / S R G P D S' R' S' / D P G P G R S:2"], tihai: 'h:G P G R S:2 G P G R S:2 G P G R S:12' },
   yaman: { n: 'Yaman', set: 'S R G M# P D N', home: 'Ga', aroh: "N. R G M# D N S':2", avaroh: "S' N D P M# G R S:2", pakad: ['N. R G:2 / R S', 'P M# G R / S:2'],
     ph: ['S:3 N.:2 D. N. R:2 S:3', 'N. R G:3 R:2 N. R S:3', 'G:2 R G M#:2 G:3 R S:2', 'N. R G M# P:3 M# G:3', 'M# D N:2 D P:3 M# G:2', "G M# D N S':4 N R' S':2", "N R' G':3 R' S':2 N D N S':3", "S' N D P:2 M# G:2 R G R:2 S:4"],
     song: ["S' N D P / M# D P M# / G:2 R G / M# G R S", 'N. R G M# / D N D:2 / P:2 M# G / R G R S', "G G M# D / N D N:2 / S':2 S' S' / N R' S':2", "N R' G' R' / S' N D P / M# D P M# / G R S:2"],
     words: ['dii pa ja le / gha ra aan ga / na mein aa / ii rai naa -', 'shaan ta sa ma / ya mein su / ra la ha / raa - e -', 'chaan da cha dhe / ja ba nii / la ga ga / na mein -', 'ma na kaa pan / chhii gii ta su / naa e dhii re / dhii re -'],
+    dev: ['दी प ज ले / घ र आँ ग / न में आ / ई रै ना -', 'शां त स म / य में सु / र ल ह / रा - ए -', 'चाँ द च ढ़े / ज ब नी / ल ग ग / न में -', 'म न का पं / छी गी त सु / ना ए धी रे / धी रे -'],
     text: ['दीप जले घर आँगन में, आई रैना', 'शांत समय में सुर लहराए', 'चाँद चढ़े जब नील गगन में', 'मन का पंछी गीत सुनाए धीरे धीरे'], mean: ['Lamps are lit at home. Night has come.', 'In the quiet hour, the note sways.', 'When the moon climbs in the blue sky,', 'the bird of the heart sings, slowly, slowly.'],
     taan: ['h:N. R G M# G R S:2 / N. R G M# P M# G R / G M# D N D P M# G / M# P M# G R G R S', "h:S' N D P M# G M# D / N D P M# G R G M# / N. R G M# D N R' S' / N D P M# G R S:2"], tihai: 'h:G M# G R S:2 G M# G R S:2 G M# G R S:12' },
   kafi: { n: 'Kafi', set: 'S R g M P D n', home: 'Pa', aroh: "S R g M P D n S'", avaroh: "S' n D P M g R S", pakad: ['S S R R / g g M M', 'P:4'],
     ph: ['S:3 R g:2 R S:3', 'n.:2 S R g:2 M g R:2 S:2', 'R g M P:3 M P:2 g R:2', 'M P D n D P:3 M P:3', 'P:2 M g:2 R g M P:3', "M P D n S':4 n D P:2", "S' R' g' R' S':3 n D n S':2", "S' n D P:2 M P g:2 R:2 S:4"],
     song: ['S S R R / g g M M / P:2 M P / D P g R', 'R g M P / D n D P / M P g R / M g R S', "M M P D / n n S':2 / S':2 R' S' / n D P:2", "R' g' R' S' / n D P M / P D M P / g:2 R S"],
     words: ['ran ga bha rii / ri tu aa ii / sa khii rii / khe lo ho rii', 'phuu la khi le / hain daa lii daa / lii chhaa ii ha / ri yaa lii -', 'dho la ba je / au ra paa / ya la chha / ma ke -', 'gaa o mi la / ke phaa gu na / ke sun da ra / gii ta -'],
+    dev: ['रं ग भ री / ऋ तु आ ई / स खी री / खे लो हो री', 'फू ल खि ले / हैं डा ली डा / ली छा ई ह / रि या ली -', 'ढो ल ब जे / औ र पा / य ल छ / म के -', 'गा ओ मि ल / के फा गु न / के सुं द र / गी त -'],
     text: ['रंग भरी ऋतु आई सखी री, खेलो होरी', 'फूल खिले हैं डाली डाली, छाई हरियाली', 'ढोल बजे और पायल छमके', 'गाओ मिल के फागुन के सुंदर गीत'], mean: ['The season of colour is here, my friend. Play Holi.', 'Flowers open on every branch. All is green.', 'The drum plays and anklets ring.', 'Sing together the lovely songs of spring.'],
     taan: ['h:S R g M P M g R / S R g M P D P M / P D n D P M g R / M P M g R g R S', "h:S' n D P M P D n / D P M g R g M P / M P D n S' R' S' n / D P M P g R S:2"], tihai: 'h:g M g R S:2 g M g R S:2 g M g R S:12' },
 };

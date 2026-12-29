@@ -177,7 +177,7 @@ const reminders = (now = Date.now()) => {
   if (a.end && ['trial', 'launch', 'leaving'].includes(a.k) && r.trial) for (const d of [3, 1]) { const t = at(a.end - d * DAY, 10); if (t > now) L.push({ id: d, at: t, title: `Your ${a.k === 'leaving' ? 'membership' : 'free time'} ends ${inDays(d)}`, text: a.k === 'leaving' ? 'You can still keep it.' : 'Nothing is charged by itself. See what stays free.' }); }
   return L;
 };
-const phonePlan = () => { try { window.SadhanaPhone?.plan(JSON.stringify(reminders())); } catch (e) {} };
+const phonePlan = () => { try { window.SadhanaPhone?.plan(JSON.stringify(reminders().map((r) => ({ ...r, title: T(r.title), text: T(r.text) })))); } catch (e) {} };
 
 // ---- drafts, true to what the app does today. A lawyer or KJ has to complete them before launch
 const LEGAL = {
@@ -196,5 +196,5 @@ const isoDay = (n) => { const d = new Date(Date.now() + n * DAY); return `${d.ge
 const situation = async (k) => { const x = TESTS[k][1](); Plan.test = { k, launch: x.launch || { on: false, until: null }, notice: x.notice }; Plan.joined = x.left === undefined ? Date.now() : Date.now() + (x.left - CONFIG.trialDays) * DAY + 60000; Plan.seen = { offer: Plan.seen.offer }; const sub = x.sub ? { plan: 'year', status: x.sub[0], until: Date.now() + x.sub[1] * DAY } : null; Plan.sub = sub; savePlan(); if (Me.now) await Server.setSub(Me.now, sub, Plan.joined); phonePlan(); };
 const tools = () => showSheet(`<h2 id="sh" tabindex="-1">Test tools</h2><p class="read">Choose a moment, and the app behaves as it would for that customer. Your own progress is not touched. These tools are only in the test version.</p><div class="stack">${Object.entries(TESTS).map(([k, [t]]) => `<button class="wide" data-do="set" data-k="${k}" aria-pressed="${(Plan.test?.k || 'launch') === k}">${t}</button>`).join('')}<button class="wide" data-do="sample">See Progress with sample numbers</button>${window.SadhanaPhone ? '<button class="wide" data-do="ping">Send a test reminder in 1 minute</button>' : ''}<p id="err" class="err" role="status"></p><button class="go" data-do="back">Back</button></div>`, {
   set: async (b) => { await situation(b.dataset.k); $('sheet').close(); go2('today'); }, sample: () => { sample = makeSample(); $('sheet').close(); go2('progress'); },
-  ping: () => { askPhone(); window.SadhanaPhone.plan(JSON.stringify([...reminders(), { id: 99, at: Date.now() + 60000, title: 'Your free time ends in 3 days', text: 'A test reminder from Sadhana.' }])); $('err').textContent = 'Close the app now. The reminder comes in a minute or two.'; },
+  ping: () => { askPhone(); window.SadhanaPhone.plan(JSON.stringify([...reminders(), { id: 99, at: Date.now() + 60000, title: T('Your free time ends in 3 days'), text: T('A test reminder from Sadhana.') }])); $('err').textContent = 'Close the app now. The reminder comes in a minute or two.'; },
 });
