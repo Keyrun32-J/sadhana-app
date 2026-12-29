@@ -56,7 +56,7 @@ let gaps = 0; const soundCheck = () => { const n = ec?.playbackStats?.underrunEv
 // how long the sound takes to reach the ear. Bluetooth takes longer, and not every phone says so
 let late_ = 0, wireless = false, askedAt = 0; const lag = () => { const now = performance.now(); if (window.SadhanaPhone?.wireless && now - askedAt > 4000) { askedAt = now; wireless = SadhanaPhone.wireless(); } const o = ec.outputLatency || 0; late_ += (Math.min(.4, wireless && o < .1 ? .18 : o) - late_) * .1; return late_; };
 // everything meets here. A limiter catches the loudest moments, when the harmonium, a Dha and the tanpura fall together, so nothing ever crackles
-let way = null; const main = () => { if (!way) { const l = ec.createDynamicsCompressor(); way = ec.createGain(); way.gain.value = IPHONE && alone ? 1.6 : .8; l.threshold.value = -7; l.knee.value = 6; l.ratio.value = 10; l.attack.value = .002; l.release.value = .2; way.connect(l).connect(ec.destination); } return way; };
+let way = null; const main = () => { if (!way) { const l = ec.createDynamicsCompressor(); way = ec.createGain(); way.gain.value = IPHONE && alone ? 1.6 : .8; l.threshold.value = -7; l.knee.value = 6; l.ratio.value = 10; l.attack.value = .002; l.release.value = .2; outOf(way, l); } return way; };
 const cut = {}, playing = [], droning = [];
 let loading = null; const load = () => { ec ??= newSound(); return (loading ??= Promise.all(['notes.mp3', 'tanpura-low.mp3', 'tanpura-high.mp3'].map(async (f) => ec.decodeAudioData(await (await fetch(f)).arrayBuffer()))).then(([a, ...t]) => { eb = a; tb = t; }).catch((e) => { loading = null; throw e; })); };
 const warm = async () => { const me = run; ec ??= newSound(); await Promise.race([ec.resume(), new Promise((ok) => setTimeout(ok, 1500))]); if (!eb) await load(); if (me !== run) throw 'left'; };
@@ -105,6 +105,7 @@ const micOn = async () => {
   if (mic) return true;
   if (PHONE) { let r = PHONE.micStart(); if (r === 'ask') r = (await new Promise((ok) => { micSaid = ok; })) ? PHONE.micStart() : 'no'; if (r === 'on') { ec ??= newSound(); mic = freshMic({ phone: 1, at: performance.now(), b: new Float32Array(2048) }); } return r === 'on'; }
   try {
+    if (IPHONE && loading && !eb) await Promise.race([loading.catch(() => {}), new Promise((ok) => setTimeout(ok, 6000))]); // the engine that loads the sounds is closed before the microphone opens
     soundFor('play-and-record');
     // echo cancelling is off on purpose: with it an Android phone treats the sound as a phone call, and the harmonium breaks up
     let plain = micAsk(), st = await navigator.mediaDevices.getUserMedia({ audio: plain });
@@ -117,7 +118,7 @@ const micOn = async () => {
     const clean = IPHONE && st.getAudioTracks()[0].getSettings().echoCancellation === true, up = c.createGain(); up.gain.value = clean ? 16 : 1; src.connect(up).connect(h).connect(l).connect(an);
     mic = freshMic({ clean, st, src, an, sr: c.sampleRate, b: new Float32Array(4096) });
     st.getAudioTracks()[0].onended = () => { mic = null; };
-    return true;
+    if (IPHONE && !S.hear && !asking_ && les) await hearAsk(); return true;
   } catch (e) { soundFor('playback'); return false; }
 };
 const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));

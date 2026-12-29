@@ -22,7 +22,7 @@ const settings = (say) => {
   $('ch').onclick = () => { $('sheet').close(); tuneOff(); jamOff(); changeSa(); }; $('sx').onclick = () => $('sheet').close();
   $('mb').onclick = () => { S.mic = S.mic ? 0 : null; if (!S.mic) tuneOff(); save(); home(); settings(S.mic === null ? 'The app will ask when you start' : ''); };
   $('sheet').querySelectorAll('[data-v]').forEach((e) => { e.oninput = () => { (S.vol ??= {})[e.dataset.v] = e.value / 100; if (e.dataset.v === 't' && droning.length) droning[0][1].gain.setTargetAtTime(TAN * vol('t'), ec.currentTime, .05); }; e.onchange = () => save(); });
-  if ($('eb')) $('eb').onclick = () => { S.ear = S.ear ? 0 : 1; save(); tuneOff(); micOff(); settings(say); };
+  if ($('hb')) $('hb').onclick = hearTest; if ($('eb')) $('eb').onclick = () => { S.ear = S.ear ? 0 : 1; save(); tuneOff(); micOff(); settings(say); };
   if (!$('sheet').open) $('sheet').showModal(); $('sh').focus({ preventScroll: true });
 };
 $('sheet').onclick = (e) => { if (e.target === $('sheet')) $('sheet').close(); };

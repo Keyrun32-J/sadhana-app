@@ -2064,4 +2064,17 @@ Fixed|ठीक हुआ|दुरुस्त
 When you report something odd|जब आप कुछ अजीब बताते हैं|तुम्ही काही विचित्र कळवता तेव्हा
 We get what you wrote, the page and lesson, a drawing of the screen made from its buttons and words if you leave it ticked, the last faults of the app, its version, its language, and your kind of phone. No photo, and never your voice. It belongs to the same chat, so deleting the chat removes it too.|हमें आपका लिखा हुआ, पेज और पाठ, टिक रहने पर स्क्रीन के बटनों और शब्दों से बना चित्र, ऐप की पिछली गड़बड़ियाँ, उसका वर्शन, उसकी भाषा और आपके फ़ोन का प्रकार मिलता है। कोई फ़ोटो नहीं, और आपकी आवाज़ कभी नहीं। यह उसी चैट का हिस्सा है, इसलिए चैट हटाने पर यह भी हट जाता है।|आम्हाला तुम्ही लिहिलेले, पान आणि धडा, टिक ठेवल्यास स्क्रीनवरील बटणे आणि शब्दांपासून बनवलेले चित्र, ॲपमधील शेवटचे बिघाड, त्याची आवृत्ती, त्याची भाषा आणि तुमच्या फोनचा प्रकार मिळतो. फोटो नाही, आणि तुमचा आवाज कधीच नाही. हे त्याच चॅटचा भाग आहे, त्यामुळे चॅट काढल्यास हेही निघून जाते.
 Cancel|रद्द करें|रद्द करा
+Can you hear the harmonium?|क्या आपको हारमोनियम सुनाई दे रहा है?|तुम्हाला हार्मोनियम ऐकू येतंय का?
+It is playing now. Turn the volume up.|यह अभी बज रहा है। आवाज़ बढ़ाएँ।|ते आत्ता वाजत आहे. आवाज वाढवा.
+And now?|और अब?|आणि आता?
+The sound now takes another way. Please listen for a moment.|आवाज़ अब दूसरे रास्ते से आ रही है। थोड़ा सुनें।|आवाज आता दुसऱ्या मार्गाने येतोय. थोडं ऐका.
+Yes, I hear it|हाँ, सुनाई दे रहा है|हो, ऐकू येतंय
+No, I hear nothing|नहीं, कुछ सुनाई नहीं दे रहा|नाही, काहीच ऐकू येत नाही
+Still nothing?|अब भी कुछ नहीं?|अजूनही काही नाही?
+Press the volume button while it plays, turn off Bluetooth, and close other apps that use sound.|बजते समय आवाज़ का बटन दबाएँ, ब्लूटूथ बंद करें और आवाज़ वाले दूसरे ऐप बंद करें।|वाजत असताना आवाजाचं बटण दाबा, ब्लूटूथ बंद करा आणि आवाज वापरणारी इतर ॲप बंद करा.
+Try once more|फिर से कोशिश करें|पुन्हा प्रयत्न करा
+Go on without|बिना आवाज़ आगे बढ़ें|आवाजाशिवाय पुढे जा
+No sound?|आवाज़ नहीं आ रही?|आवाज येत नाही?
+The app can try other ways|ऐप दूसरे रास्ते आज़मा सकता है|ॲप दुसरे मार्ग वापरून पाहू शकतं
+Check|जाँचें|तपासा
 `;
