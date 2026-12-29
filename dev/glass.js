@@ -37,6 +37,8 @@
     const frame = (t) => {
       requestAnimationFrame(frame); const y = scrollY;
       if (y !== last) {
+        // the chat button steps aside while reading on, and where the contact buttons are; scrolling back brings it back
+        if (last >= 0 && Math.abs(y - last) > 2) root.classList.toggle('down', y > last); root.classList.toggle('there', $('#contact').getBoundingClientRect().top < innerHeight * .8);
         last = y; root.classList.toggle('first', y < innerHeight * .4); for (const s of T) { const b = s.getBoundingClientRect(), way = b.height - innerHeight; s.p = way > 0 ? Math.max(0, Math.min(1, -b.top / way)) : 0; s.style.setProperty('--p', s.p.toFixed(4)); }
         const k = Math.min(2, Math.floor(how.p * 3)); steps.forEach((e, i) => { e.classList.toggle('on', i === k); e.classList.toggle('past', i < k); }); scr.forEach((e, i) => e.classList.toggle('on', i === k));
       }

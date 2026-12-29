@@ -24,5 +24,5 @@ void main(){vec2 q=(gl_FragCoord.xy*2.-R)/min(R.x,R.y);vec2 o=vec2(0.,-.42*R.y/m
     draw(t, p, dark, still) { this.size(); const to = dark ? 1 : 0; d = d === null || still ? to : d + (to - d) * .14; m = m.map((v, i) => v + (w[i] - v) * .06);
       const lerp = (a, b) => a + (b - a) * d, b = [lerp(1, 10 / 255), lerp(249 / 255, 17 / 255), lerp(241 / 255, 48 / 255)];
       g.uniform2f(U.R, c.width, c.height); g.uniform1f(U.T, still ? 1 : t / 1000); g.uniform1f(U.P, p); g.uniform1f(U.D, d); g.uniform2f(U.M, m[0], m[1]); g.uniform3f(U.B, ...b);
-      const asp = Math.max(c.width, c.height) / Math.min(c.width, c.height); g.uniform1f(U.S, (c.width < c.height ? .74 : .47) * Math.exp(p * Math.log(8 * asp))); g.drawArrays(g.TRIANGLES, 0, 3); } };
+      const asp = Math.max(c.width, c.height) / Math.min(c.width, c.height); g.uniform1f(U.S, (c.width < c.height ? Math.min(.74, .39 * c.height / c.width) : c.clientHeight < 500 ? .3 : .47) * Math.exp(p * Math.log(8 * asp))); g.drawArrays(g.TRIANGLES, 0, 3); } };
 })();
