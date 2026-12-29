@@ -4,15 +4,18 @@
 const WAYS = [{ tag: 1, echo: 1 }, { tag: 0, echo: 1 }, { tag: 1, echo: 0 }, { tag: 1, nomic: 1 }];
 const wayNow = () => WAYS[S.snd] || WAYS[0];
 const sink = IPHONE ? document.body.appendChild(Object.assign(document.createElement('audio'), { hidden: true, playsInline: true })) : null;
-const sinkOn = () => { if (sink && (sink.srcObject || !sink.dataset.ok) && sink.paused) sink.play().then(() => { sink.dataset.ok = 1; }).catch(() => {}); };
+const sinkOn = () => { if (sink && (sink.srcObject ? ec?.state === 'running' && !document.hidden : !sink.dataset.ok) && sink.paused) sink.play().then(() => { sink.dataset.ok = 1; }).catch(() => {}); };
+// an <audio> element whose engine has stopped plays its last moment again and again (KJ, 2026-12-29, after It hurts). So it is silenced before the engine stops
+const sinkOff = () => { if (sink) { sink.pause(); sink.srcObject = null; } };
 // everything the app plays comes out of w. l is the limiter
 const outOf = (w, l) => {
   if (!IPHONE) return void w.connect(l).connect(ec.destination);
-  if (wayNow().tag && ec.createMediaStreamDestination) { const d = ec.createMediaStreamDestination(); w.connect(l).connect(d); sink.srcObject = d.stream; sinkOn(); }
-  else { sink.pause(); sink.srcObject = null; w.connect(ec.destination); } // without the limiter too: exactly the way that was loud in sound.html
+  if (wayNow().tag && ec.createMediaStreamDestination) { const d = ec.createMediaStreamDestination(); w.connect(l).connect(d); sink.srcObject = d.stream; sinkOn(); const c = ec; c.addEventListener('statechange', () => { if (c !== ec || sink.srcObject !== d.stream) return; if (c.state === 'running') sinkOn(); else sink.pause(); }); }
+  else { sinkOff(); w.connect(ec.destination); } // without the limiter too: exactly the way that was loud in sound.html
 };
 // a touch allows the element to play, also later on
 if (IPHONE) for (const t of ['touchend', 'click']) addEventListener(t, sinkOn, true);
+document.addEventListener('visibilitychange', () => { if (sink) document.hidden ? sink.pause() : sinkOn(); });
 let asking_ = false;
 const hearAsk = async () => {
   if (asking_) return; asking_ = true; const wanted = S.mic, d = document.body.appendChild(document.createElement('dialog')); d.id = 'hear'; d.setAttribute('aria-labelledby', 'ht_'); d.oncancel = (e) => e.preventDefault(); let k = 0, at = WAYS.includes(WAYS[S.snd]) ? S.snd : 0, play, low = [];

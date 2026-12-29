@@ -91,7 +91,7 @@ const hush = () => { quiet(playing); quiet(droning); amp = 0; };
 // Bluetooth earphones, and the phone then turns all their sound down to the quality of a telephone call
 let alone = true; // the microphone is closed. An iPhone is then quieter: it has one loudness for calls and one for everything else
 const anew = (open) => {
-  alone = !open;
+  alone = !open; sinkOff();
   const old = ec, d = droning.length > 0; if (old) { hush(); droning.length = playing.length = 0; old.suspend().catch(() => {}); Promise.resolve(loading).catch(() => {}).then(() => old.close()).catch(() => {}); }
   way = null; late_ = 0; gaps = 0; const c = ec = newSound(); c.resume().catch(() => {}); if (d) drone(true);
   // WebKit can say that the engine runs while its clock stands still (bug 276016)
