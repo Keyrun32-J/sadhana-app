@@ -43,6 +43,7 @@ header .go{min-height:46px;padding:0 20px;font-size:15px;white-space:nowrap}
 @supports not (clip-path:inset(0)){.half.d{opacity:var(--p,0)}}
 
 .install{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px clamp(40px,7vw,110px);align-items:start}
+.install [hidden]{display:none!important}.seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:22px;padding:4px;border-radius:28px;background:var(--glass);box-shadow:var(--rim)}.seg button{min-height:46px;padding:0 26px;border:0;border-radius:23px;background:none;color:inherit;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}.seg{position:relative;isolation:isolate}.seg::before{content:'';position:absolute;z-index:-1;inset:4px calc(50% + 2px) 4px 4px;border-radius:23px;background:var(--chip);box-shadow:var(--rim);transition:transform .45s cubic-bezier(.3,1.35,.45,1)}.seg:has([data-os=ip][aria-pressed=true])::before{transform:translateX(calc(100% + 4px))}.seg [aria-pressed=true]{color:var(--chipt)}@media(prefers-reduced-motion:reduce){.seg::before{transition:none}}
 .install ol{display:grid;gap:24px;margin:34px 0 32px;counter-reset:n}.install li{counter-increment:n;position:relative;padding-left:62px}.install li::before{content:counter(n);position:absolute;left:0;top:-2px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 8%,#fff,#ffd9a6 38%,#ffc27a 70%,#f2a071);color:#2b1a08;font-weight:700;font-size:19px}
 .install li p{margin-top:4px;color:var(--soft)}.install li b{color:var(--ink)}.install .fine{margin-top:12px}
 .scan{display:none;align-items:center;gap:18px;margin-top:28px;max-width:360px;font-size:15px}.scan img{border-radius:12px;flex:none}@media(min-width:900px) and (hover:hover){.scan{display:flex}}
@@ -64,6 +65,7 @@ footer{display:grid;gap:16px;padding-block:44px 104px}
 }
 /* a low window on a computer or a phone on its side: nothing is pinned over the words */
 @media(max-height:540px){.say h1{font-size:30px}.say p{font-size:16px}.say{gap:8px;inset:84px 20px auto}.sa{display:none}.how .phone{--h:min(440px,100svh - 100px)}.steps h2{font-size:28px}}
+@media(max-width:380px) and (max-height:640px){.say h1{font-size:31px}.say{gap:10px;top:90px}.say p{font-size:16px;line-height:1.4}}
 @media(max-width:360px){header .go{padding:0 14px}.mark{font-size:18px}header{padding-left:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(prefers-reduced-transparency:reduce){header{background:var(--bg)!important;backdrop-filter:none!important}}

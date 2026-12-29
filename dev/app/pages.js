@@ -83,7 +83,7 @@ const home = () => {
 // the menu stays on the page, and its drop of light glides to the chosen button
 const dock = () => {
   if (!$('drop')) $('nav').innerHTML = '<i id="drop"></i>' + Object.entries(TABS).map(([k, t]) => `<button data-t="${k}">${icon(k)}<span>${t}</span></button>`).join('');
-  const at = ['songs', 'more', 'play'].includes(tab) ? 'practice' : tab; for (const b of $('nav').querySelectorAll('button')) if (b.dataset.t === at) { b.setAttribute('aria-current', 'page'); $('drop').style.left = b.offsetLeft + 'px'; $('drop').style.width = b.offsetWidth + 'px'; } else b.removeAttribute('aria-current');
+  const at = ['songs', 'more', 'play'].includes(tab) ? 'practice' : tab; for (const b of $('nav').querySelectorAll('button')) if (b.dataset.t === at) { b.setAttribute('aria-current', 'page'); const w = OS === 'android' ? 60 : b.offsetWidth; $('drop').style.left = b.offsetLeft + (b.offsetWidth - w) / 2 + 'px'; $('drop').style.width = w + 'px'; } else b.removeAttribute('aria-current');
 };
 new ResizeObserver(() => dock()).observe($('nav'));
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) go2(b.dataset.t); });

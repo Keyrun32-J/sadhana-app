@@ -18,11 +18,11 @@ const paintMode = () => {
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', r.dataset.mode === 'light' ? '#bfe0fc' : '#1a2750');
 };
 paintMode();
-// the new look opens as a circle from the button b, where the browser can do that
+// the new look opens as a circle from the button b, where the browser can do that. Not in Safari's engine: a test browser with it crashed there
 const setMode = (m, b) => {
   MODE = m; try { localStorage.setItem('sadhana-mode', m); } catch (e) {} const r = document.documentElement, was = r.dataset.mode;
   const go = () => { paintMode(); if (r.dataset.mode !== was && !les) home(); document.querySelectorAll('[data-md]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.md === m)); };
-  const same = m === 'auto' ? (dusk.matches ? 'dark' : 'light') === was : m === was; if (same || !b || !document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return go();
+  const same = m === 'auto' ? (dusk.matches ? 'dark' : 'light') === was : m === was; if (same || !b || !document.startViewTransition || /^Apple/.test(navigator.vendor) || matchMedia('(prefers-reduced-motion:reduce)').matches) return go();
   const q = b.getBoundingClientRect(), x = q.x + q.width / 2, y = q.y + q.height / 2, R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   document.startViewTransition(go).ready.then(() => r.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
 };

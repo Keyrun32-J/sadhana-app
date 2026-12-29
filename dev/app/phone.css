@@ -1,7 +1,9 @@
 /* Home Screen app: the page also fills the space behind the clock, so the lesson bar starts below it */
-#bar{padding-top:calc(12px + env(safe-area-inset-top))!important}
+#les #bar{padding-top:calc(10px + env(safe-area-inset-top))!important}
 html{-webkit-text-size-adjust:100%}
 @media(max-height:720px){.hi{padding-top:calc(16px + env(safe-area-inset-top))}}
+/* the clock and battery of a Home Screen app are always white: in the light look the sky starts darker behind them */
+html[data-mode=light]{--sky:linear-gradient(#14204ad9 55%,#14204a00) 0 0/100% calc(env(safe-area-inset-top,0px)*1.25) no-repeat,radial-gradient(90% 40% at 92% 0,#7cbdf5,#7cbdf500),radial-gradient(80% 40% at 0 34%,#ffdca8,#ffdca800),radial-gradient(110% 42% at 80% 102%,#ffbfa3,#ffbfa300),linear-gradient(#bfe0fc,#ffeedb 52%,#ffdcc6)!important}
 /* how to put Sadhana on the Home Screen */
 #add{width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;padding:0;background:var(--sky),var(--bg)!important;backdrop-filter:none;box-shadow:none;overflow:auto}#add::before{display:none}
 #add .hi{justify-content:safe center;gap:20px}#add img{width:84px;border-radius:20px;box-shadow:var(--deep)}#add .hi h1{margin:0}#add p{font-size:17px;line-height:1.4}

@@ -15,7 +15,7 @@ const Count = (() => {
 })();
 
 // The download button. Instagram and Facebook open links in a small browser of their own, which often cannot save an app,
-// so from there the page is first opened in Chrome. An iPhone is told that there is no version for it yet.
+// so from there the page is first opened in Chrome. An iPhone gets the web app instead (app/), which goes to the Home Screen from Safari.
 {
   const $ = (i) => document.getElementById(i), ua = navigator.userAgent, android = /Android/i.test(ua);
   const inside = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Threads|Barcelona/i.test(ua);
@@ -32,10 +32,16 @@ const Count = (() => {
   const page = location.host + location.pathname;
   const chrome = `intent://${page}?from=${encodeURIComponent(Count.source)}&again=1#Intent;scheme=https;package=com.android.chrome;end`;
   for (const b of document.querySelectorAll('[data-get]')) b.addEventListener('click', (e) => {
-    if (iphone) { e.preventDefault(); Count.count('iphone'); show('Only for Android, for now', 'Sadhana does not have an iPhone version yet. If you have an Android phone too, open this page there.'); return; }
+    if (iphone) { e.preventDefault(); Count.count('iphone'); location.href = 'app/'; return; }
     if (inside && android) { e.preventDefault(); Count.count('inside'); show('Open this page in Chrome first', 'Apps cannot always be downloaded from inside Instagram or Facebook. Tap the button, then tap Download again. If nothing opens, tap the three dots at the top right and choose to open the page in your browser.', chrome); return; }
     Count.count('get');
   });
+
+  // Android or iPhone: the steps to install. An iPhone sees its own at once, and its own button at the top
+  const os = (k) => { for (const x of ['an', 'ip']) for (const e of document.querySelectorAll('.install .' + x)) e.hidden = x !== k; for (const b of document.querySelectorAll('[data-os]')) b.setAttribute('aria-pressed', b.dataset.os === k); };
+  for (const b of document.querySelectorAll('[data-os]')) b.onclick = () => os(b.dataset.os);
+  for (const a of document.querySelectorAll('[data-ip]')) a.addEventListener('click', () => { if (iphone) Count.count('iphone'); });
+  if (iphone) { os('ip'); const g = document.querySelector('.hero [data-get]'); g.textContent = 'Get it for iPhone'; g.href = 'app/'; document.querySelector('[data-free]').textContent = 'Free, for iPhone and iPad.'; }
 
   // the chat. #chat in the address opens it at once
   const talk = $('talk'), dot = document.querySelector('#bub i');

@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <script>{ let m; try { m = localStorage.getItem('sadhana-mode'); } catch (e) {} const r = document.documentElement; r.dataset.mode = m === 'light' || m === 'dark' ? m : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; r.classList.add('js'); }</script>
 <title>Sadhana: learn Hindustani singing</title>
-<meta name="description" content="A 27-week beginner course in Hindustani singing, ten minutes a day. Sing into your phone and see every note you hit. Free for Android.">
+<meta name="description" content="A 27-week beginner course in Hindustani singing, ten minutes a day. Sing into your phone and see every note you hit. Free for Android and iPhone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#a9d6fb">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sadhana">
 <meta property="og:url" content="https://sadhanaapp.in/">
 <meta property="og:title" content="Learn to sing Hindustani music, ten minutes a day">
-<meta property="og:description" content="Sing into your phone and see every note you hit. Free for Android.">
+<meta property="og:description" content="Sing into your phone and see every note you hit. Free for Android and iPhone.">
 <meta property="og:image" content="https://sadhanaapp.in/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,7 +34,7 @@
   <div class="still"><img src="symbol.svg" alt=""></div><canvas id="bloom" aria-hidden="true"></canvas>
   <div class="say"><h1>Learn to sing Hindustani music, ten minutes a day</h1><p>Sing into your phone. Sadhana listens, and shows you every note you hit.</p></div>
   <div class="sa" aria-hidden="true">Sa</div>
-  <div class="do"><a class="go" data-get href="../Sadhana.apk">Download for Android</a><p>Free. 4.4 MB, Android 7 or newer. <a href="#install">How to install</a></p></div>
+  <div class="do"><a class="go" data-get href="../Sadhana.apk">Download for Android</a><p><span data-free>Free, for Android and iPhone.</span> <a href="#install">How to install</a></p></div>
 </div></section>
 
 <section id="how" class="how" data-p><div class="pin">
@@ -64,24 +64,33 @@
 <section id="install" class="install">
   <div>
     <h2>Install it in three steps</h2>
-    <p class="lead">Sadhana is not in the Play Store yet, so your phone asks a few extra questions. That is normal for an app from a website.</p>
-    <ol>
+    <div class="seg" role="group" aria-label="Your phone"><button data-os="an" aria-pressed="true">Android</button><button data-os="ip" aria-pressed="false">iPhone</button></div>
+    <p class="lead an">Sadhana is not in the Play Store yet, so your phone asks a few extra questions. That is normal for an app from a website.</p>
+    <p class="lead ip" hidden>Sadhana is not in the App Store. You add it from Safari, and it takes less than a minute.</p>
+    <ol class="ip" hidden>
+      <li><h3>Open the app in Safari</h3><p>Tap the button below. If this page is open inside Instagram or WhatsApp, open it in Safari first.</p></li>
+      <li><h3>Add it to your Home Screen</h3><p>Tap <b>Share</b>, the square with an arrow. On newer iPhones it is behind the <b>three dots</b>. Then choose <b>Add to Home Screen</b> and tap <b>Add</b>.</p></li>
+      <li><h3>Open Sadhana from its icon</h3><p>It now opens like any other app. Allow the microphone when it asks, so it can hear you sing.</p></li>
+    </ol>
+    <ol class="an">
       <li><h3>Download the file</h3><p>Tap the button below. If Chrome says the file might be harmful, choose <b>Download anyway</b>. It says this about apps from any website.</p></li>
       <li><h3>Open it</h3><p>Tap <b>Open</b>, or find <b>Sadhana.apk</b> in your Downloads. If your phone asks, allow your browser to install apps. You can turn this off again afterwards.</p></li>
       <li><h3>Tap Install</h3><p>If Google Play Protect offers to scan the app, let it. Then open Sadhana and allow the microphone when it asks, so it can hear you sing.</p></li>
     </ol>
-    <a class="go" data-get href="../Sadhana.apk">Download for Android</a>
-    <p class="fine">Download only from this page. Copies from other places may not be ours.</p>
+    <a class="go an" data-get href="../Sadhana.apk">Download for Android</a>
+    <p class="fine an">4.4 MB, Android 7 or newer. Download only from this page. Copies from other places may not be ours.</p>
+    <a class="go ip" data-ip href="app/" hidden>Open Sadhana for iPhone</a>
+    <p class="fine ip" hidden>Free. Works on iPhone and iPad, in Safari.</p>
     <div class="scan"><img src="qr.svg" alt="QR code that opens this page on a phone" width="104" height="104"><p>On a computer? Scan this with your phone's camera to open the page there.</p></div>
   </div>
   <div class="ask" id="ask">
     <h2>Good to know</h2>
     <details open><summary>Is it really free?</summary><p>Yes. The whole course is free right now, with no ads, and we do not ask for a card.</p></details>
-    <details><summary>Does it work on iPhone?</summary><p>Not yet. This version is for Android phones only.</p></details>
+    <details><summary>Does it work on iPhone?</summary><p>Yes. You add it to your Home Screen from Safari, and it opens from its own icon. It is the same course. Only the daily reminder works on Android alone.</p></details>
     <details><summary>Where does my voice go?</summary><p>Nowhere. Your singing is measured on your phone and is not sent to us. A recording is made only when you tap Record, and it stays on your phone. Read the <a href="privacy.html">privacy policy</a>.</p></details>
     <details><summary>Do I need an account?</summary><p>Not for lesson 1, the tuner and the voice checks. The other lessons, the songs and the warm up open with a free account. You only need your email, and it also brings your progress to a new phone.</p></details>
     <details><summary>Do I need a harmonium, or the internet?</summary><p>No. The app has a harmonium keyboard on the screen, and lessons work offline once it is installed.</p></details>
-    <details><summary>How do I get updates?</summary><p>The app tells you when there is a newer version. Download it here and install it over the old one. Your progress stays, but please do not uninstall first, because that deletes it.</p></details>
+    <details><summary>How do I get updates?</summary><p>The app tells you when there is a newer version. Download it here and install it over the old one. Your progress stays, but please do not uninstall first, because that deletes it. On an iPhone, Sadhana updates by itself.</p></details>
   </div>
 </section>
 <section id="contact" class="contact">

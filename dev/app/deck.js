@@ -54,7 +54,7 @@ const deckFrame = (dt) => {
   if ($('deck').hidden) return;
   if (!$('pause').dataset.on) { since += dt * SPEED; if (at_) at_.t += dt * SPEED; }
   const i = P ? P.at || 0 : S.step, len = mins[i] || 60, f = Math.min(1, at_?.all ? (at_.a + at_.t) / at_.all : at_ ? (at_.i + Math.min(.98, at_.t / (len / at_.n))) / at_.n : since / len), all = mins.reduce((a, b) => a + b, 0), now = mins.slice(0, i).reduce((a, b) => a + b, 0) + f * len;
-  if (held === null) { const at = now / all * 1000; if (Math.abs($('pos').value - at) >= 2) $('pos').value = at; const t = mmss(now); if ($('t0').textContent !== t) { $('t0').textContent = t; $('pos').setAttribute('aria-valuetext', `${t} of ${mmss(all)}`); } }
+  if (held === null) { const at = now / all * 1000; if (Math.abs($('pos').value - at) >= 2) { $('pos').value = at; fillRange($('pos')); } const t = mmss(now); if ($('t0').textContent !== t) { $('t0').textContent = t; $('pos').setAttribute('aria-valuetext', `${t} of ${mmss(all)}`); } }
   // a key lights while the harmonium plays it, and gets a violet mark while the voice is on it. In the ear games the keys keep the secret
   const secret = ['quiz', 'ear'].includes(cur?.k), t = view?.L ? (ear() - view.T) / view.bt : 0, on = secret ? null : view?.L ? (view.play ? view.L.n.find((n) => t >= n.at && t < n.at + n.b)?.s ?? null : null) : amp > .5 ? ampK : null;
   let v = V === null || secret || !hearing ? null : Math.round(V); while (v !== null && v < LOWEST) v += 12; while (v !== null && v > HIGHEST) v -= 12;

@@ -7,7 +7,7 @@
   paint(root.dataset.mode);
   $('#mode').onclick = (e) => {
     const m = root.dataset.mode === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('sadhana-mode', m); } catch (x) {}
-    if (calm || !document.startViewTransition) return paint(m);
+    if (calm || !document.startViewTransition || /^Apple/.test(navigator.vendor)) return paint(m);
     const q = $('#mode').getBoundingClientRect(), x = q.x + q.width / 2, y = q.y + q.height / 2, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     document.startViewTransition(() => paint(m)).ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
   };
