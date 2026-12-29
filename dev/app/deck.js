@@ -17,11 +17,18 @@ const drawKeys = () => {
   const lo = LOWEST - black(LOWEST), hi = HIGHEST + black(HIGHEST), K = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i), W = W0 / K.filter((s) => !black(s)).length; let x = 0, a = '', b = '';
   for (const s of K) {
     const m = (s % 12 + 12) % 12, t = names.has(m) ? ['Sa', 'Re', 'Re', 'Ga', 'Ga', 'Ma', 'Ma', 'Pa', 'Dha', 'Dha', 'Ni', 'Ni'][m] : '', deco = UNDER.includes(m) ? 'text-decoration="underline"' : m === 6 ? 'text-decoration="overline"' : '';
-    if (!black(s)) { a += `<g data-s="${s}" id="k${s}" class="w"><rect x="${(x + .8).toFixed(1)}" y="0" width="${(W - 1.6).toFixed(1)}" height="${H}" rx="6"/><text x="${(x + W / 2).toFixed(1)}" y="${H - 9}" ${deco}>${t}</text></g>`; x += W; }
-    else b += `<g data-s="${s}" id="k${s}" class="b"><rect x="${(x - W * .33).toFixed(1)}" y="-4" width="${(W * .66).toFixed(1)}" height="${H * .6 + 4}" rx="5"/><text x="${x.toFixed(1)}" y="${H * .6 - 7}" ${deco}>${t}</text></g>`;
+    if (!black(s)) { a += `<g data-s="${s}" id="k${s}" class="w"><rect x="${(x + .8).toFixed(1)}" y="0" width="${(W - 1.6).toFixed(1)}" height="${H}" rx="6"/><text x="${(x + W / 2).toFixed(1)}" y="${H - (H < 62 ? 6 : 9)}" ${deco}>${T(t)}</text></g>`; x += W; }
+    else b += `<g data-s="${s}" id="k${s}" class="b"><rect x="${(x - W * .33).toFixed(1)}" y="-4" width="${(W * .66).toFixed(1)}" height="${H * .6 + 4}" rx="5"/><text x="${x.toFixed(1)}" y="${H * .6 - 7}" ${deco}>${T(t)}</text></g>`;
   }
-  v.innerHTML = a + b;
+  v.innerHTML = a + b; keyNames(v);
 };
+// a name never leaves its key, whatever the size of the letters and the language: it is drawn smaller when the key is narrow
+const keyNames = (v) => { for (const c of ['.w', '.b']) { const A = [...v.querySelectorAll(c + ' text')], tall = c === '.w' ? (v.clientHeight * .4 - (v.clientHeight < 62 ? 7 : 10)) / (parseFloat(getComputedStyle(A[0] || v).fontSize) * (LANG === 'en' ? .74 : .95)) : 1, k = Math.min(1, tall, ...A.map((t) => (+t.parentElement.firstElementChild.getAttribute('width') - 2) / (t.getComputedTextLength() || 1))); if (k < 1) for (const t of A) { const x = t.getAttribute('x'), y = t.getAttribute('y'); t.setAttribute('transform', `translate(${x} ${y}) scale(${k.toFixed(3)}) translate(${-x} ${-y})`); } } };
+// a lesson is always seen whole, down to the last row of buttons. When large letters or a long language need more room than the window has, the least needed things give way, in the order of [data-t] in sizes.css
+// It is measured again when the words change. Within one part things only give way, so nothing jumps back and forth
+let fitted = '';
+const fitLesson = () => { const L = $('les'); if (L.hidden) return; const k = [P ? 'p' + (P.at || 0) : S.day + '.' + S.step, cur?.k, innerWidth, innerHeight, LANG].join(); if (k !== fitted) { fitted = k; delete L.dataset.t; } let n = +L.dataset.t || 0; while (n < 5 && L.scrollHeight > L.clientHeight + 1) L.dataset.t = ++n; };
+{ const o = new MutationObserver(fitLesson); for (const i of ['say', 'mid', 'over', 'foot']) o.observe($(i), { childList: true, characterData: true, subtree: true }); o.observe($('deck'), { attributes: true, attributeFilter: ['hidden', 'class'] }); o.observe($('les'), { attributes: true, attributeFilter: ['hidden'] }); addEventListener('resize', fitLesson); document.fonts?.ready.then(fitLesson); }
 // a small still keyboard with the notes of a lesson lit, for the pages
 const keyArt = (set) => {
   const on = new Set(set.split(' ').filter(Boolean).map((k) => SEMI[k])); if (!on.size) on.add(0); if (on.size > 4) on.add(12); const K = Array.from({ length: 13 + black(12) }, (_, i) => i), first = black(0) ? [-1] : [], all = [...first, ...K], W = 320 / all.filter((s) => !black(s)).length; let x = 0, a = '', b = '';

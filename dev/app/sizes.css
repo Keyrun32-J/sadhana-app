@@ -93,3 +93,22 @@ button.go{min-height:var(--b);font-size:17px;border-radius:24px}button.text{min-
 /* the three raag sessions, and the hit songs */
 .raags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.raags button{border-radius:24px;min-height:76px;padding:12px;text-align:left;display:grid;align-content:space-between;min-width:0}.raags b{font-size:17px;letter-spacing:-.02em}.raags small{font-size:14px;color:#ffffffd9}
 .hits{margin-bottom:30px}.hits h2{margin:0}.hits>p{margin:2px 0 10px}.hits .songs button{min-height:0}#sheet .link{font:600 16px/1.25 var(--f);color:var(--ink);min-height:48px;border-radius:24px;background:var(--shine),#ffffff14;box-shadow:var(--rim);display:flex;align-items:center;justify-content:center;text-decoration:none;margin:10px 0}
+
+/* room between the rows of a lesson, so that nothing touches */
+#deck{gap:6px}#les:has(#deck:not([hidden])) #mid{gap:8px}#les #mid{padding-bottom:6px!important}#strip{margin-top:2px}
+#nxt{max-height:2.5em}
+/* a lesson that is higher than the window: what gives way first (fitLesson in deck.js) */
+#les[data-t] #mid{gap:5px!important}#les[data-t] :is(#keys,#fly){height:46px!important}#les[data-t] #trans svg{margin-block:0!important}#les[data-t] #tip{min-height:0!important;line-height:1.25!important}#les[data-t]:not(:has(#deck:not([hidden]))) #mid{--o:17vh!important}
+#les:is([data-t="2"],[data-t="3"],[data-t="4"],[data-t="5"]) #over{display:none!important}
+#les:is([data-t="3"],[data-t="4"],[data-t="5"]) :is(#keys,#fly){display:none!important}
+#les:is([data-t="4"],[data-t="5"]) #say{min-height:0!important}#les:is([data-t="4"],[data-t="5"]) #say h2{font-size:16px!important}#les:is([data-t="4"],[data-t="5"]) #mid>:is(#lane,#wheel,#vl,.str:not(:has(+.note))){min-height:0!important;flex-basis:72px!important}
+#les[data-t]:has(#deck[data-k=choose]:not([hidden])) #mid{--o:15vh!important}#les:has(#deck[data-k=sa3]:not([hidden])) #mid>.str{min-height:52px!important}
+#les[data-t="5"] :is(#tip,#txt small){display:none!important}
+/* the menu hides the page behind it: words shone through under its names */
+#nav{background:linear-gradient(#ffffff2e,#ffffff0a 45%),#1a2552!important;backdrop-filter:none}
+/* today: air around the small keyboard, and it stays small in a wide window */
+.hero>.art{margin:12px auto 16px;flex:none}
+@media(max-height:700px){.hero{min-height:0}.hero>.art{max-width:min(100%,260px);margin-inline:0}}
+@media(min-width:600px){.hero{min-height:0}.hero:has(>.art){min-height:180px;padding-right:310px;justify-content:center}.hero>.art{position:absolute;right:22px;top:50%;width:260px;margin:-61px 0 0}}
+/* sheets: two buttons never touch */
+#sheet button.full,#sheet button.full+.wide,#sheet .wide+.wide,#sheet .go+button{margin-top:10px}.fine{line-height:1.7;margin-bottom:12px}
