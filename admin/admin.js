@@ -250,16 +250,16 @@ const overview = () => {
   const w = chats.filter((c) => c.waiting).length, last = chats.slice(0, 3); out.push(el('h2', 'Feedback')); if (!last.length) out.push(el('p', loaded ? 'Nobody has written yet. Questions, suggestions and reports from the app come here.' : 'Loading')); else { const ul = el('ul', ''); ul.append(...last.map((c) => { const li = el('li', ''), l = c.lines.at(-1); li.append(el('b', l.report ? oddly(l.report) : l.body.slice(0, 120)), el('span', `${c.name || 'No name'}, ${time(c.last_at)}`)); return li; })); out.push(el('p', w ? `${many(w, 'message waits', 'messages wait')} for your answer.` : 'Everything is answered.'), ul); } out.push(go('msg', 'Read the feedback'));
   if (!WEB) out.push(...phones()); if ($('now').contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return; $('now').replaceChildren(...cards(out));
 };
-// who may open the app on a phone. The PIN is only sent, never shown again
+// who may open the app
 let adm = null, admBad = '', admOk = ''; const mails = {};
 const phones = () => {
-  const out = [el('h2', 'The admin app on your phones')]; if (admBad) out.push(el('p', admBad, 'bad')); if (!adm) return [...out, el('p', 'Loading')]; if (admOk) out.push(el('p', admOk, 'up'));
-  const f = el('form', ''), w = el('div', '', 'sets'), pin = el('input', ''), pl = el('label', adm.pin ? 'New PIN for both, only if it should change' : 'PIN for both'), b = el('button', 'Save', 'send');
-  out.push(el('p', 'Type the email each person signs in with, and the PIN of 5 to 8 digits. Everybody else stays out.'));
-  for (const p of adm.people) { const l = el('label', `Email of ${p.name}`), i = el('input', ''); Object.assign(i, { type: 'email', id: 'adm' + p.id, autocomplete: 'off', value: mails[p.id] ?? p.email ?? '' }); i.oninput = () => { mails[p.id] = i.value; }; l.append(i); w.append(l); }
-  Object.assign(pin, { type: 'password', inputMode: 'numeric', id: 'adm-pin', autocomplete: 'new-password', maxLength: 8 }); pl.append(pin); w.append(pl); f.append(w, b);
-  f.onsubmit = async (e) => { e.preventDefault(); admBad = admOk = ''; const v = pin.value.trim(); if (v && !/^\d{5,8}$/.test(v)) { admBad = 'The PIN needs 5 to 8 digits.'; b.focus(); return overview(); } b.disabled = true; b.focus();
-    try { if (v) adm = await ask('pin', { pin: v }); for (const p of adm.people) if (mails[p.id] !== undefined && mails[p.id].trim().toLowerCase() !== (p.email || '')) { adm = await ask('allow', { id: p.id, email: mails[p.id] }); delete mails[p.id]; } admOk = adm.pin && adm.people.some((p) => p.email) ? `Saved. ${adm.people.filter((p) => p.email).map((p) => p.name).join(' and ')} can sign in now.` : `Saved. ${adm.pin ? 'An email' : 'The PIN'} is still missing.`; } catch (x) { console.error(x); admBad = 'Not everything was saved. Please check the emails, two people cannot share one.'; } overview(); };
+  const out = [el('h2', 'Who can open the installed app')]; if (admBad) out.push(el('p', admBad, 'bad')); if (!adm) return [...out, el('p', 'Loading')]; if (admOk) out.push(el('p', admOk, 'up'));
+  const f = el('form', ''), w = el('div', '', 'sets'), b = el('button', 'Save', 'send');
+  out.push(el('p', 'Only this email can sign in at sadhanaapp.in/admin, with a code sent to it. Everybody else stays out.'));
+  for (const p of adm.people) { const l = el('label', adm.people.length > 1 ? `Email of ${p.name}` : 'Email'), i = el('input', ''); Object.assign(i, { type: 'email', id: 'adm' + p.id, autocomplete: 'off', value: mails[p.id] ?? p.email ?? '' }); i.oninput = () => { mails[p.id] = i.value; }; l.append(i); w.append(l); }
+  f.append(w, b);
+  f.onsubmit = async (e) => { e.preventDefault(); admBad = admOk = ''; b.disabled = true; b.focus();
+    try { for (const p of adm.people) if (mails[p.id] !== undefined && mails[p.id].trim().toLowerCase() !== (p.email || '')) { adm = await ask('allow', { id: p.id, email: mails[p.id] }); delete mails[p.id]; } const L = adm.people.filter((p) => p.email); admOk = L.length ? `Saved. ${L.map((p) => p.email).join(' and ')} can sign in now.` : 'Saved. Nobody can sign in now.'; } catch (x) { console.error(x); admBad = 'It was not saved. Please check the email.'; } overview(); };
   return [...out, f];
 };
 const loadAdm = async () => { if (WEB) return; try { adm = await ask('admins'); admBad = ''; } catch (e) { console.error(e); admBad = 'Could not read who may sign in. Please press Refresh.'; } overview(); };
@@ -362,13 +362,13 @@ $('q').oninput = draw; $('again').onclick = load; sayView(); draw(); show();
   addEventListener('resize', () => document.querySelectorAll('.grid').forEach(pack));
   for (const q of document.querySelectorAll('.grid')) for (const x of q.children) size.observe(x);
 }
-// ---- the door of the phone app: an emailed code once on each phone, then the PIN at every opening. The PIN is kept only while the app is open
-let pin_ = '', who = null; const KEEP = 'sadhana-admin';
+// ---- the door of the phone app: an emailed code once on each device, then it opens by itself until someone signs out
+let who = null; const KEEP = 'sadhana-admin';
 const net = async (path, body, token) => { let r; try { r = await fetch(WEB.url + path, { method: 'POST', headers: { apikey: WEB.key, 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify(body) }); } catch (e) { throw { code: 'offline' }; } const j = await r.json().catch(() => null); if (!r.ok) throw { code: j?.error_code || j?.code || r.status, status: r.status }; return j; };
-const keepMe = (j) => { who = { t: j.access_token, r: j.refresh_token, exp: Date.now() + j.expires_in * 1000 }; try { localStorage.setItem(KEEP, JSON.stringify(who)); } catch (e) {} }, forget = () => { who = null; pin_ = ''; try { localStorage.removeItem(KEEP); } catch (e) {} };
+const keepMe = (j) => { who = { t: j.access_token, r: j.refresh_token, exp: Date.now() + j.expires_in * 1000 }; try { localStorage.setItem(KEEP, JSON.stringify(who)); } catch (e) {} }, forget = () => { who = null; try { localStorage.removeItem(KEEP); } catch (e) {} };
 let renew = null; const token = async () => { if (!who) throw { code: 'signin' }; if (who.exp - Date.now() < 60000) await (renew ??= net('/auth/v1/token?grant_type=refresh_token', { refresh_token: who.r }).then(keepMe, (e) => { if (e.status >= 400 && e.status < 500 && e.status !== 429) { forget(); shut('mail'); throw { code: 'signin' }; } throw e; }).finally(() => { renew = null; })); return who.t; };
-const door = async (what, a = {}) => { let r; try { r = await net('/rest/v1/rpc/admin', { p_what: what, p_pin: pin_, p_args: a }, await token()); } catch (e) { if (e.code === '42501') { shut('no'); } throw e; } if (r?.closed) { pin_ = ''; if (what !== 'open') shut('pin', r.closed); throw { code: r.closed }; } return r; };
-const WHY = { offline: 'No internet connection. Please try again.', pin: 'That PIN is not right.', wait: 'Too many wrong PINs. Please wait 15 minutes.', no_pin: 'No PIN is set yet. Set it on the admin page inside Claude.', otp_expired: 'That code is not right, or it is too old.', over_email_send_rate_limit: 'Please wait a minute before asking for another code.', validation_failed: 'Please type your full email.', 42501: 'This email may not open the admin app.' };
+const door = async (what, a = {}) => { try { return await net('/rest/v1/rpc/admin', { p_what: what, p_args: a }, await token()); } catch (e) { if (e.code === '42501') shut('no'); throw e; } };
+const WHY = { offline: 'No internet connection. Please try again.', otp_expired: 'That code is not right, or it is too old.', over_email_send_rate_limit: 'Please wait a minute before asking for another code.', validation_failed: 'Please type your full email.', 42501: 'This email may not open the admin app.' };
 // putting it on the device: Chrome and Edge install it with one tap, an iPhone needs the steps
 let offer_ = null; if (WEB) { addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); offer_ = e; }); addEventListener('appinstalled', () => { document.querySelectorAll('.put').forEach((x) => x.replaceChildren(el('p', 'Installed. Open it from its new icon.'))); }); }
 const putOn = () => {
@@ -380,19 +380,19 @@ const putOn = () => {
 };
 const shut = (step, why = '', mail = '') => {
   document.body.classList.add('shut'); $('door')?.remove(); const d = el('div', ''), f = el('form', '', 'g'), img = el('img', ''), bad = el('p', WHY[why] || '', 'bad'), b = el('button', '', 'send'), l = el('label', ''), i = el('input', ''); d.id = 'door'; f.noValidate = true; img.src = 'round-192.png'; img.alt = ''; bad.setAttribute('role', 'alert'); l.append(i); i.id = 'door-in'; b.style.justifySelf = 'stretch';
-  const T = { mail: ['Sadhana admin', 'Sign in with your email. We send you a code.', 'Send me a code', { type: 'email', autocomplete: 'email', placeholder: 'Your email' }], code: ['Check your email', `We sent a code to ${mail}.`, 'Sign in', { inputMode: 'numeric', autocomplete: 'one-time-code', maxLength: 10, className: 'code' }], pin: ['Welcome back', 'Type your PIN.', 'Open', { type: 'password', inputMode: 'numeric', autocomplete: 'off', maxLength: 8, className: 'code' }], no: ['Not allowed', 'This email may not open the admin app. Add it on the admin page inside Claude, or use another email.', 'Use another email', null] }[step];
-  b.textContent = T[2]; f.append(img, el('h2', T[0]), el('p', T[1])); if (T[3]) { Object.assign(i, T[3]); i.setAttribute('aria-label', { mail: 'Your email', code: 'Code from the email', pin: 'PIN' }[step]); f.append(i); } f.append(bad, b);
-  if (step === 'pin' || step === 'code') { const o = el('button', step === 'pin' ? 'Sign out on this device' : 'Use another email', 'text'); o.type = 'button'; o.onclick = () => { forget(); shut('mail'); }; f.append(o); }
-  if (step === 'mail' || step === 'pin') f.append(putOn());
-  f.onsubmit = async (e) => { e.preventDefault(); const v = i.value.trim(); if (step === 'no') { forget(); return shut('mail'); } if (!v) return i.focus(); b.disabled = true; bad.textContent = '';
+  const T = { mail: ['Sadhana admin', 'Sign in with your email. We send you a code.', 'Send me a code', { type: 'email', autocomplete: 'email', placeholder: 'Your email' }], code: ['Check your email', `We sent a code to ${mail}.`, 'Sign in', { inputMode: 'numeric', autocomplete: 'one-time-code', maxLength: 10, className: 'code' }], in: ['Welcome back', 'Opening your numbers.', 'Try again', null], no: ['Not allowed', 'This email may not open the admin app. Add it on the admin page inside Claude, or use another email.', 'Use another email', null] }[step];
+  b.textContent = T[2]; f.append(img, el('h2', T[0]), el('p', T[1])); if (T[3]) { Object.assign(i, T[3]); i.setAttribute('aria-label', { mail: 'Your email', code: 'Code from the email' }[step]); f.append(i); } f.append(bad, b);
+  if (step === 'in' || step === 'code') { const o = el('button', step === 'in' ? 'Sign out on this device' : 'Use another email', 'text'); o.type = 'button'; o.onclick = () => { forget(); shut('mail'); }; f.append(o); }
+  if (step === 'mail' || step === 'in') f.append(putOn());
+  f.onsubmit = async (e) => { e.preventDefault(); const v = i.value.trim(); if (step === 'no') { forget(); return shut('mail'); } if (!v && step !== 'in') return i.focus(); b.disabled = true; bad.textContent = '';
     try {
       if (step === 'mail') { if (!/^\S+@\S+\.\S+$/.test(v)) throw { code: 'validation_failed' }; await net('/auth/v1/otp', { email: v.toLowerCase(), create_user: true }); return shut('code', '', v.toLowerCase()); }
-      if (step === 'code') { keepMe(await net('/auth/v1/verify', { type: 'email', email: mail, token: v.replace(/\D/g, '') })); return shut('pin'); }
-      pin_ = v; await door('open'); d.remove(); document.body.classList.remove('shut'); if (location.hash === '#msg') { view = 'msg'; history.replaceState(null, '', location.pathname); } load(); bellNow();
+      if (step === 'code') { keepMe(await net('/auth/v1/verify', { type: 'email', email: mail, token: v.replace(/\D/g, '') })); return shut('in'); }
+      await door('open'); d.remove(); document.body.classList.remove('shut'); if (location.hash === '#msg') { view = 'msg'; history.replaceState(null, '', location.pathname); } load(); bellNow();
     } catch (x) { console.error(x); if (!d.isConnected) return; bad.textContent = WHY[x?.code] || 'That did not work. Please try again.'; b.disabled = false; if (step !== 'mail') i.value = ''; i.focus(); } };
-  d.append(f); document.body.append(d); if (T[3]) i.focus();
+  d.append(f); document.body.append(d); if (T[3]) i.focus(); if (step === 'in') f.requestSubmit();
 };
-if (WEB) { try { who = JSON.parse(localStorage.getItem(KEEP)); } catch (e) {} const out = el('button', 'Lock'); out.onclick = () => location.reload(); $('again').after(out); shut(who?.r ? 'pin' : 'mail'); } else load();
+if (WEB) { try { who = JSON.parse(localStorage.getItem(KEEP)); } catch (e) {} const out = el('button', 'Sign out'); out.onclick = () => { forget(); location.reload(); }; $('again').after(out); shut(who?.r ? 'in' : 'mail'); } else load();
 // ---- the soft alert for a new customer message, on the phone app only: app/server/admin-alert.sql
 let bell = { s: 'wait' };
 const alertBox = () => {
