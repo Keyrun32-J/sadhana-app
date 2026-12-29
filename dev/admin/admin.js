@@ -392,6 +392,7 @@ const shut = (step, why = '', mail = '') => {
     } catch (x) { console.error(x); if (!d.isConnected) return; bad.textContent = WHY[x?.code] || 'That did not work. Please try again.'; b.disabled = false; if (step !== 'mail') i.value = ''; i.focus(); } };
   d.append(f); document.body.append(d); if (T[3]) i.focus(); if (step === 'in') f.requestSubmit();
 };
+if (WEB) navigator.serviceWorker?.register('sw.js', { updateViaCache: 'none' }).catch(console.error); // keeps the installed app on the newest version
 if (WEB) { try { who = JSON.parse(localStorage.getItem(KEEP)); } catch (e) {} const out = el('button', 'Sign out'); out.onclick = () => { forget(); location.reload(); }; $('again').after(out); shut(who?.r ? 'in' : 'mail'); } else load();
 // ---- the soft alert for a new customer message, on the phone app only: app/server/admin-alert.sql
 let bell = { s: 'wait' };
@@ -402,7 +403,7 @@ const alertBox = () => {
 const bellIs = (x) => { bell = { ...bell, busy: false, ...x }; $('msg').querySelector('.bell')?.replaceWith(alertBox()); };
 const bellNow = async () => {
   if (!WEB) return; if (!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window)) return bellIs({ s: /iPhone|iPad/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform) ? 'home' : 'none' });
-  try { if (!bell.reg) { bell.reg = await navigator.serviceWorker.register('sw.js'); navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'msg') { view = 'msg'; show(); load(); } }); } if (Notification.permission === 'denied') return bellIs({ s: 'no' }); const sub = await bell.reg.pushManager.getSubscription(), r = await ask('alert', sub ? { endpoint: sub.endpoint } : {}); bellIs({ pub: r.pub, sub: r.on ? sub : null, s: !r.pub ? 'none' : r.on ? 'on' : 'off' }); } catch (e) { console.error(e); bellIs({ s: 'bad' }); }
+  try { if (!bell.reg) { bell.reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'msg') { view = 'msg'; show(); load(); } }); } if (Notification.permission === 'denied') return bellIs({ s: 'no' }); const sub = await bell.reg.pushManager.getSubscription(), r = await ask('alert', sub ? { endpoint: sub.endpoint } : {}); bellIs({ pub: r.pub, sub: r.on ? sub : null, s: !r.pub ? 'none' : r.on ? 'on' : 'off' }); } catch (e) { console.error(e); bellIs({ s: 'bad' }); }
 };
 const ring = async (on) => {
   bellIs({ busy: true }); bell.busy = true;
