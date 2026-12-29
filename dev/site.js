@@ -47,7 +47,8 @@ const Count = (() => {
   // the chat. #chat in the address opens it at once
   const talk = $('talk'), dot = document.querySelector('#bub i');
   const chat = () => { if (!talk.open) talk.showModal(); Chat.open($('tb'), 'website'); dot.hidden = true; $('bub').removeAttribute('aria-label'); $('tt').focus(); };
-  for (const b of document.querySelectorAll('[data-chat]')) b.onclick = chat;
+  for (const b of document.querySelectorAll('[data-chat]')) b.onclick = () => { Count.count('chat'); chat(); };
+  for (const a of document.querySelectorAll('a[href="#install"]')) a.addEventListener('click', () => Count.count('how'));
   $('tx').onclick = () => talk.close(); talk.onclick = (e) => { if (e.target === talk) talk.close(); };
   if (location.hash === '#chat') chat(); else if (Chat.used()) Chat.load().then((n) => { dot.hidden = !n; if (n) $('bub').setAttribute('aria-label', 'Chat, we have answered you'); }).catch(() => {});
 }
