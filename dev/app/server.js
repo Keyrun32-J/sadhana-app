@@ -9,12 +9,12 @@ const TestServer = {
   async verify(email, code) { if (code !== this.code) throw oops('That code is not right. Please check it.'); const old = this.all()[email]; if (!old) this.put(email, { name: this.name, joined: Date.now() }); else if (this.name) this.put(email, { name: this.name }); this.code = null; return { email, ...this.all()[email] }; },
   async pull(me) { const x = this.all()[me.email]; if (!x) throw oops('signed out'); return { email: me.email, ...x }; },
   async push(me, state) { this.put(me.email, { state }); }, async setSub(me, sub, joined) { this.put(me.email, { sub, ...(joined && { joined }) }); },
-  async remove(me) { this.put(me.email, null); }, async out() {}, async settings() { return null; },
+  async remove(me) { this.put(me.email, null); }, async out() {}, async settings() { return null; }, async use() {}, async forget() {},
 };
 const LiveServer = {
-  async call(path, { method = 'GET', body, me, prefer, again } = {}) {
+  async call(path, { method = 'GET', body, me, prefer, again, stay } = {}) {
     if (me && me.exp < Date.now() + 60000 && !again) await this.fresh(me); let r;
-    try { r = await fetch(CONFIG.server.url + path, { method, headers: { apikey: CONFIG.server.key, Authorization: 'Bearer ' + (me?.token || CONFIG.server.key), 'Content-Type': 'application/json', ...(prefer && { Prefer: prefer }) }, body: body && JSON.stringify(body) }); } catch (e) { throw oops('No connection. Please check the internet and try again.'); }
+    try { r = await fetch(CONFIG.server.url + path, { method, keepalive: !!stay, headers: { apikey: CONFIG.server.key, Authorization: 'Bearer ' + (me?.token || CONFIG.server.key), 'Content-Type': 'application/json', ...(prefer && { Prefer: prefer }) }, body: body && JSON.stringify(body) }); } catch (e) { throw oops('No connection. Please check the internet and try again.'); }
     const t = await r.text(), j = t ? JSON.parse(t) : null; if (!r.ok) throw Object.assign(oops(r.status === 429 ? 'Please wait a minute, then ask for a new code.' : 'That did not work. Please try again.'), { status: r.status, code: j?.error_code || j?.code }); return j;
   },
   keep(me, j) { Object.assign(me, { id: j.user.id, token: j.access_token, renew: j.refresh_token, exp: Date.now() + j.expires_in * 1000 }); return me; },
@@ -26,6 +26,8 @@ const LiveServer = {
   async pull(me) { const f = await this.facts(me); return { ...me, ...f }; },
   async push(me, state) { await this.call('/rest/v1/progress?on_conflict=user_id', { method: 'POST', me, prefer: 'resolution=merge-duplicates,return=minimal', body: { user_id: me.id, state } }); },
   async remove(me) { await this.call('/rest/v1/rpc/delete_my_account', { method: 'POST', me, body: {} }); }, async out(me) { await this.call('/auth/v1/logout', { method: 'POST', me }).catch(() => {}); },
+  // people without an account: a random number for this phone, minutes today, days finished. server/usage.sql
+  async use(x) { await this.call('/rest/v1/rpc/app_use', { method: 'POST', body: x, stay: 1 }); }, async forget(id) { await this.call('/rest/v1/rpc/app_forget', { method: 'POST', body: { p_phone: id } }); },
   async settings() { return (await this.call('/rest/v1/settings?select=*'))?.[0]; },
 };
 const Server = LIVE ? LiveServer : TestServer;
