@@ -36,5 +36,6 @@ table{width:100%;border-collapse:collapse}th{font-weight:550;font-size:14px;colo
 .sketch{display:block;height:300px;max-width:100%;border-radius:12px;background:#fff}.sketch .o{fill:none;stroke:#0a25401f}.sketch .b{fill:#dfe9fb;stroke:#0a254040}.sketch .m{fill:#ff8a1f33;stroke:#ff6a00;stroke-width:5}.sketch text{fill:#0a2540;font-weight:600}
 .one h2{margin-top:24px}.one li{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.mail{color:var(--act);font-weight:650;display:inline-block;padding:14px 0}
 /* the door, only in the phone app */
+.bell{padding:4px 0 12px}.bell p{margin:0 0 4px}
 #door{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;overflow:auto}#door form{width:min(380px,100%);padding:26px 22px;display:grid;gap:14px;text-align:center}#door img{width:76px;height:76px;border-radius:19px;margin:auto;display:block}#door h2{font-size:27px;margin:0}#door p{margin:0;color:var(--soft)}#door label{text-align:start}#door input.code{text-align:center;font-size:27px;letter-spacing:.3em;min-height:58px;font-variant-numeric:tabular-nums}body.shut :is(.top,#wrap,nav,#more){display:none}#door .text{background:none;box-shadow:none}
 @media(prefers-reduced-transparency:reduce){.g,#say>*{background:#eef5fe;-webkit-backdrop-filter:none;backdrop-filter:none!important}}
