@@ -7,10 +7,10 @@ soundFor('playback');
 // An iPhone plays through the small speaker at the ear, very quietly, while the microphone is on without echo cancelling (WebKit bug 326286). With it the
 // sound comes from the loudspeaker, and the microphone hears less of the harmonium. With earphones in there is no echo to cancel, and the sound is better without.
 // Earphones are found by the name of their microphone; earphones without one are told by the learner in Settings (S.ear)
-let worn = false; const micAsk = () => ({ echoCancellation: IPHONE && !worn && !S.ear, noiseSuppression: false, autoGainControl: false });
+let worn = false; const micAsk = () => ({ echoCancellation: IPHONE && !worn && !S.ear && !!wayNow().echo, noiseSuppression: false, autoGainControl: false });
 // true when they were put in or taken out, so that the microphone has to be asked for again
 const earphones = async () => { if (!IPHONE) return false; const was = worn; worn = (await navigator.mediaDevices.enumerateDevices()).some((d) => d.kind === 'audioinput' && /bluetooth|airpods|buds|head(set|phone)|hands-?free/i.test(d.label)); return worn !== was && !S.ear; };
-const earSet = () => (IPHONE ? `<div class="set"><span><b>I use earphones</b><span class="soft small">${S.ear ? 'Best sound in earphones' : 'Off: sound comes from the loudspeaker'}</span></span><button class="sw" id="eb" aria-pressed="${!!S.ear}">${S.ear ? 'On' : 'Off'}</button></div>` : '');
+const earSet = () => (IPHONE ? `<div class="set"><span><b>I use earphones</b><span class="soft small">${S.ear ? 'Best sound in earphones' : 'Off: sound comes from the loudspeaker'}</span></span><button class="sw" id="eb" aria-pressed="${!!S.ear}">${S.ear ? 'On' : 'Off'}</button></div><div class="set"><span><b>No sound?</b><span class="soft small">The app can try other ways</span></span><button id="hb">Check</button></div>` : '');
 // keeps the whole app on the phone, so that it opens without internet, like the Android app
 // An iPhone rarely closes a Home Screen app, it only puts it to sleep, so a new version would never have its turn (KJ, 2026-12-29: "i cant even see the feedback in iphone").
 // So it is looked for each time the app comes back, and taken by opening the page again: never while somebody sings, reads a sheet or points at something
