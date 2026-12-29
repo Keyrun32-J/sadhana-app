@@ -9,7 +9,7 @@ const TestServer = {
   async verify(email, code) { if (code !== this.code) throw oops('That code is not right. Please check it.'); const old = this.all()[email]; if (!old) this.put(email, { name: this.name, joined: Date.now() }); else if (this.name) this.put(email, { name: this.name }); this.code = null; return { email, ...this.all()[email] }; },
   async pull(me) { const x = this.all()[me.email]; if (!x) throw oops('signed out'); return { email: me.email, ...x }; },
   async push(me, state) { this.put(me.email, { state }); }, async setSub(me, sub, joined) { this.put(me.email, { sub, ...(joined && { joined }) }); },
-  async remove(me) { this.put(me.email, null); }, async out() {}, async settings() { return null; }, async use() {}, async forget() {},
+  async remove(me) { this.put(me.email, null); }, async out() {}, async settings() { return null; }, async use() {}, async forget() {}, async consent() {},
 };
 const LiveServer = {
   async call(path, { method = 'GET', body, me, prefer, again, stay } = {}) {
@@ -28,6 +28,8 @@ const LiveServer = {
   async remove(me) { await this.call('/rest/v1/rpc/delete_my_account', { method: 'POST', me, body: {} }); }, async out(me) { await this.call('/auth/v1/logout', { method: 'POST', me }).catch(() => {}); },
   // people without an account: a random number for this phone, minutes today, days finished. server/usage.sql
   async use(x) { await this.call('/rest/v1/rpc/app_use', { method: 'POST', body: x, stay: 1 }); }, async forget(id) { await this.call('/rest/v1/rpc/app_forget', { method: 'POST', body: { p_phone: id } }); },
+  // what was agreed to, one row for each answer. server/consent.sql
+  async consent(me, x) { await this.call('/rest/v1/rpc/app_consent', { method: 'POST', me, body: x }); },
   async settings() { return (await this.call('/rest/v1/settings?select=*'))?.[0]; },
 };
 const Server = LIVE ? LiveServer : TestServer;

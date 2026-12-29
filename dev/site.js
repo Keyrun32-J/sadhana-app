@@ -6,7 +6,7 @@ const Count = (() => {
   const known = [[/instagram|threads/, 'instagram'], [/facebook|messenger|fb\.|katana/, 'facebook'], [/whatsapp|wa\.me/, 'whatsapp'], [/youtu/, 'youtube'], [/google/, 'google'], [/telegram|t\.me/, 'telegram']];
   const app = /Instagram|Threads|Barcelona/i.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB|Messenger/i.test(ua) ? 'facebook' : '';
   const source = (q.get('from') || q.get('utm_source') || app || known.find(([r]) => r.test(host))?.[1] || (inside ? '' : host) || 'direct').toLowerCase().slice(0, 40), again = q.has('again');
-  const ON = false; // KJ, 2026-12-28: "let's skip that one". To switch it on: true, and bring back the text and the button in privacy.html (git show 38244bf:site/privacy.html)
+  const ON = true; // KJ, 2026-12-30: yes to counting, for the admin page. privacy.html says what is counted: change both together
   let off = !ON || navigator.globalPrivacyControl === true || !/(^|\.)sadhanaapp\.in$/.test(location.hostname); try { off ||= !!localStorage.getItem('no-count'); } catch (e) {}
   const count = (kind) => { if (!off) fetch(`${CONFIG.server.url}/rest/v1/rpc/site_count`, { method: 'POST', keepalive: true, headers: { apikey: CONFIG.server.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_kind: kind, p_source: source, p_test: location.pathname.startsWith('/dev/') }) }).catch(() => {}); };
   // again = sent on to Chrome from inside Instagram or Facebook, so already counted there
