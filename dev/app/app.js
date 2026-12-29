@@ -56,7 +56,7 @@ let gaps = 0; const soundCheck = () => { const n = ec?.playbackStats?.underrunEv
 // how long the sound takes to reach the ear. Bluetooth takes longer, and not every phone says so
 let late_ = 0, wireless = false, askedAt = 0; const lag = () => { const now = performance.now(); if (window.SadhanaPhone?.wireless && now - askedAt > 4000) { askedAt = now; wireless = SadhanaPhone.wireless(); } const o = ec.outputLatency || 0; late_ += (Math.min(.4, wireless && o < .1 ? .18 : o) - late_) * .1; return late_; };
 // everything meets here. A limiter catches the loudest moments, when the harmonium, a Dha and the tanpura fall together, so nothing ever crackles
-let way = null; const main = () => { if (!way) { const l = ec.createDynamicsCompressor(); way = ec.createGain(); way.gain.value = .8; l.threshold.value = -7; l.knee.value = 6; l.ratio.value = 10; l.attack.value = .002; l.release.value = .2; way.connect(l).connect(ec.destination); } return way; };
+let way = null; const main = () => { if (!way) { const l = ec.createDynamicsCompressor(); way = ec.createGain(); way.gain.value = IPHONE && alone ? 1.6 : .8; l.threshold.value = -7; l.knee.value = 6; l.ratio.value = 10; l.attack.value = .002; l.release.value = .2; way.connect(l).connect(ec.destination); } return way; };
 const cut = {}, playing = [], droning = [];
 let loading = null; const load = () => { ec ??= newSound(); return (loading ??= Promise.all(['notes.mp3', 'tanpura-low.mp3', 'tanpura-high.mp3'].map(async (f) => ec.decodeAudioData(await (await fetch(f)).arrayBuffer()))).then(([a, ...t]) => { eb = a; tb = t; }).catch((e) => { loading = null; throw e; })); };
 const warm = async () => { const me = run; ec ??= newSound(); await Promise.race([ec.resume(), new Promise((ok) => setTimeout(ok, 1500))]); if (!eb) await load(); if (me !== run) throw 'left'; };
@@ -89,7 +89,9 @@ const hush = () => { quiet(playing); quiet(droning); amp = 0; };
 
 // ---- microphone. In the Android app the phone's own microphone is read by the app itself (Mic.java). A browser would take the microphone of
 // Bluetooth earphones, and the phone then turns all their sound down to the quality of a telephone call
-const anew = () => {
+let alone = true; // the microphone is closed. An iPhone is then quieter: it has one loudness for calls and one for everything else
+const anew = (open) => {
+  alone = !open;
   const old = ec, d = droning.length > 0; if (old) { hush(); droning.length = playing.length = 0; old.suspend().catch(() => {}); Promise.resolve(loading).catch(() => {}).then(() => old.close()).catch(() => {}); }
   way = null; late_ = 0; gaps = 0; const c = ec = newSound(); c.resume().catch(() => {}); if (d) drone(true);
   // WebKit can say that the engine runs while its clock stands still (bug 276016)
@@ -110,10 +112,10 @@ const micOn = async () => {
     if (await earphones()) { st.getTracks().forEach((t) => t.stop()); plain = micAsk(); st = await navigator.mediaDevices.getUserMedia({ audio: plain }); }
     // never the microphone of Bluetooth earphones, if there is another one
     const far_ = /bluetooth|airpods|buds|headset|hands-?free/i; if (far_.test(st.getAudioTracks()[0]?.label || '')) { const o = (await navigator.mediaDevices.enumerateDevices()).find((d) => d.kind === 'audioinput' && d.label && !['default', 'communications'].includes(d.deviceId) && !far_.test(d.label)); if (o) { st.getTracks().forEach((t) => t.stop()); st = await navigator.mediaDevices.getUserMedia({ audio: { ...plain, deviceId: { exact: o.deviceId } } }); } }
-    const c = IPHONE ? anew() : (ec ??= newSound()), an = c.createAnalyser(), h = c.createBiquadFilter(), l = c.createBiquadFilter(), src = c.createMediaStreamSource(st); c.resume(); // one sound engine for the harmonium and the microphone
+    const c = IPHONE ? anew(1) : (ec ??= newSound()), an = c.createAnalyser(), h = c.createBiquadFilter(), l = c.createBiquadFilter(), src = c.createMediaStreamSource(st); c.resume(); // one sound engine for the harmonium and the microphone
     an.fftSize = 4096; h.type = 'highpass'; h.frequency.value = 70; l.type = 'lowpass'; l.frequency.value = 2500;
-    src.connect(h).connect(l).connect(an);
-    mic = freshMic({ st, src, an, sr: c.sampleRate, b: new Float32Array(4096) });
+    const clean = IPHONE && st.getAudioTracks()[0].getSettings().echoCancellation === true, up = c.createGain(); up.gain.value = clean ? 16 : 1; src.connect(up).connect(h).connect(l).connect(an);
+    mic = freshMic({ clean, st, src, an, sr: c.sampleRate, b: new Float32Array(4096) });
     st.getAudioTracks()[0].onended = () => { mic = null; };
     return true;
   } catch (e) { soundFor('playback'); return false; }
@@ -142,7 +144,7 @@ const listen = (now, dt) => {
   if (!mic) { V = null; return; } if (now - heardAt < .03) return; dt = Math.min(.1, now - heardAt); heardAt = now; V = null; // about 30 times a second is enough, and leaves room for the sound
   const w = micFrame(); if (!w) return; const f = pitch(w[0], w[1], now - mic.no < .3 ? mic.f : 0); echo?.push(loud);
   if (inGap) { gapLeak = Math.max(gapLeak, Math.min(.03, loud)); return; }
-  if (f && loud > 1.5 * mic.leak + .001) {
+  if (f && loud > (mic.clean ? .003 : 1.5 * mic.leak + .001)) {
     mic.f = f; mic.no = now; const x = 12 * Math.log2(f / (D3 * 2 ** (S.sa / 12)));
     mic.raw.push(x); if (mic.raw.length > 3) mic.raw.shift();
     const m = [...mic.raw].sort((a, b) => a - b)[mic.raw.length >> 1];
@@ -152,7 +154,7 @@ const listen = (now, dt) => {
 // singing together with the harmonium: without earphones the microphone hears the harmonium too. How loud that is, is measured while the harmonium plays alone,
 // and only what is clearly louder counts as the learner's voice. The lowest of the last four measures is used, because the learner may hum along in one of them
 let echo = null; const echoOn = () => { echo = mic ? [] : null; };
-const echoOff = (k) => { const x = echo; echo = null; if (!mic || !x || x.length < 5) return; x.sort((a, b) => a - b); (mic.echo ??= []).push(x[Math.floor(x.length * .9)] * k); if (mic.echo.length > 4) mic.echo.shift(); mic.back = Math.min(...mic.echo); mic.leak = clamp(mic.back * 1.2, .002, .06); };
+const echoOff = (k) => { const x = echo; echo = null; if (mic?.clean) { mic.back = .002; return; } if (!mic || !x || x.length < 5) return; x.sort((a, b) => a - b); (mic.echo ??= []).push(x[Math.floor(x.length * .9)] * k); if (mic.echo.length > 4) mic.echo.shift(); mic.back = Math.min(...mic.echo); mic.leak = clamp(mic.back * 1.2, .002, .06); };
 const sure = () => !!mic && mic.back !== undefined && mic.back <= .015; // quiet enough to be certain that it was the learner. Only then it goes into the progress
 const unheard = () => (mic?.back > .015 ? 'I mostly hear the harmonium. With earphones I can hear you.' : 'I cannot hear you yet. Come closer, or sing a little louder.');
 const fold = (v, to) => { const c = v - to; return c - 12 * Math.round(c / 12); }; // any octave counts

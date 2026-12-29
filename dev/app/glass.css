@@ -6,8 +6,8 @@
 #nav button{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:58px;padding:0 3px;border-radius:30px;background:none!important;box-shadow:none;color:var(--ink);font-size:12px;font-weight:600}
 #nav svg{width:25px;height:25px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}#nav button:active svg{transform:scale(.86)}#nav [aria-current]{color:var(--sun);font-weight:700}
 #drop{position:absolute;top:5px;bottom:5px;left:0;width:20%;border-radius:30px;background:var(--shine);box-shadow:var(--rim),0 6px 16px -8px var(--sh);transition:left .55s cubic-bezier(.3,1.4,.45,1),width .3s}
-/* what scrolls away under the dock melts */
-@supports(backdrop-filter:blur(1px)){body::after{content:'';position:fixed;inset:auto 0 0;height:calc(92px + env(safe-area-inset-bottom));pointer-events:none;backdrop-filter:blur(14px);-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}}
+/* what scrolls away under the dock melts into the sky: the same picture as behind the page, seen only at the bottom */
+body::after{content:'';position:fixed;inset:-1px 0 auto;height:101lvh;pointer-events:none;background:var(--sky);--z:env(safe-area-inset-bottom,0px);-webkit-mask:linear-gradient(transparent calc(100dvh - 84px - var(--z)),#000 calc(100dvh - 26px - var(--z)));mask:linear-gradient(transparent calc(100dvh - 84px - var(--z)),#000 calc(100dvh - 26px - var(--z)))}
 /* buttons */
 button:not(.aura){box-shadow:var(--rim)}button.text,.days button:not([aria-current]),.path button:not([aria-current]),.len button,#trans button,.lines button{box-shadow:none}
 .chip,.tabs button:not([aria-pressed=true]),.wide,.row>button:not([aria-pressed=true]):not(.go),#bar button,.ways button,.lines button,#opts button{background:var(--shine),var(--panel)!important}
