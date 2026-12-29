@@ -41,7 +41,7 @@ const Count = (() => {
   const os = (k) => { for (const x of ['an', 'ip']) for (const e of document.querySelectorAll('.install .' + x)) e.hidden = x !== k; for (const b of document.querySelectorAll('[data-os]')) b.setAttribute('aria-pressed', b.dataset.os === k); };
   for (const b of document.querySelectorAll('[data-os]')) b.onclick = () => os(b.dataset.os);
   for (const a of document.querySelectorAll('[data-ip]')) a.addEventListener('click', () => { if (iphone) Count.count('iphone'); });
-  if (iphone) { os('ip'); const g = document.querySelector('.hero [data-get]'); g.textContent = 'Get it for iPhone'; g.href = 'app/'; document.querySelector('[data-free]').textContent = 'Free, for iPhone and iPad.'; }
+  if (iphone) { os('ip'); const g = document.querySelector('.hero [data-get]'); g.textContent = 'Get it for iPhone'; g.href = 'app/'; }
 
   // the chat. #chat in the address opens it at once
   const talk = $('talk'), dot = document.querySelector('#bub i');
