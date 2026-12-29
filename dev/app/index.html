@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-skin="res"><head><meta charset="utf-8">
-<title>Sadhana</title>
+<title>Sadhana test</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -39,5 +39,6 @@
   <div id="trans"><button id="back" aria-label="Back"></button><button id="slow"></button><button id="pause" aria-label="Pause"></button><button id="rep1"></button><button id="skip" aria-label="Next part"></button></div></div>
  <div id="foot"></div>
 </div>
-<script>window.SADHANA_LIVE = 1</script><script src="config.js"></script><script src="lang.js"></script><script src="server.js"></script><script src="chat.js"></script><script src="phone.js"></script><script src="look.js"></script><script src="strings.js"></script><script src="pitch.js"></script><script src="days.js"></script><script src="course.js"></script><script src="lessons.js"></script><script src="app.js"></script><script src="practice.js"></script><script src="deck.js"></script><script src="fly.js"></script><script src="extras.js"></script><script src="intro.js"></script><script src="journey.js"></script><script src="flow.js"></script><script src="growth.js"></script><script src="account.js"></script><script src="more.js"></script><script src="pages.js"></script><script src="add.js"></script>
-</body></html>
+<script>for (const f of ['getItem', 'setItem', 'removeItem']) { const was = Storage.prototype[f]; Storage.prototype[f] = function (k, ...v) { return was.call(this, 'dev:' + k, ...v); }; } { const was = IDBFactory.prototype.open; IDBFactory.prototype.open = function (n, v) { return was.call(this, 'dev-' + n, v); }; }
+{ const n = +new URLSearchParams(location.search).get('day'); if (n > 0 && n <= 189) { let s = {}; try { s = JSON.parse(localStorage.getItem('fys-state')) || {}; } catch (e) {} const done = {}; for (let i = 1; i < n; i++) done[i] = Date.now() - 864e5 * (n - i); localStorage.setItem('fys-state', JSON.stringify({ ...s, v: 2, done, day: n, next: n, open: 0, step: 0, turn: 0, seen: 1, passed: true, last: Date.now() - 1e8 })); history.replaceState(null, '', './'); } }</script><script src="config.js"></script><script src="lang.js"></script><script src="server.js"></script><script src="chat.js"></script><script src="phone.js"></script><script src="look.js"></script><script src="strings.js"></script><script src="pitch.js"></script><script src="days.js"></script><script src="course.js"></script><script src="lessons.js"></script><script src="app.js"></script><script src="practice.js"></script><script src="deck.js"></script><script src="fly.js"></script><script src="extras.js"></script><script src="intro.js"></script><script src="journey.js"></script><script src="flow.js"></script><script src="growth.js"></script><script src="account.js"></script><script src="more.js"></script><script src="pages.js"></script><script src="add.js"></script>
+<div style="position:fixed;left:0;top:50%;z-index:99;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 8px 8px 0;background:#ffc27a;color:#2b1a08;font:700 12px sans-serif;pointer-events:none">Test version</div></body></html>

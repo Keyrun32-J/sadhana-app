@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Sadhana: privacy policy</title>
+<meta name="description" content="What Sadhana does with your voice and your data.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111b40">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><a class="mark" href="./"><img src="icon.png" alt="" width="36" height="36">Sadhana</a></header>
+<main class="doc">
+<h1>Privacy policy</h1>
+<p style="margin-top:14px">For the Sadhana app and this website. 29 December 2026.</p>
+<h2>Your voice</h2>
+<p>The microphone is used only while you practise or use the tuner. The sound is measured on your phone and then forgotten. It is never sent anywhere. A recording is made only when you tap Record. It stays on your phone, and you can delete it.</p>
+<h2>Singing without an account</h2>
+<p>Lesson 1, the tuner and the voice checks work without an account. Without one, your lessons and the measurements of your singing stay on your phone, and uninstalling the app deletes them.</p>
+<p>To see how Sadhana is used, the app sends us four things on a day you open it: how many minutes you sang that day, how many days of the course you have finished, whether it is the Android or the web app, and a random number that stands for your phone. The number says nothing about who you are. We keep this for up to 13 months, by Supabase, on servers in Mumbai. We do not store your internet address with it.</p>
+<p>You can turn this off in the app: open your account at the top right and turn off Count my practice. That also deletes what was counted for your phone. If you create an account, we delete it too, because your progress is then in your account.</p>
+<h2>With an account</h2>
+<p>If you create an account, we keep your email, your name if you give it, your lessons, and the measurements of your singing, such as how many notes were in tune. We use them to bring your progress to a new phone and to know who is using Sadhana, and how much. Recordings of your voice are never uploaded.</p>
+<p>The data is kept by Supabase, on servers in Mumbai. The email with your sign-in code is sent through our mailbox at GoDaddy, which sees your email address for that.</p>
+<h2 id="delete">Deleting your account</h2>
+<p>In the app, open your account at the top right and tap Delete account. This deletes your email, name, progress and measurements from our server, and the recordings on your phone.</p>
+<h2>What the app asks our server</h2>
+<p>When it opens with an internet connection, the app asks our server whether the course is still free, whether there is a newer version, and whether there is a message for everyone who sings with Sadhana. As with any internet request, the server sees your phone's internet address.</p>
+<h2>When you write to us</h2>
+<p>If you use the chat here or in the app, we keep your messages, and your name and email if you give them, so that we can answer you. They are kept by Supabase, on servers in Mumbai. The chat is opened by a key stored in your browser or app. Delete this chat, under the messages, removes the chat from our server.</p>
+<h2>This website</h2>
+<p>The website sets no cookies and has no ad trackers. We count visits to the main page and taps on the download button. For each we keep the time, the country, the kind of device (Android, iPhone or computer), and where the visit came from, such as Instagram. We keep this for up to 13 months, in Supabase, on servers in Mumbai.</p>
+<p>To count a person once a day, our server turns the internet address and browser type into a code that cannot be read back. It uses a secret that is replaced every day, so we cannot follow anyone from one day to the next. We do not store the internet address with the count. Like any server, ours also keeps a technical log of requests, with internet addresses, for a short time.</p>
+<p><button class="go" id="nc" style="border:0">Do not count my visits</button></p>
+<p>The pages and the app file come from GitHub, and the lettering comes from Google Fonts. Both see your internet address when your browser asks for them.</p>
+<h2>Ads and selling data</h2>
+<p>The app shows no ads. We do not sell your data.</p>
+<h2>If this changes</h2>
+<p>If we add payments or change what we keep, we will update this page first and say so in the app.</p>
+<!--CONTACT--><h2>Questions</h2>
+<p>Write to <a href="mailto:support@sadhanaapp.in">support@sadhanaapp.in</a>.</p><!--/CONTACT-->
+</main>
+<script>{ // the only thing this keeps is the choice itself, in this browser
+  const b = document.getElementById('nc'), on = () => { try { return !!localStorage.getItem('no-count'); } catch (e) { return false; } }, draw = () => { b.textContent = on() ? 'Not counted in this browser. Count me again' : 'Do not count my visits'; };
+  b.onclick = () => { try { on() ? localStorage.removeItem('no-count') : localStorage.setItem('no-count', '1'); } catch (e) {} draw(); }; draw();
+}</script>
+<div style="position:fixed;left:0;top:50%;z-index:99;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 8px 8px 0;background:#ffc27a;color:#2b1a08;font:700 12px sans-serif;pointer-events:none">Test version</div></body>
+</html>

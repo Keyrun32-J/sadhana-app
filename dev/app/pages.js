@@ -14,10 +14,11 @@ const saChip = () => `<button class="chip" id="set" aria-label="Settings. Your S
 const head = (t, from) => `<div class="top">${from ? `<button class="bk1" data-t="${from}" aria-label="Back">${icon('left')}</button>` : ''}<h1 id="hh" tabindex="-1">${t}</h1><span class="tools">${saChip()}</span></div>`;
 const settings = (say) => {
   $('sheet').innerHTML = `<h2 id="sh" tabindex="-1">Settings</h2><p class="soft small">Sadhana, version 3</p><div class="set lng"><b>Language</b>${langRow()}</div><div class="set"><span><b>Your Sa is ${saName(S.sa)}</b><span class="soft small">Your home note</span></span><button id="ch">Change</button></div>${[['h', 'Harmonium'], ['t', 'Tanpura'], ['d', 'Tabla']].map(([k, n]) => `<label class="set lev"><b>${n}</b><input type="range" min="0" max="130" step="5" value="${vol(k) * 100}" data-v="${k}" aria-label="${n} loudness"></label>`).join('')}
-    <div class="set"><span><b>Microphone is ${S.mic ? 'on' : 'off'}</b><span class="soft small" id="mt">${say || (S.mic ? 'The app listens while you practise' : 'Lessons work without it')}</span></span><button id="mb">${S.mic ? 'Turn off' : 'Turn on'}</button></div>${CREDIT}<button class="wide" id="sx">Close</button>`;
+    <div class="set"><span><b>Microphone is ${S.mic ? 'on' : 'off'}</b><span class="soft small" id="mt">${say || (S.mic ? 'The app listens while you practise' : 'Lessons work without it')}</span></span><button id="mb">${S.mic ? 'Turn off' : 'Turn on'}</button></div>${earSet()}${CREDIT}<button class="wide" id="sx">Close</button>`;
   $('ch').onclick = () => { $('sheet').close(); tuneOff(); jamOff(); changeSa(); }; $('sx').onclick = () => $('sheet').close();
   $('mb').onclick = () => { S.mic = S.mic ? 0 : null; if (!S.mic) tuneOff(); save(); home(); settings(S.mic === null ? 'The app will ask when you start' : ''); };
   $('sheet').querySelectorAll('[data-v]').forEach((e) => { e.oninput = () => { (S.vol ??= {})[e.dataset.v] = e.value / 100; if (e.dataset.v === 't' && droning.length) droning[0][1].gain.setTargetAtTime(TAN * vol('t'), ec.currentTime, .05); }; e.onchange = () => save(); });
+  if ($('eb')) $('eb').onclick = () => { S.ear = S.ear ? 0 : 1; save(); tuneOff(); micOff(); settings(say); };
   if (!$('sheet').open) $('sheet').showModal(); $('sh').focus({ preventScroll: true });
 };
 $('sheet').onclick = (e) => { if (e.target === $('sheet')) $('sheet').close(); };

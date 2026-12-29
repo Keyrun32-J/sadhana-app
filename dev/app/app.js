@@ -404,7 +404,7 @@ const STEP = {
     save(); ready();
   },
 };
-const NOMIC = 'The microphone is off or not allowed here. Allow it for this app in your phone settings. If your browser blocked it, tap the icon beside the web address, open Permissions and allow the microphone. Every lesson also works without it.';
+const NOMIC = `The microphone is off or not allowed here. ${MICHELP} Every lesson also works without it.`;
 
 // ---- a lesson
 let lock = null;

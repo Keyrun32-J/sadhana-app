@@ -1,0 +1,12 @@
+/* Home Screen app: the page also fills the space behind the clock, so the lesson bar starts below it */
+#bar{padding-top:calc(12px + env(safe-area-inset-top))!important}
+html{-webkit-text-size-adjust:100%}
+@media(max-height:720px){.hi{padding-top:calc(16px + env(safe-area-inset-top))}}
+/* how to put Sadhana on the Home Screen */
+#add{width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;padding:0;background:var(--sky),var(--bg)!important;backdrop-filter:none;box-shadow:none;overflow:auto}#add::before{display:none}
+#add .hi{justify-content:safe center;gap:20px}#add img{width:84px;border-radius:20px;box-shadow:var(--deep)}#add .hi h1{margin:0}#add p{font-size:17px;line-height:1.4}
+#add ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}#add li{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;font-size:18px;line-height:1.35}#add li i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--shine),#ffffff14;box-shadow:var(--rim);color:var(--sun)}#add li small{display:block;font-size:15px;color:var(--soft)}
+/* in Safari the title of the page behind showed through the lesson's close button */
+body:has(#les:not([hidden])) #home{visibility:hidden}
+/* Safari before version 18 knows the glass only by its older name */
+@supports (not (backdrop-filter:blur(1px))) and (-webkit-backdrop-filter:blur(1px)){#nav{-webkit-backdrop-filter:blur(22px) saturate(1.7)}dialog{-webkit-backdrop-filter:blur(26px) saturate(1.6)}#hi{-webkit-backdrop-filter:none}}
