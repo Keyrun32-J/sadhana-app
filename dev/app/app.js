@@ -169,7 +169,7 @@ const frame = (n) => {
   if (line) drawLine(now); if (ring) { const e = $('arc'); if (e) e.style.strokeDashoffset = 289 * (1 - clamp(ring(), 0, 1)); }
 };
 // the voice as a line that moves with time. l.p holds [when, cents from the wanted note, in tune, the wanted note], l.band is what counts as in tune, l.z how far the edges are
-const FAR = '#ff9f8f', trace = () => ({ p: [], hide: false, band: 50, z: 200, to: 0, said: 0, say: '' });
+const trace = () => ({ p: [], hide: false, band: 50, z: 200, to: 0, said: 0, say: '' });
 const keepAt = (l, now, c, ok, to) => { l.to = to; l.p.push([now, c, ok, to]); if (l.p.length > 700) l.p.splice(0, 200); if (now - l.said > .25) { l.said = now; const q = Math.round(c); l.say = Math.abs(q) <= 10 ? 'In tune' : `${Math.abs(q)} cents ${q < 0 ? 'low' : 'high'}`; l.ok = ok; } };
 const drawLine = (now, l = line, id = 'vl') => {
   const o = pen(id); if (!o) return; const [x, w, h] = o, SPAN = 6, Y = (q) => h / 2 - Math.tanh(q / l.z) * h * .46, X = (t) => w - 16 - (now - t) / SPAN * (w - 16), hue = (p) => (p[2] ? OK : Math.abs(p[1]) <= l.band * 2 ? SUN : FAR);

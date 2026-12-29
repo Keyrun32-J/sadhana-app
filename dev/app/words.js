@@ -2022,4 +2022,13 @@ Leave Open as Web App switched on|Open as Web App को चालू ही र
 Copy the address|पता कॉपी करें|पत्ता कॉपी करा
 Copied. Now open Safari|कॉपी हो गया। अब Safari खोलें|कॉपी झाले. आता Safari उघडा
 Test version|परीक्षण संस्करण|चाचणी आवृत्ती
+Look|रूप|रूप
+Light|उजला|उजळ
+Dark|गहरा|गडद
+Auto|ऑटो|ऑटो
+About the sounds|आवाज़ों के बारे में|आवाजांबद्दल
+In this lesson: {n} parts|इस पाठ में: {1} हिस्से|या धड्यात: {1} भाग
+More film songs|और फ़िल्मी गाने|आणखी चित्रपट गीते
+Earlier sessions|पहले के सत्र|आधीची सत्रे
+Warm up, songs and practice|वॉर्म-अप, गाने और अभ्यास|वॉर्म-अप, गाणी आणि सराव
 `;

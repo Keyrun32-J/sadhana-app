@@ -9,4 +9,4 @@ html{-webkit-text-size-adjust:100%}
 /* in Safari the title of the page behind showed through the lesson's close button */
 body:has(#les:not([hidden])) #home{visibility:hidden}
 /* Safari before version 18 knows the glass only by its older name */
-@supports (not (backdrop-filter:blur(1px))) and (-webkit-backdrop-filter:blur(1px)){#nav{-webkit-backdrop-filter:blur(22px) saturate(1.7)}dialog{-webkit-backdrop-filter:blur(26px) saturate(1.6)}#hi{-webkit-backdrop-filter:none}}
+@supports (not (backdrop-filter:blur(1px))) and (-webkit-backdrop-filter:blur(1px)){#nav{background:var(--dock);-webkit-backdrop-filter:blur(24px) saturate(1.7)}dialog{background:var(--sheet);-webkit-backdrop-filter:blur(26px) saturate(1.6)}#hi{-webkit-backdrop-filter:none}}

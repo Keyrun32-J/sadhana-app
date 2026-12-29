@@ -3,16 +3,17 @@
 <head>
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
+<script>{ let m; try { m = localStorage.getItem('sadhana-mode'); } catch (e) {} const r = document.documentElement; r.dataset.mode = m === 'light' || m === 'dark' ? m : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; r.classList.add('js'); }</script>
 <title>Sadhana: privacy policy</title>
 <meta name="description" content="What Sadhana does with your voice and your data.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111b40">
+<meta name="theme-color" content="#a9d6fb">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header><a class="mark" href="./"><img src="icon.png" alt="" width="36" height="36">Sadhana</a></header>
+<header class="g"><a class="mark" href="./"><img src="symbol.svg" alt="" width="34" height="34">Sadhana</a><button class="rnd" id="mode" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button></header>
 <main class="doc">
 <h1>Privacy policy</h1>
 <p style="margin-top:14px">For the Sadhana app and this website. 29 December 2026.</p>
@@ -47,5 +48,6 @@
   const b = document.getElementById('nc'), on = () => { try { return !!localStorage.getItem('no-count'); } catch (e) { return false; } }, draw = () => { b.textContent = on() ? 'Not counted in this browser. Count me again' : 'Do not count my visits'; };
   b.onclick = () => { try { on() ? localStorage.removeItem('no-count') : localStorage.setItem('no-count', '1'); } catch (e) {} draw(); }; draw();
 }</script>
+<script src="glass.js"></script>
 <div style="position:fixed;left:0;top:50%;z-index:99;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 8px 8px 0;background:#ffc27a;color:#2b1a08;font:700 12px sans-serif;pointer-events:none">Test version</div></body>
 </html>

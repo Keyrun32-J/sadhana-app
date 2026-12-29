@@ -3,7 +3,8 @@
 // New English words need a line in words.js: node tests/lang.cjs lists the ones that have none. What has no line stays English.
 // To keep something as it is (a name, what a person wrote), put translate="no" on it.
 const LANGS = { en: 'English', hi: 'हिन्दी', mr: 'मराठी' };
-let LANG = 'en'; try { LANG = localStorage.getItem('sadhana-lang') || 'en'; } catch (e) {} if (!LANGS[LANG]) LANG = 'en';
+let LANG = 'en', langAsk = true; try { LANG = localStorage.getItem('sadhana-lang') || 'en'; langAsk = !localStorage.getItem('sadhana-lang'); } catch (e) {} // langAsk: nobody has chosen yet, so the welcome asks
+ if (!LANGS[LANG]) LANG = 'en';
 document.documentElement.lang = LANG;
 if (LANG !== 'en') document.write('<script src="words.js"><\/script>');
 
@@ -61,7 +62,7 @@ const said = T.said; // the English of what an element says: use it instead of t
 // ---- the choice: on the welcome and in Settings
 const langRow = () => `<div class="lang" role="group" aria-label="Language" translate="no">${Object.entries(LANGS).map(([k, t]) => `<button type="button" data-lang="${k}" lang="${k}" aria-pressed="${LANG === k}">${t}</button>`).join('')}</div>`;
 const setLang = async (k) => {
-  if (k === LANG || !LANGS[k]) return;
+  if (k === LANG) try { localStorage.setItem('sadhana-lang', k); } catch (e) {} if (k === LANG || !LANGS[k]) return;
   if (k !== 'en' && !window.WORDS) { const ok = await new Promise((r) => { const s = document.createElement('script'); s.src = 'words.js'; s.onload = () => r(1); s.onerror = () => { s.remove(); r(0); }; document.head.append(s); }); if (!ok) return; }
   LANG = k; try { localStorage.setItem('sadhana-lang', k); } catch (e) {} document.documentElement.lang = k;
   if (!les) home(); if ($('hi').open) hello(); T.page(); document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === k)); phonePlan();

@@ -10,6 +10,24 @@ ICON.play = '<path d="M7 4.6v14.8L19.5 12z" fill="currentColor"/>'; ICON.left = 
 ICON.down = '<path d="M6 9.5l6 6 6-6"/>';
 // three soft layers of a wave closed into a circle, with n crests: the sign of a stage, or of a kind of practice
 const glyph = (n) => `<svg class="glyph" viewBox="0 0 100 100" aria-hidden="true">${[46, 36, 25].map((r, j) => `<path fill="#fff" fill-opacity=".5" d="M${Array.from({ length: 72 }, (_, i) => { const q = i / 36 * Math.PI, d = r * (1 - .1 + .1 * Math.sin(n * q + j * 1.7)); return `${(50 + d * Math.cos(q)).toFixed(1)} ${(50 + d * Math.sin(q)).toFixed(1)}`; }).join('L')}z"/>`).join('')}</svg>`;
-const LOOK = getComputedStyle(document.documentElement), [OK, SUN, INK, SOFT, VOICE] = ['ok', 'sun', 'ink', 'soft', 'voice'].map((n) => LOOK.getPropertyValue('--' + n).trim());
+// light or dark. Auto follows the phone. The choice stands in Settings; index.html sets it before the first paint
+let OK, SUN, SUNT, INK, SOFT, VOICE, FAR; const MODES = { light: 'Light', dark: 'Dark', auto: 'Auto' }, dusk = matchMedia('(prefers-color-scheme:dark)');
+let MODE = 'auto'; try { MODE = localStorage.getItem('sadhana-mode') || 'auto'; } catch (e) {} if (!MODES[MODE]) MODE = 'auto';
+const paintMode = () => {
+  const r = document.documentElement; r.dataset.mode = MODE === 'auto' ? (dusk.matches ? 'dark' : 'light') : MODE; const c = getComputedStyle(r); [OK, SUN, SUNT, INK, SOFT, VOICE, FAR] = ['ok', 'sun', 'sunt', 'ink', 'soft', 'voice', 'bad'].map((n) => c.getPropertyValue('--' + n).trim());
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', r.dataset.mode === 'light' ? '#bfe0fc' : '#1a2750');
+};
+paintMode();
+// the new look opens as a circle from the button b, where the browser can do that
+const setMode = (m, b) => {
+  MODE = m; try { localStorage.setItem('sadhana-mode', m); } catch (e) {} const r = document.documentElement, was = r.dataset.mode;
+  const go = () => { paintMode(); if (r.dataset.mode !== was && !les) home(); document.querySelectorAll('[data-md]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.md === m)); };
+  const same = m === 'auto' ? (dusk.matches ? 'dark' : 'light') === was : m === was; if (same || !b || !document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return go();
+  const q = b.getBoundingClientRect(), x = q.x + q.width / 2, y = q.y + q.height / 2, R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(go).ready.then(() => r.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+};
+dusk.addEventListener('change', () => { if (MODE === 'auto') { paintMode(); if (!les) home(); } });
+const modeRow = () => `<div class="lang" role="group" aria-label="Look">${Object.entries(MODES).map(([k, t]) => `<button type="button" data-md="${k}" aria-pressed="${MODE === k}">${t}</button>`).join('')}</div>`;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-md]'); if (b) setMode(b.dataset.md, b); });
 const FONT = 'Inter,-apple-system,BlinkMacSystemFont,Inter,system-ui,"Noto Sans","Noto Sans Devanagari",sans-serif';
 

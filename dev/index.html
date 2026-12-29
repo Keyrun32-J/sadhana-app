@@ -3,10 +3,11 @@
 <head>
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
+<script>{ let m; try { m = localStorage.getItem('sadhana-mode'); } catch (e) {} const r = document.documentElement; r.dataset.mode = m === 'light' || m === 'dark' ? m : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; r.classList.add('js'); }</script>
 <title>Sadhana: learn Hindustani singing</title>
 <meta name="description" content="A 27-week beginner course in Hindustani singing, ten minutes a day. Sing into your phone and see every note you hit. Free for Android.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111b40">
+<meta name="theme-color" content="#a9d6fb">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sadhana">
 <meta property="og:url" content="https://sadhanaapp.in/">
@@ -21,48 +22,49 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header>
-  <a class="mark" href="#top"><img src="icon.png" alt="" width="36" height="36">Sadhana</a>
-  <nav aria-label="Page"><a href="#how">How it works</a><a href="#course">The course</a><a href="#install">Install</a><a href="#contact">Contact</a></nav>
+<header class="g">
+  <a class="mark" href="#top"><img src="symbol.svg" alt="" width="34" height="34">Sadhana</a>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#course">The course</a><a href="#contact">Contact</a></nav>
+  <button class="rnd" id="mode" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+  <a class="go" href="#install">Get the app</a>
 </header>
 
 <main id="top">
-<section class="hero">
-  <div class="words">
-    <h1>Learn to sing Hindustani music, ten minutes a day</h1>
-    <p>Sing into your phone. Sadhana listens, shows you every note you hit, and takes you from your first Sa to your first raag.</p>
-    <div class="get">
-      <a class="go" data-get href="../Sadhana.apk">Download for Android</a>
-      <p class="fine">Free. 4.4 MB, Android 7 or newer. <a href="#install">How to install</a></p>
-    </div>
-    <div class="scan"><img src="qr.svg" alt="QR code that opens this page on a phone" width="104" height="104"><p>On a computer? Scan this with your phone's camera to open the page there.</p></div>
-  </div>
-  <figure class="phone"><img src="sing.jpg" width="624" height="1280" alt="A lesson in Sadhana. A sung line climbs from Sa to Re and Ga and comes back, drawn in green where it is in tune, over a harmonium keyboard."></figure>
-</section>
+<section class="hero" data-p><div class="pin">
+  <div class="still"><img src="symbol.svg" alt=""></div><canvas id="bloom" aria-hidden="true"></canvas>
+  <div class="say"><h1>Learn to sing Hindustani music, ten minutes a day</h1><p>Sing into your phone. Sadhana listens, and shows you every note you hit.</p></div>
+  <div class="sa" aria-hidden="true">Sa</div>
+  <div class="do"><a class="go" data-get href="../Sadhana.apk">Download for Android</a><p>Free. 4.4 MB, Android 7 or newer. <a href="#install">How to install</a></p></div>
+</div></section>
 
-<section id="how" class="how">
-  <h2>You sing. It listens.</h2>
-  <ol>
-    <li><figure class="phone cut"><img loading="lazy" src="sa.jpg" width="624" height="1248" alt="The screen Find your Sa"></figure><div><h3>Find your own Sa</h3><p>Sa is the note you sing without trying. You count, you hum, and the app finds where your voice rests. Every lesson is then set to it.</p></div></li>
-    <li><figure class="phone cut"><img loading="lazy" src="hold.jpg" width="624" height="1280" alt="A long Sa drawn as a steady green line"></figure><div><h3>See your voice as you sing</h3><p>Hear the harmonium first, then sing along with it. Your voice draws a line, and the line turns green when you are on the note.</p></div></li>
-    <li><figure class="phone cut"><img loading="lazy" src="progress.jpg" width="624" height="1248" alt="The Progress screen with sample numbers"></figure><div><h3>Watch yourself get better</h3><p>Each practice is measured, so you can compare this week with your first. The numbers in this picture are samples.</p></div></li>
-  </ol>
-</section>
+<section id="how" class="how" data-p><div class="pin">
+  <div class="steps">
+    <div class="on"><h2>It finds your own Sa</h2><p>Sa is the note you sing without trying. You hum, the app hears where your voice rests, and sets every lesson to it.</p></div>
+    <div><h2>Your voice draws a line</h2><p>Hear the harmonium, then sing with it. The line turns green when you are on the note.</p></div>
+    <div><h2>You hear yourself get better</h2><p>Each practice is measured, so you can compare this week with your first. The numbers in this picture are samples.</p></div>
+  </div>
+  <div class="phone stack"><div class="scr on"><img class="light" loading="lazy" src="sa-light.jpg" width="624" height="1350" alt="The screen Find your Sa"><img class="dark" loading="lazy" src="sa-dark.jpg" width="624" height="1350" alt="The screen Find your Sa"></div> <div class="scr"><img class="light" loading="lazy" src="sing-light.jpg" width="624" height="1350" alt="A lesson. A sung line climbs from Sa to Re and comes back, drawn in green where it is in tune, over a harmonium keyboard."><img class="dark" loading="lazy" src="sing-dark.jpg" width="624" height="1350" alt="A lesson. A sung line climbs from Sa to Re and comes back, drawn in green where it is in tune, over a harmonium keyboard."></div> <div class="scr"><img class="light" loading="lazy" src="progress-light.jpg" width="624" height="1350" alt="The Progress screen with sample numbers"><img class="dark" loading="lazy" src="progress-dark.jpg" width="624" height="1350" alt="The Progress screen with sample numbers"></div></div>
+</div></section>
 
 <section id="course" class="course">
-  <div class="top"><h2>27 weeks, from one note to a five-minute performance</h2><p>Made for complete beginners. Each lesson is one week of seven short days, and you can go as slowly as you like.</p></div>
+  <div class="up"><h2>One course, three parts</h2><p class="lead">Made for complete beginners. Each lesson is one week of seven short days, and you can go as slowly as you like.</p></div>
   <div class="path">
-    <article style="--w:5"><b>5 weeks</b><h3>Notes and sound</h3><p>Find your Sa and hold it. Then add Re and Ga, Ma and Pa, until you can walk all seven notes up and down.</p></article>
-    <article style="--w:5"><b>5 weeks</b><h3>Patterns and rhythm</h3><p>Practise the patterns singers sing every day, and keep the beat with tabla in Dadra, Keherwa and Teentaal.</p></article>
-    <article style="--w:17"><b>17 weeks</b><h3>Raags</h3><p>Bhupali, Yaman and Kafi, each with a slow opening and its own song. Then you choose one, shape it and perform it.</p></article>
+    <article class="g up"><b>5 weeks</b><h3>Notes and sound</h3><p>Find your Sa and hold it. Then add the others, until you can walk all seven notes up and down.</p></article>
+    <article class="g up"><b>5 weeks</b><h3>Patterns and rhythm</h3><p>Practise the patterns singers sing every day, and keep the beat with tabla.</p></article>
+    <article class="g up"><b>17 weeks</b><h3>Raags</h3><p>Bhupali, Yaman and Kafi, each with its own song. Then you choose one and perform it.</p></article>
   </div>
-  <p class="real"><strong>Real instruments.</strong> You sing with recordings of a real harmonium, tanpura and tabla. For any day, there is also a warm up of 10 or 20 minutes that takes you through all seven notes, and a tuner.</p>
+  <p class="real up"><strong>Real instruments.</strong> You sing with recordings of a real harmonium, tanpura and tabla.</p>
 </section>
+
+<section class="modes" data-p aria-label="Light and dark"><div class="pin">
+  <div class="half" data-mode="light"><div><h2>Light for the morning</h2><p>Bright and clear for riyaaz at sunrise.</p></div><div class="phone"><img loading="lazy" src="today-light.jpg" width="624" height="1350" alt="The Today screen of the app in light mode"></div></div>
+  <div class="half d" data-mode="dark"><div><h2>Dark for the night</h2><p>Easy on your eyes when the house is asleep.</p></div><div class="phone"><img loading="lazy" src="today-dark.jpg" width="624" height="1350" alt="The Today screen of the app in dark mode"></div></div>
+</div></section>
 
 <section id="install" class="install">
   <div>
     <h2>Install it in three steps</h2>
-    <p>Sadhana is not in the Play Store yet, so your phone asks you a few extra questions. That is normal for an app from a website.</p>
+    <p class="lead">Sadhana is not in the Play Store yet, so your phone asks a few extra questions. That is normal for an app from a website.</p>
     <ol>
       <li><h3>Download the file</h3><p>Tap the button below. If Chrome says the file might be harmful, choose <b>Download anyway</b>. It says this about apps from any website.</p></li>
       <li><h3>Open it</h3><p>Tap <b>Open</b>, or find <b>Sadhana.apk</b> in your Downloads. If your phone asks, allow your browser to install apps. You can turn this off again afterwards.</p></li>
@@ -70,8 +72,9 @@
     </ol>
     <a class="go" data-get href="../Sadhana.apk">Download for Android</a>
     <p class="fine">Download only from this page. Copies from other places may not be ours.</p>
+    <div class="scan"><img src="qr.svg" alt="QR code that opens this page on a phone" width="104" height="104"><p>On a computer? Scan this with your phone's camera to open the page there.</p></div>
   </div>
-  <div class="ask">
+  <div class="ask" id="ask">
     <h2>Good to know</h2>
     <details open><summary>Is it really free?</summary><p>Yes. The whole course is free right now, with no ads, and we do not ask for a card.</p></details>
     <details><summary>Does it work on iPhone?</summary><p>Not yet. This version is for Android phones only.</p></details>
@@ -88,7 +91,7 @@
 </main>
 
 <footer>
-  <p class="mark"><img src="icon.png" alt="" width="36" height="36">Sadhana</p>
+  <p class="mark"><img src="symbol.svg" alt="" width="34" height="34">Sadhana</p>
   <p><a href="#contact">Contact us</a></p>
   <p><a href="privacy.html">Privacy policy</a></p>
   <p class="fine">Harmonium recorded by donyaquick (<a href="https://freesound.org/s/330410/">Freesound 330410</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Tanpura recorded by sankalp (<a href="https://freesound.org/s/155272/">155272</a>, <a href="https://freesound.org/s/153263/">153263</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Tabla by dio_333 (CC0). All edited.</p>
@@ -98,6 +101,6 @@
 <button id="bub" data-chat>Chat<i hidden></i></button>
 <dialog id="talk" aria-labelledby="tt"><div class="thead"><h2 id="tt" tabindex="-1">Chat with us</h2><button id="tx">Close</button></div><div id="tb"></div></dialog>
 <script>const CONFIG = { server: { url: 'https://tcgehsdhuhgomshfefrs.supabase.co', key: 'sb_publishable_NDvlEfMYOzlWI5BQB5slJg_86ctQaVw' } }; // public by design, see app/config.js</script>
-<script src="chat.js"></script><script src="site.js"></script>
-<div style="position:fixed;left:0;top:50%;z-index:99;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 8px 8px 0;background:#ffc27a;color:#2b1a08;font:700 12px sans-serif;pointer-events:none">Test version</div><a href="app/" style="position:fixed;left:16px;bottom:16px;z-index:9;padding:14px 20px;border-radius:26px;background:#ffc27a;color:#2b1a08;font:700 16px sans-serif">Open the test app</a></body>
+<script src="chat.js"></script><script src="site.js"></script><script src="bloom.js"></script><script src="glass.js"></script>
+<a href="app/" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:9;writing-mode:vertical-rl;padding:16px 1px;border-radius:0 8px 8px 0;background:#ffc27a;color:#2b1a08;font:700 13px/16px sans-serif;text-decoration:none">Open the test app</a></body>
 </html>
