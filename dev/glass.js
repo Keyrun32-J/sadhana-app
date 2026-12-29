@@ -31,7 +31,7 @@
   const seen = new IntersectionObserver((L) => L.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('seen'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' }); $$('.up').forEach((e) => seen.observe(e));
 
   // ---- the sections that stand still while the page moves on: --p goes from 0 to 1. Nothing is drawn while nothing changes
-  const T = $$('[data-p]'), hero = $('.hero'), how = $('.how'), modes = $('.modes'), steps = $$('.steps>div'), scr = $$('.stack>.scr'); let last = -1, still = null;
+  const T = $$('[data-p]'), hero = $('.hero'), how = $('.how'), modes = $('.modes'), steps = $$('.steps>div'), scr = $$('.stack .scr'); let last = -1, still = null;
   if (T.length) {
     addEventListener('resize', () => { last = -1; still = null; });
     const frame = (t) => {
@@ -40,7 +40,7 @@
         // the chat button steps aside while reading on, and where the contact buttons are; scrolling back brings it back
         if (last >= 0 && Math.abs(y - last) > 2) root.classList.toggle('down', y > last); root.classList.toggle('there', $('#contact').getBoundingClientRect().top < innerHeight * .8);
         last = y; root.classList.toggle('first', y < innerHeight * .4); for (const s of T) { const b = s.getBoundingClientRect(), way = b.height - innerHeight; s.p = way > 0 ? Math.max(0, Math.min(1, -b.top / way)) : 0; s.style.setProperty('--p', s.p.toFixed(4)); }
-        const k = Math.min(2, Math.floor(how.p * 3)); steps.forEach((e, i) => { e.classList.toggle('on', i === k); e.classList.toggle('past', i < k); }); scr.forEach((e, i) => e.classList.toggle('on', i === k));
+        const k = Math.min(2, Math.floor(how.p * 3)); steps.forEach((e, i) => { e.classList.toggle('on', i === k); e.classList.toggle('past', i < k); }); scr.forEach((e, i) => e.classList.toggle('on', i % 3 === k));
       }
       const m = modes.getBoundingClientRect(), w = m.top < 40 && m.bottom > 40 ? (modes.p < .79 ? 'light' : 'dark') : root.dataset.mode; if (bar.dataset.mode !== w) bar.dataset.mode = w;
       if (typeof Bloom !== 'undefined' && Bloom && hero.p < 1) { const now = root.dataset.mode + hero.p; if (!calm || still !== now) { still = now; Bloom.draw(t, hero.p, root.dataset.mode === 'dark', calm); } }
