@@ -7,6 +7,34 @@ if (!Plan.joined) { Plan.joined = Date.now(); savePlan(); }
 const mayJoin = () => !LIVE || !!(Plan.settings?.accounts ?? CONFIG.accounts);
 // an app from the website is not updated by a shop, so it tells by itself when there is a newer one. SADHANA_APK is set in the Android build
 const newer = () => (Plan.settings?.version || 0) > (window.SADHANA_APK || Infinity);
+// from Android 1.4 on the app installs it by itself (android/README.md, "Updates"): auto, or tap (the person confirms), or ask (must be allowed once). Empty: it cannot
+const selfUp = () => { try { return window.SadhanaPhone?.updates?.(Plan.settings?.version || 0) || ''; } catch (e) { return ''; } };
+const loadUp = () => { if (newer() && selfUp() === 'auto') SadhanaPhone.updateLoad(Plan.settings.version); };
+// out of sight, with nothing open that could be lost: the moment to install
+document.addEventListener('visibilitychange', () => { if (document.hidden && newer() && !les && !tuning && !$('sheet').open && selfUp() === 'auto') SadhanaPhone.updateAway(Plan.settings.version); });
+const upRun = () => {
+  showSheet(`<h2 id="sh" tabindex="-1">Updating Sadhana</h2><p class="read" id="upt" role="status">Getting the new version</p><div class="bar" id="upb" style="margin-bottom:18px"><i style="width:0"></i></div>${closeB()}`);
+  SadhanaPhone.updateNow(Plan.settings.version, T('Sadhana is up to date. Tap to open it.'));
+};
+const upAllow = (then) => showSheet(`<h2 id="sh" tabindex="-1">Updates by themselves</h2><p class="read">Android asks you once. Turn on the switch for Sadhana on the next screen, then come back. If the app closes, open it again.</p><button class="go" data-do="on">Continue</button><button class="wide" data-do="no" style="margin-top:10px">Not now</button>`, { on: () => SadhanaPhone.updateAllow(then), no: () => $('sheet').close() });
+const upNow = () => (selfUp() === 'ask' ? upAllow(Plan.settings.version) : upRun());
+// must update: KJ's switch (settings.min_version, on KJ's page, normally empty). Asked only when the server said so at this opening, never in a lesson,
+// and it lets go when the update fails or the phone does not allow it, so nobody is locked out
+let lowest_ = 0, skipUp = false;
+const mustUp = () => !skipUp && newer() && lowest_ > window.SADHANA_APK && !les && !tuning;
+const upMust = () => showSheet(`<h2 id="sh" tabindex="-1">Please update Sadhana</h2><p class="read">This version no longer works as it should. The update takes about a minute, and your progress stays.</p><button class="go" data-do="up">Update</button>`, { up: () => { if (selfUp()) upNow(); else { skipUp = true; location.href = CONFIG.site; } } });
+const askMust = () => { if (mustUp() && !$('sheet').open) { if ($('hi').open) $('hi').close(); upMust(); } };
+$('sheet').addEventListener('close', () => setTimeout(askMust));
+// called by the Android app
+const phoneUpdate = (is, n) => {
+  if (is === 'allowed') { if (n) upRun(); else { $('sheet').close(); loadUp(); home(); } return; }
+  if (is === 'refused') { skipUp = true; $('sheet').close(); return; }
+  const t = $('upt'); if (!t) return;
+  if (is === 'get') $('upb').firstElementChild.style.width = n + '%';
+  if (is === 'ready') { $('upb').firstElementChild.style.width = '100%'; t.textContent = 'Sadhana closes for a moment to install it. Then open it again.'; }
+  if (is === 'stop') $('sheet').close();
+  if (is === 'no') { skipUp = true; $('upb').remove(); t.textContent = 'That did not work. You can also get it from our website.'; t.insertAdjacentHTML('afterend', '<button class="go" id="upw">Open the website</button>'); $('upw').onclick = () => { location.href = CONFIG.site; }; }
+};
 // calendar days between now and t, so that "tomorrow" is really tomorrow
 const until = (t) => Math.round((new Date(t).setHours(12, 0, 0, 0) - new Date().setHours(12, 0, 0, 0)) / DAY);
 const endOf = (d) => +new Date(d + 'T23:59:59'), launch = () => { const l = Plan.test?.launch || Plan.settings?.launch || CONFIG.launch; return { on: l.on && !(l.until && endOf(l.until) < Date.now()), until: l.until ? endOf(l.until) : null }; };
@@ -59,8 +87,12 @@ const forgetUse = async () => { clearTimeout(useT); useT = 0; const id = Use.id;
 document.addEventListener('visibilitychange', () => { if (document.hidden && useT) sendUse(); });
 const pushNow = async () => { clearTimeout(pushT); pushT = 0; if (Me.now) await Server.push(Me.now, JSON.parse(localStorage.getItem(KEY) || 'null') || S); };
 const setSub = async (sub) => { Plan.sub = sub; savePlan(); if (Me.now && !LIVE) await Server.setSub(Me.now, sub); };
-const start = async () => { // on opening: the newest settings, membership and progress. Without a connection the phone goes on with what it knows
-  try { const s = await Server.settings(); if (s) { Plan.settings = { launch: { on: s.launch_on, until: s.launch_until }, trial: s.trial_days, accounts: s.accounts_on, version: s.app_version, notice: s.notice, mustJoin: s.must_join }; savePlan(); if (!les && !$('sheet').open) { home(); if ($('hi').open && notices().find((x) => x.push)?.id !== $('hi').querySelector('.notice')?.dataset.id) hello(); } } } catch (e) {}
+let asked_ = 0; // when the server was last asked
+// an Android phone keeps the app asleep instead of closing it, so it asks again when it comes back after ten minutes
+document.addEventListener('visibilitychange', () => { if (!document.hidden && asked_ && Date.now() - asked_ > 6e5 && !les && !tuning && !pointing && !$('sheet').open) start(); });
+const start = async () => { asked_ = Date.now(); // on opening: the newest settings, membership and progress. Without a connection the phone goes on with what it knows
+  try { const s = await Server.settings(); if (s) { Plan.settings = { launch: { on: s.launch_on, until: s.launch_until }, trial: s.trial_days, accounts: s.accounts_on, version: s.app_version, notice: s.notice, mustJoin: s.must_join }; lowest_ = s.min_version || 0; savePlan(); if (!les && !$('sheet').open) { home(); if ($('hi').open && notices().find((x) => x.push)?.id !== $('hi').querySelector('.notice')?.dataset.id) hello(); } } } catch (e) {}
+  loadUp(); askMust();
   if (Chat.used()) try { if (await Chat.load() && !les && !$('sheet').open) home(); } catch (e) {}
   if (Me.now) try { const u = await Server.pull(Me.now); take(u); save(); if (!les && !$('sheet').open) { home(); if ($('hi').open) hello(); } } catch (e) { if (e.say === 'signed out' || [400, 401, 403].includes(e.status)) { Me.now = null; store('sadhana-account', null); if (!les) home(); } }
   phonePlan(); if (Me.now) forgetUse().catch(() => {}); else sendUse();
@@ -97,7 +129,7 @@ const KEEP = `Lesson 1, the tuner, the voice checks and your progress stay free`
 let chosen = 'year';
 const plans = (why) => {
   const a = access(), p = CONFIG.plans[chosen], buy = LIVE ? !!window.SadhanaShop : true, open = a.k === 'launch' && (!a.end || !buy);
-  const top = { launch: ['Everything is free now', a.end ? `Until ${longDay(a.end)}. After that you can choose a membership. ${KEEP}.` : 'We are at the start, so there is nothing to pay. We tell you here at least two weeks before that changes.'], trial: ['Keep singing with Sadhana', `Everything is free for you until ${longDay(a.end)}. Nothing is charged by itself when it ends.`], ended: [why === 'locked' ? 'This part needs a membership' : a.was ? 'Come back to Sadhana' : 'Your free time is over', `${KEEP}.`], leaving: ['Keep your membership', `It ends on ${longDay(a.end || 0)}.`] }[a.k] || ['Change your membership', ''];
+  const top = { launch: ['Everything is free now', a.end ? `Until ${longDay(a.end)}. After that you can choose a membership. ${KEEP}.` : 'We are at the start, so there is nothing to pay. We tell you here at lowest_ two weeks before that changes.'], trial: ['Keep singing with Sadhana', `Everything is free for you until ${longDay(a.end)}. Nothing is charged by itself when it ends.`], ended: [why === 'locked' ? 'This part needs a membership' : a.was ? 'Come back to Sadhana' : 'Your free time is over', `${KEEP}.`], leaving: ['Keep your membership', `It ends on ${longDay(a.end || 0)}.`] }[a.k] || ['Change your membership', ''];
   showSheet(`<h2 id="sh" tabindex="-1">${top[0]}</h2><p class="read">${top[1]}</p><ul class="have">${HAVE.map(([t, d]) => `<li>${icon('tick')}<span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul>${open ? closeB('Good') : `<div class="price" role="group" aria-label="Choose a membership">${Object.entries(CONFIG.plans).map(([k, x]) => `<button data-do="pick" data-k="${k}" aria-pressed="${k === chosen}"><span>${x.t}</span><b>${x.price}</b><small>${x.per}</small><small>${x.note}</small></button>`).join('')}</div>
     <p class="terms">${p.price} today, then ${p.price} ${p.every} until you cancel. You can cancel at any time under Account, Membership.</p>${err}<button class="go" data-do="buy" ${buy ? '' : 'disabled'}>${buy ? `Pay ${p.price} ${p.per}` : 'Not open yet'}</button>${closeB('Not now')}<button class="text full" data-do="restore">I have already paid</button>${testNote('Test version: these are sample prices, and no money is taken.')}`}`, {
     pick: (b) => { chosen = b.dataset.k; const y = $('sheet').scrollTop; plans(why); $('sheet').scrollTop = y; $('sheet').querySelector(`[data-k=${chosen}]`).focus({ preventScroll: true }); }, buy: (b) => busy(b, () => pay(chosen)), restore: (b) => busy(b, restore),
@@ -119,7 +151,8 @@ const resume = async () => { if (LIVE) { toStore(); return; } await setSub({ ...
 
 // ---- what the learner has to know now: on Today, on the opening screen, and as a dot on the account button
 // a message that KJ sends to all phones when they choose, from customers/index.html: settings.notice in server/usage.sql. It also stands on the opening screen (push)
-const sent = () => { const x = Plan.test?.notice || Plan.settings?.notice; return x?.id && !(x.last && endOf(x.last) < Date.now()) && (x.kind === 'end' || x.t) && !(x.to === 'new' && Me.now) && !(x.to === 'acc' && !Me.now) ? x : null; };
+// old: only for Android versions before this versionCode (1.2 and 1.3 do not know it and show the message to everybody)
+const sent = () => { const x = Plan.test?.notice || Plan.settings?.notice; return x?.id && !(x.last && endOf(x.last) < Date.now()) && (x.kind === 'end' || x.t) && !(x.old && !(window.SADHANA_APK < x.old)) && !(x.to === 'new' && Me.now) && !(x.to === 'acc' && !Me.now) ? x : null; };
 let joinLater = 0; // Later hides the sign-up request until the app is opened again
 const shopOpen = () => !LIVE || !!window.SadhanaShop;
 const notices = () => {
@@ -133,9 +166,10 @@ const notices = () => {
   if (['trial', 'launch'].includes(a.k) && (near || told)) L.push({ push: told, id: near ? 'trial' + n : 'say' + msg.id, t: `Your free time ends ${inDays(n)}`, d: `${n > 1 ? `On ${longDay(a.end)}. ` : ''}Nothing is charged by itself.`, b: shopOpen() ? 'See memberships' : 'What stays free', go: () => plans() });
   if (a.k === 'leaving' && n <= 7) L.push({ id: 'leaving' + n, t: `Your membership ends ${inDays(n)}`, d: 'You cancelled it. You can still keep it.', b: 'Keep it', go: resume });
   if (a.k === 'member' && Plan.sub.plan === 'year' && n <= 7) L.push({ id: 'renew' + n, t: `Your membership renews ${inDays(n)}`, d: `${CONFIG.plans.year.price} for one more year.`, b: 'Manage', go: () => account() });
+  if (newer() && selfUp() !== 'auto') L.unshift({ /* on the opening screen too, and before the ask to sign up, which hid it (KJ, 2026-12-29) */ push: 1, id: 'new' + Plan.settings.version, t: 'A newer Sadhana is ready', ...(selfUp() ? { d: 'It is installed right here. Your progress stays.', b: 'Update', go: () => upNow() } : { d: 'Download it and open the file. Your progress stays.', b: 'Get it', go: () => { location.href = CONFIG.site; } }) });
   if (Chat.unread()) L.unshift({ /* before the ask to sign up, which would hide it */ id: 'chat', t: 'We have answered you', d: 'Your message to Sadhana has an answer.', b: 'Read it', go: () => contact() });
-  if (newer()) L.push({ id: 'new' + Plan.settings.version, t: 'A newer Sadhana is ready', d: 'Download it and open the file. Your progress stays.', b: 'Get it', go: () => { location.href = CONFIG.site; } });
   if (mayJoin() && !needJoin() && !Me.now && Object.keys(S.done).length) L.push({ id: 'account', t: 'Keep your progress safe', d: 'With a free account it also comes to a new phone.', b: 'Create account', go: () => signUp() });
+  if (!newer() && selfUp() === 'ask' && Object.keys(S.done).length) L.push({ id: 'selfup', t: 'Let Sadhana update by itself', d: 'You allow it once. Your progress always stays.', b: 'Allow', go: () => upAllow(0) });
   return L.filter((x) => ['problem', 'chat'].includes(x.id) || (x.id === 'join' ? !joinLater : x.id.startsWith('say') ? !Plan.seen[x.id] : Plan.seen[x.id] !== dayKey())); // a sent message that was put away stays away
 };
 const msgSignup = (x) => x.id === 'say' + sent()?.id && sent().kind === 'signup';
