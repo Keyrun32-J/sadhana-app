@@ -15,7 +15,7 @@ let OK, SUN, SUNT, INK, SOFT, VOICE, FAR; const MODES = { light: 'Light', dark: 
 let MODE = 'auto'; try { MODE = localStorage.getItem('sadhana-mode') || 'auto'; } catch (e) {} if (!MODES[MODE]) MODE = 'auto';
 const paintMode = () => {
   const r = document.documentElement; r.dataset.mode = MODE === 'auto' ? (dusk.matches ? 'dark' : 'light') : MODE; const c = getComputedStyle(r); [OK, SUN, SUNT, INK, SOFT, VOICE, FAR] = ['ok', 'sun', 'sunt', 'ink', 'soft', 'voice', 'bad'].map((n) => c.getPropertyValue('--' + n).trim());
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', r.dataset.mode === 'light' ? '#bfe0fc' : '#1a2750');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', r.dataset.mode === 'light' ? '#bfe0fc' : '#1a2750'); window.SadhanaPhone?.look?.(r.dataset.mode === 'light'); // the bars of an Android phone, from version 1.2
 };
 paintMode();
 // the new look opens as a circle from the button b, where the browser can do that. Not in Safari's engine: a test browser with it crashed there
