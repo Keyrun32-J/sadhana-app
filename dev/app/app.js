@@ -447,7 +447,7 @@ const show = () => { les = 1; $('les').hidden = false; $('sheet').close(); $('ho
 const close = () => { run++; whyEnd(); $('deck').hidden = true; hearing = null; if (P) { S.turn = P.keep; if (P.was) S.now = P.was; P = null; } save(); les = line = ring = picture = view = tgt = null; hush(); micOff(); lock?.release().catch(() => {}); lock = null; $('les').hidden = true; $('home').inert = $('nav').inert = false; document.body.style.overflow = ''; home(); $('hh').focus({ preventScroll: true }); };
 // day n from its start, or from the place where it was left
 const begin = async (n, keep, short) => {
-  if (!mayDay(n)) return plans('locked'); const sec = SECTIONS.findIndex((x) => x.a === n); if (sec >= 0 && !keep && !S[SEEN[sec]] && !(sec && window.__read)) return why(0, () => begin(n, keep, short), sec); sitDown(`Lesson ${lessonOf(n) + 1}, day ${dayIn(n)}: ${DAYS[n - 1].t}`);
+  if (!mayDay(n)) return locked(() => { $('sheet').close(); begin(n, keep, short); }); const sec = SECTIONS.findIndex((x) => x.a === n); if (sec >= 0 && !keep && !S[SEEN[sec]] && !(sec && window.__read)) return why(0, () => begin(n, keep, short), sec); sitDown(`Lesson ${lessonOf(n) + 1}, day ${dayIn(n)}: ${DAYS[n - 1].t}`);
   if (!keep) { S.day = n; S.step = S.turn = 0; S.now = {}; S.short = short ? n : 0; } S.open = 1; save(); show(); warm().catch(() => {});
   if (S.mic === null) return askMic(); if (S.mic && !(await micOn())) { S.mic = 0; save(); return askMic(NOMIC); } paint();
 };

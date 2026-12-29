@@ -20,7 +20,10 @@ const access = () => {
   return end > now ? { k: l.on ? 'launch' : 'trial', end, all: true } : { k: 'ended', end: s ? s.until : end, was: !!s, all: false };
 };
 const FREE = ['match', 'hold', 'range', 'one']; // measuring the voice stays free, so progress never disappears
-const mayDay = (n) => access().all || n <= CONFIG.freeDays, mayDo = (q) => access().all || [].concat(q).every((x) => FREE.includes(x.k));
+// KJ, 2026-12-29: people have to sign up to use the whole app. What needs no account is what stays free for ever: lesson 1, tuner, voice checks, progress
+const needJoin = () => (Plan.settings?.mustJoin ?? CONFIG.mustJoin) && mayJoin() && !Me.now && !window.__nojoin && !['member', 'leaving', 'problem'].includes(access().k); // __nojoin: tests only
+const mayAll = () => access().all && !needJoin(), locked = (after) => (needJoin() ? askJoin(after) : plans('locked'));
+const mayDay = (n) => mayAll() || n <= CONFIG.freeDays, mayDo = (q) => mayAll() || [].concat(q).every((x) => FREE.includes(x.k));
 
 // ---- the sheet: every button with data-do runs the function of that name
 const showSheet = (inside, on = {}) => {
@@ -57,7 +60,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && use
 const pushNow = async () => { clearTimeout(pushT); pushT = 0; if (Me.now) await Server.push(Me.now, JSON.parse(localStorage.getItem(KEY) || 'null') || S); };
 const setSub = async (sub) => { Plan.sub = sub; savePlan(); if (Me.now && !LIVE) await Server.setSub(Me.now, sub); };
 const start = async () => { // on opening: the newest settings, membership and progress. Without a connection the phone goes on with what it knows
-  try { const s = await Server.settings(); if (s) { Plan.settings = { launch: { on: s.launch_on, until: s.launch_until }, trial: s.trial_days, accounts: s.accounts_on, version: s.app_version, notice: s.notice }; savePlan(); if (!les && !$('sheet').open) { home(); if ($('hi').open && notices().find((x) => x.push)?.id !== $('hi').querySelector('.notice')?.dataset.id) hello(); } } } catch (e) {}
+  try { const s = await Server.settings(); if (s) { Plan.settings = { launch: { on: s.launch_on, until: s.launch_until }, trial: s.trial_days, accounts: s.accounts_on, version: s.app_version, notice: s.notice, mustJoin: s.must_join }; savePlan(); if (!les && !$('sheet').open) { home(); if ($('hi').open && notices().find((x) => x.push)?.id !== $('hi').querySelector('.notice')?.dataset.id) hello(); } } } catch (e) {}
   if (Chat.used()) try { if (await Chat.load() && !les && !$('sheet').open) home(); } catch (e) {}
   if (Me.now) try { const u = await Server.pull(Me.now); take(u); save(); if (!les && !$('sheet').open) { home(); if ($('hi').open) hello(); } } catch (e) { if (e.say === 'signed out' || [400, 401, 403].includes(e.status)) { Me.now = null; store('sadhana-account', null); if (!les) home(); } }
   phonePlan(); if (Me.now) forgetUse().catch(() => {}); else sendUse();
@@ -82,6 +85,7 @@ const askCode = (email, name, isNew, code, after) => {
     }),
   });
 };
+const askJoin = (after) => showSheet(`<h2 id="sh" tabindex="-1">Sign up to go on</h2><p class="read">A free account opens the whole app. There is nothing to pay and no password: we send a code to your email.</p><ul class="have">${HAVE.map(([t, d]) => `<li>${icon('tick')}<span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul><button class="go" data-do="up">Create free account</button><button class="wide" data-do="in" style="margin-top:10px">I already have an account</button>${closeB('Not now')}`, { up: () => signUp(true, after), in: () => signUp(false, after) });
 const offerAccount = () => { if (!mayJoin() || Me.now || Plan.seen.offer || $('sheet').open) return; Plan.seen.offer = dayKey(); savePlan(); signUp(); };
 const signOut = () => showSheet(`<h2 id="sh" tabindex="-1">Sign out?</h2><p class="read">Your progress stays in your account and comes back when you sign in. Recordings of your voice stay on this phone.</p>${err}<button class="go" data-do="yes">Sign out</button>${backB}`, { yes: (b) => busy(b, async () => { save(); await pushNow(); await Server.out(Me.now); wipe(); }) });
 const wipe = () => { clearTimeout(pushT); Me.now = null; for (const k of ['sadhana-account', 'sadhana-plan', KEY]) store(k, null); save = () => {}; location.reload(); };
@@ -116,6 +120,7 @@ const resume = async () => { if (LIVE) { toStore(); return; } await setSub({ ...
 // ---- what the learner has to know now: on Today, on the opening screen, and as a dot on the account button
 // a message that KJ sends to all phones when they choose, from customers/index.html: settings.notice in server/usage.sql. It also stands on the opening screen (push)
 const sent = () => { const x = Plan.test?.notice || Plan.settings?.notice; return x?.id && !(x.last && endOf(x.last) < Date.now()) && (x.kind === 'end' || x.t) && !(x.to === 'new' && Me.now) && !(x.to === 'acc' && !Me.now) ? x : null; };
+let joinLater = 0; // Later hides the sign-up request until the app is opened again
 const shopOpen = () => !LIVE || !!window.SadhanaShop;
 const notices = () => {
   const a = access(), n = a.end ? until(a.end) : 99, L = [], msg = sent(), say = msg && msg.kind !== 'end' && { id: 'say' + msg.id, t: html(msg.t), d: html(msg.d || ''), push: 1 };
@@ -123,17 +128,19 @@ const notices = () => {
   if (a.k === 'ended') L.push({ id: 'ended', t: a.was ? 'Your membership has ended' : 'Your free time is over', d: `${KEEP}.`, b: 'See memberships', go: () => plans() });
   if (say && msg.kind === 'signup' && mayJoin() && !Me.now) L.push({ ...say, b: 'Create account', go: () => signUp() });
   if (say && msg.kind === 'words') L.push({ ...say, b: 'Got it' });
+  if (needJoin()) L.push({ id: 'join', push: 1, t: 'Create your free account', d: 'Lesson 1 is open to everyone. All other lessons, songs and the warm up open when you sign up.', b: 'Sign up free', go: () => signUp() });
   const near = n <= (a.k === 'launch' ? 14 : 3), told = msg?.kind === 'end' && !!a.end;
   if (['trial', 'launch'].includes(a.k) && (near || told)) L.push({ push: told, id: near ? 'trial' + n : 'say' + msg.id, t: `Your free time ends ${inDays(n)}`, d: `${n > 1 ? `On ${longDay(a.end)}. ` : ''}Nothing is charged by itself.`, b: shopOpen() ? 'See memberships' : 'What stays free', go: () => plans() });
   if (a.k === 'leaving' && n <= 7) L.push({ id: 'leaving' + n, t: `Your membership ends ${inDays(n)}`, d: 'You cancelled it. You can still keep it.', b: 'Keep it', go: resume });
   if (a.k === 'member' && Plan.sub.plan === 'year' && n <= 7) L.push({ id: 'renew' + n, t: `Your membership renews ${inDays(n)}`, d: `${CONFIG.plans.year.price} for one more year.`, b: 'Manage', go: () => account() });
   if (Chat.unread()) L.push({ id: 'chat', t: 'We have answered you', d: 'Your message to Sadhana has an answer.', b: 'Read it', go: () => contact() });
   if (newer()) L.push({ id: 'new' + Plan.settings.version, t: 'A newer Sadhana is ready', d: 'Download it and open the file. Your progress stays.', b: 'Get it', go: () => { location.href = CONFIG.site; } });
-  if (mayJoin() && !Me.now && Object.keys(S.done).length) L.push({ id: 'account', t: 'Keep your progress safe', d: 'With a free account it also comes to a new phone.', b: 'Create account', go: () => signUp() });
-  return L.filter((x) => ['problem', 'chat'].includes(x.id) || (x.id.startsWith('say') ? !Plan.seen[x.id] : Plan.seen[x.id] !== dayKey())); // a sent message that was put away stays away
+  if (mayJoin() && !needJoin() && !Me.now && Object.keys(S.done).length) L.push({ id: 'account', t: 'Keep your progress safe', d: 'With a free account it also comes to a new phone.', b: 'Create account', go: () => signUp() });
+  return L.filter((x) => ['problem', 'chat'].includes(x.id) || (x.id === 'join' ? !joinLater : x.id.startsWith('say') ? !Plan.seen[x.id] : Plan.seen[x.id] !== dayKey())); // a sent message that was put away stays away
 };
+const msgSignup = (x) => x.id === 'say' + sent()?.id && sent().kind === 'signup';
 const noticeHtml = (only) => { const x = notices().filter((q) => !only || q.push)[0]; return x ? `<section class="notice" data-id="${x.id}"><span><b>${x.t}</b><small>${x.d}</small></span><div><button data-note="${x.go ? 'go' : 'no'}">${x.b}</button>${['problem', 'chat'].includes(x.id) || !x.go ? '' : '<button class="text" data-note="no">Later</button>'}</div></section>` : ''; };
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-note]'); if (!b) return; e.stopPropagation(); const c = b.closest('.notice'), x = notices().find((q) => q.id === c.dataset.id); if (b.dataset.note === 'no') { Plan.seen[x.id] = dayKey(); if (x.push) Plan.seen.account = dayKey(); savePlan(); if ($('hi').open) c.remove(); home(); } else if (x) { if ($('hi').open) $('hi').close(); x.go(); } }, true);
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-note]'); if (!b) return; e.stopPropagation(); const c = b.closest('.notice'), x = notices().find((q) => q.id === c.dataset.id); if (b.dataset.note === 'no') { Plan.seen[x.id] = dayKey(); if (x.push) { Plan.seen.account = dayKey(); if (x.id === 'join' || msgSignup(x)) joinLater = 1; } savePlan(); if ($('hi').open) c.remove(); home(); } else if (x) { if ($('hi').open) $('hi').close(); x.go(); } }, true);
 const face = () => `<button id="me" class="face" aria-label="Your account${notices().length ? ', something to read' : ''}">${Me.now?.name ? html(Me.now.name[0].toUpperCase()) : icon('face')}${notices().length ? '<i></i>' : ''}</button>`;
 
 // ---- the account sheet
@@ -142,7 +149,7 @@ const planLine = () => { const a = access(), n = a.end ? until(a.end) : 0; retur
   member: [`${CONFIG.plans[Plan.sub?.plan]?.t} member`, `Renews on ${longDay(a.end)} for ${CONFIG.plans[Plan.sub?.plan]?.price}`, 'Cancel membership'], leaving: ['Cancelled', `Open until ${longDay(a.end)}. No more payments`, 'Keep my membership'], problem: ['Payment did not go through', `Open until ${longDay(a.end)}`, 'Check payment'] }[a.k]; };
 const account = () => {
   const a = access(), [t, d, b] = planLine(), r = Plan.remind, can = !!window.SadhanaPhone;
-  showSheet(`<h2 id="sh" tabindex="-1">${Me.now?.name ? html(Me.now.name) : mayJoin() ? 'Your account' : IPHONE ? 'Membership' : 'Membership and reminders'}</h2>${Me.now ? `<p class="soft">${html(Me.now.email)}</p>` : `<p class="read">You sing without an account. Your progress is only on this phone.</p>${mayJoin() ? '<button class="go" data-do="up">Create account</button><button class="wide" data-do="in" style="margin-top:10px">Sign in</button>' : ''}`}
+  showSheet(`<h2 id="sh" tabindex="-1">${Me.now?.name ? html(Me.now.name) : mayJoin() ? 'Your account' : IPHONE ? 'Membership' : 'Membership and reminders'}</h2>${Me.now ? `<p class="soft">${html(Me.now.email)}</p>` : `<p class="read">You sing without an account. Your progress is only on this phone${needJoin() ? ', and only lesson 1 is open' : ''}.</p>${mayJoin() ? '<button class="go" data-do="up">Create account</button><button class="wide" data-do="in" style="margin-top:10px">Sign in</button>' : ''}`}
     <h3 class="wkh">Membership</h3><div class="card"><b>${t}</b><small>${d}</small><button class="wide" data-do="plan">${b}</button></div>
     <h3 class="wkh">Reminders</h3>${can ? '' : `<p class="soft small">${IPHONE ? 'Reminders do not work on an iPhone yet. An alarm in the Clock app does the same.' : 'Reminders on the phone work in the Android app.'}</p>`}<div class="set" ${IPHONE ? 'hidden' : ''}><label for="rt"><b>Daily riyaaz</b><span class="soft small">${r.on ? `Every day at ${r.at}, unless you have sung` : 'Off'}</span></label><input type="time" id="rt" value="${r.at}" ${r.on ? '' : 'hidden'} aria-label="Time of the reminder"><button data-do="daily" aria-pressed="${!!r.on}">${r.on ? 'On' : 'Off'}</button></div>
     <div class="set" ${IPHONE ? 'hidden' : ''}><span><b>Before free time ends</b><span class="soft small">3 days and 1 day before</span></span><button data-do="tell" aria-pressed="${!!r.trial}" aria-label="Tell me before my free time ends">${r.trial ? 'On' : 'Off'}</button></div>${Me.now ? '' : `<h3 class="wkh">Help us improve</h3><div class="set"><span><b>Count my practice</b><span class="soft small">Minutes and lessons only. No name, no voice</span></span><button data-do="count" aria-pressed="${!Use.off}" aria-label="Count my practice, without my name">${Use.off ? 'Off' : 'On'}</button></div>`}<p id="err" class="err" role="status"></p>
