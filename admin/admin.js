@@ -75,15 +75,17 @@ const report = (l) => {
 };
 const NAMES_ = { web: 'Website', now: 'Overview', ins: 'Marketing', use: 'App use', mon: 'Money', msg: 'Feedback', cus: 'Customers', con: 'Consent', say: 'Send a message' }, MENU = () => document.querySelectorAll('[data-v]');
 const badge = () => { const n = chats.filter((c) => c.unread).length, b = $('views').querySelector('[data-v=msg]'); b.querySelector('.dot')?.remove(); if (n) b.append(el('i', n > 99 ? '99+' : n, 'dot')); b.setAttribute('aria-label', n ? `Feedback, ${n} new` : 'Feedback'); };
+// how far an answer is on its way as an email: app/server/replies.sql
+const POST = { again: ', email on its way', going: ', email on its way', sent: ', sent by email', failed: ', the email did not go out' };
 const show = () => {
   for (const b of MENU()) b.setAttribute('aria-pressed', b.dataset.v === view); const far = ['web', 'use', 'mon', 'con', 'say'].includes(view); $('moreb').setAttribute('aria-pressed', far); $('title').textContent = NAMES_[view]; badge(); $('views').glide?.();
   $('msg').hidden = view !== 'msg'; $('ins').hidden = view !== 'ins'; $('web').hidden = view !== 'web'; $('use').hidden = view !== 'use'; $('say').hidden = view !== 'say'; $('ins1').hidden = !['now', 'ins', 'web', 'use'].includes(view); for (const k of ['now', 'mon', 'con']) $(k).hidden = view !== k; if (view === 'now') overview(); if (view === 'mon') money(); if (view === 'con') consent(); if (view === 'ins' || view === 'web') insights(); if (view === 'use') usage(); whereView(all.filter((c) => c.kind !== 'unconfirmed')); $('cus1').hidden = $('cus2').hidden = view !== 'cus';
   $('msg').replaceChildren(...chats.map((c) => {
     const d = el('details', ''), s = el('summary', ''), last = c.lines.at(-1), t = el('div', '', 'talk'); d.open = opened === c.id;
     s.append(el('b', c.name || 'No name'), el('span', c.unread ? 'New' : c.waiting ? 'Not answered' : 'Answered', c.unread ? 'new' : ''), el('span', last.report ? `Odd. ${oddly(last.report)}` : last.body, 'cut'), el('span', time(c.last_at)));
-    const who = el('p', `From the ${c.source === 'website' ? 'website' : c.source || 'app'}${c.email ? ', ' : ''}`); who.style.margin = 0; if (c.email) { const a = el('a', c.email); a.href = 'mailto:' + encodeURIComponent(c.email).replace('%40', '@'); a.style.color = 'inherit'; who.append(a); }
-    t.append(who, ...c.lines.map((l) => { const x = el('div', '', l.ours ? 'ln us' : 'ln'); x.append(el('small', `${l.ours ? 'You' : c.name || 'Visitor'}, ${time(l.at)}`), l.report ? report(l) : el('p', l.body)); return x; }));
-    const lab = el('label', 'Your answer'), ta = el('textarea', ''), b = el('button', 'Send answer', 'send'), bad = el('p', '', 'bad'); ta.maxLength = 2000; ta.id = 'a' + c.id; lab.htmlFor = ta.id; ta.value = drafts[c.id] || ''; ta.oninput = () => { drafts[c.id] = ta.value; }; bad.setAttribute('role', 'alert');
+    const mail = c.kind === 'mail', to = c.email && /^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/.test(c.email.trim()) ? c.email.trim() : '', who = el('p', `${mail ? 'By email' : `From the ${c.source === 'website' ? 'website' : c.source || 'app'}`}${c.email ? ', ' : ''}`); who.style.margin = 0; if (c.email) { const a = el('a', c.email); a.href = 'mailto:' + encodeURIComponent(c.email).replace('%40', '@'); a.style.color = 'inherit'; who.append(a); }
+    t.append(who, ...c.lines.map((l) => { const x = el('div', '', l.ours ? 'ln us' : 'ln'); x.append(el('small', `${l.ours ? 'You' : c.name || 'Visitor'}, ${time(l.at)}${l.post ? POST[l.post] || '' : ''}`), l.report ? report(l) : el('p', l.body)); if (!l.ours && l.subject) { const h = el('b', l.subject); h.style.display = 'block'; x.querySelector('p').before(h); } return x; }));
+    const lab = el('label', mail ? `Your answer. It goes by email to ${to}` : to ? `Your answer. It goes into the chat, and by email to ${to}` : 'Your answer'), ta = el('textarea', ''), b = el('button', 'Send answer', 'send'), bad = el('p', '', 'bad'); ta.maxLength = 2000; ta.id = 'a' + c.id; lab.htmlFor = ta.id; ta.value = drafts[c.id] || ''; ta.oninput = () => { drafts[c.id] = ta.value; }; bad.setAttribute('role', 'alert');
     b.onclick = async () => {
       const v = ta.value.trim(); if (!v) { bad.textContent = 'Type your answer first.'; return ta.focus(); } if (!ID.test(c.id)) return;
       b.disabled = true; b.textContent = 'Sending'; bad.textContent = '';
@@ -94,7 +96,7 @@ const show = () => {
     return d;
   }));
   if (WEB && loaded) $('msg').prepend(alertBox());
-  if (loaded && !chats.length) $('msg').append(el('p', 'No messages yet. They appear here when someone writes in the chat on the website or in the app.'));
+  if (loaded && !chats.length) $('msg').append(el('p', 'No messages yet. They appear here when someone writes in the chat on the website or in the app, or by email to support@sadhanaapp.in.'));
 };
 const fold = (on) => { $('more').hidden = !on; $('moreb').setAttribute('aria-expanded', on); };
 for (const b of MENU()) b.onclick = () => { view = b.dataset.v; fold(false); show(); scrollTo(0, 0); };
