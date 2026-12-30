@@ -6,10 +6,10 @@ const oops = (say) => Object.assign(new Error(say), { say });
 const TestServer = {
   all: () => store('sadhana-test-server') || {}, put(m, x) { const A = this.all(); if (x) A[m] = { ...A[m], ...x }; else delete A[m]; store('sadhana-test-server', A); },
   async send(email, name, isNew) { if (!isNew && !this.all()[email]) throw oops('There is no account with this email yet. Check the spelling, or create an account.'); this.code = String(100000 + Math.floor(Math.random() * 900000)); this.name = name; return this.code; },
-  async verify(email, code) { if (code !== this.code) throw oops('That code is not right. Please check it.'); const old = this.all()[email]; if (!old) this.put(email, { name: this.name, joined: Date.now() }); else if (this.name) this.put(email, { name: this.name }); this.code = null; return { email, city: '', about: NOBODY, ...this.all()[email] }; },
-  async pull(me) { const x = this.all()[me.email]; if (!x) throw oops('signed out'); return { email: me.email, city: '', about: NOBODY, ...x }; },
+  async verify(email, code) { if (code !== this.code) throw oops('That code is not right. Please check it.'); const old = this.all()[email]; if (!old) this.put(email, { name: this.name, joined: Date.now() }); else if (this.name) this.put(email, { name: this.name }); this.code = null; return { email, about: NOBODY, ...this.all()[email] }; },
+  async pull(me) { const x = this.all()[me.email]; if (!x) throw oops('signed out'); return { email: me.email, about: NOBODY, ...x }; },
   async push(me, state) { this.put(me.email, { state }); }, async setSub(me, sub, joined) { this.put(me.email, { sub, ...(joined && { joined }) }); },
-  async city(me, c) { this.put(me.email, { city: c }); return c; }, async about(me, x) { const a = { ...NOBODY, ...this.all()[me.email]?.about, ...x, at: Date.now() }; this.put(me.email, { about: a }); return a; }, async remove(me) { this.put(me.email, null); }, async out() {}, async settings() { return null; }, async use() {}, async forget() {}, async consent() {},
+  async about(me, x) { const a = { ...NOBODY, ...this.all()[me.email]?.about, ...x, at: Date.now() }; this.put(me.email, { about: a }); return a; }, async remove(me) { this.put(me.email, null); }, async out() {}, async settings() { return null; }, async use() {}, async forget() {}, async consent() {},
 };
 const LiveServer = {
   async call(path, { method = 'GET', body, me, prefer, again, stay } = {}) {
@@ -22,9 +22,7 @@ const LiveServer = {
   fresh(me) { return (this.busy ??= this.call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: me.renew } }).then((j) => { this.keep(me, j); if (Me.now === me) store('sadhana-account', me); }).finally(() => { this.busy = null; })); },
   async send(email, name, isNew) { this.name = name; try { await this.call('/auth/v1/otp', { method: 'POST', body: { email, create_user: isNew, data: name ? { name } : {} } }); } catch (e) { if (!isNew && /otp_disabled|signup_disabled|user_not_found/.test(e.code)) throw oops('There is no account with this email yet. Check the spelling, or create an account.'); throw e; } },
   async verify(email, code) { let j; try { j = await this.call('/auth/v1/verify', { method: 'POST', body: { type: 'email', email, token: code } }); } catch (e) { throw e.status ? oops('That code is not right, or it is too old. Please check it.') : e; } const me = this.keep({ email, name: j.user.user_metadata?.name || this.name || '' }, j); const f = await this.facts(me); return { ...me, ...f }; },
-  async facts(me) { const [p, m, city, about] = await Promise.all([this.call('/rest/v1/progress?select=state', { me }), this.call('/rest/v1/membership?select=joined,plan,status,until', { me }), this.city(me).catch(() => undefined), this.about(me).catch(() => undefined)]), x = m?.[0]; return { state: p?.[0]?.state, joined: x ? Date.parse(x.joined) : Date.now(), sub: x?.status ? { plan: x.plan, status: x.status, until: Date.parse(x.until) } : null, ...(typeof city === 'string' && { city }), ...(about?.likes && { about }) }; },
-  // server/places.sql. Without c it only reads
-  async city(me, c) { return this.call('/rest/v1/rpc/app_city', { method: 'POST', me, body: c === undefined ? {} : { p_city: c, p_set: true } }); },
+  async facts(me) { const [p, m, about] = await Promise.all([this.call('/rest/v1/progress?select=state', { me }), this.call('/rest/v1/membership?select=joined,plan,status,until', { me }), this.about(me).catch(() => undefined)]), x = m?.[0]; return { state: p?.[0]?.state, joined: x ? Date.parse(x.joined) : Date.now(), sub: x?.status ? { plan: x.plan, status: x.status, until: Date.parse(x.until) } : null, ...(about?.likes && { about }) }; },
   // server/about.sql. Without x it only reads
   async about(me, x) { return this.call('/rest/v1/rpc/app_about', { method: 'POST', me, body: x ? { p: x } : {} }); },
   async pull(me) { const f = await this.facts(me); return { ...me, ...f }; },

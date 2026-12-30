@@ -4,6 +4,7 @@
 /* a newer version: warm as the sound itself, one wide button (KJ, 2026-12-30: "more attractive"). Later stays easy to see */
 .notice.fresh{background:var(--warm);box-shadow:var(--rim),var(--deep);color:var(--warmt);padding:18px}.notice.fresh b{font-size:23px}.notice.fresh small{color:inherit}.notice.fresh div{display:grid;gap:2px}.notice.fresh [data-note=go]{min-height:54px;font-size:18px;border-radius:27px;background:var(--warmt);color:#fff}.notice.fresh .text{color:inherit}
 @media(prefers-reduced-motion:no-preference){.notice.fresh [data-note=go]{animation:glow 2.4s ease-out infinite}@keyframes glow{from{box-shadow:0 0 0 0 #2b1a0866}60%,to{box-shadow:0 0 0 9px #2b1a0800}}}
+.wide.del{color:var(--bad)} /* the same shape as its neighbours, red words */
 /* the ask to sign up on the opening screen: two wide buttons, one above the other on a phone, side by side where there is room */
 .notice.joins{padding:18px}.notice.joins b{font-size:20px}.notice.joins div{display:grid;gap:8px}.notice.joins button{min-height:52px;font-size:18px;border-radius:26px}.notice.joins #hs{min-height:44px;font-size:16px;padding-inline:4px;color:var(--act);text-decoration:underline;text-underline-offset:4px;grid-column:1/-1}.notice.joins #hl{min-height:46px;font-size:16px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--hair)}
 @media(min-width:480px){.notice.joins div{grid-template-columns:1fr 1fr}.notice.joins #hl{min-height:52px}}

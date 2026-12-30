@@ -1110,8 +1110,8 @@ You can see, correct or delete your data, and take back what you agreed to, unde
 Please choose your age first.|पहले अपनी उम्र चुनिए।|आधी तुमचे वय निवडा.
 A parent or guardian has to tick this.|यहाँ माता-पिता या अभिभावक को निशान लगाना है।|येथे पालकांनी खूण करायची आहे.
 I am the parent or guardian. I agree that Sadhana keeps the name, email, and my child’s lessons and singing measurements, to run the account and save progress.|मैं माता-पिता या अभिभावक हूँ। मैं सहमत हूँ कि साधना खाता चलाने और प्रगति सहेजने के लिए नाम, ईमेल और मेरे बच्चे के पाठ और गायन के माप रखे।|मी पालक आहे. खाते चालवण्यासाठी आणि प्रगती जपण्यासाठी साधनाने नाव, ईमेल आणि माझ्या मुलाचे धडे व गायनाची मोजमापे ठेवण्यास मी सहमत आहे.
-I agree that Sadhana keeps my name, email, country, lessons and singing measurements, to run my account and save my progress.|मैं सहमत हूँ कि साधना मेरा खाता चलाने और प्रगति सहेजने के लिए मेरा नाम, ईमेल, देश, पाठ और गायन के माप रखे।|माझे खाते चालवण्यासाठी आणि प्रगती जपण्यासाठी साधनाने माझे नाव, ईमेल, देश, धडे आणि गायनाची मोजमापे ठेवण्यास मी सहमत आहे.
-Your country, and your city if you type it|आपका देश, और आपका शहर अगर आप लिखें|तुमचा देश, आणि तुम्ही लिहिले तर तुमचे शहर
+I agree that Sadhana keeps my name, email, lessons and singing measurements, to run my account and save my progress.|मैं सहमत हूँ कि साधना मेरा खाता चलाने और प्रगति सहेजने के लिए मेरा नाम, ईमेल, पाठ और गायन के माप रखे।|माझे खाते चालवण्यासाठी आणि प्रगती जपण्यासाठी साधनाने माझे नाव, ईमेल, धडे आणि गायनाची मोजमापे ठेवण्यास मी सहमत आहे.
+Your city, if you type it|आपका शहर, अगर आप लिखें|तुमचे शहर, तुम्ही लिहिले तर
 To see where our learners are. Not for anyone under 18|यह देखने के लिए कि हमारे सीखने वाले कहाँ हैं। 18 से कम उम्र वालों के लिए नहीं|आमचे शिकणारे कुठे आहेत हे पाहण्यासाठी. 18 वर्षांखालील कोणासाठीही नाही
 Which city are you from?|आप किस शहर से हैं?|तुम्ही कोणत्या शहरातले आहात?
 You can leave this empty. It shows us where our learners are.|आप इसे खाली छोड़ सकते हैं। इससे हमें पता चलता है कि हमारे सीखने वाले कहाँ हैं।|तुम्ही हे रिकामे ठेवू शकता. यातून आम्हाला कळते की आमचे शिकणारे कुठे आहेत.
@@ -1120,7 +1120,7 @@ Your city|आपका शहर|तुमचे शहर
 Not given|नहीं बताया|सांगितलेले नाही
 Tell us|बताएँ|सांगा
 Where you are|आप कहाँ हैं|तुम्ही कुठे आहात
-With an account we keep the country you use the app from, and your city if you type it. We do not use GPS, and we do not keep this for anyone under 18. You can change or empty your city under Account.|खाता होने पर हम वह देश रखते हैं जहाँ से आप ऐप चलाते हैं, और आपका शहर अगर आप लिखें। हम GPS का उपयोग नहीं करते, और 18 से कम उम्र वालों के लिए यह नहीं रखते। आप अपना शहर खाते में बदल या हटा सकते हैं।|खाते असल्यास तुम्ही ज्या देशातून अ‍ॅप वापरता तो देश आम्ही ठेवतो, आणि तुम्ही लिहिले तर तुमचे शहर. आम्ही GPS वापरत नाही, आणि 18 वर्षांखालील कोणासाठीही हे ठेवत नाही. तुम्ही तुमचे शहर खात्यात बदलू किंवा काढू शकता.
+With an account we keep your city if you type it. We do not use GPS, and we do not keep this for anyone under 18. You can change or empty your city under Account.|खाता होने पर हम आपका शहर रखते हैं, अगर आप लिखें। हम GPS का उपयोग नहीं करते, और 18 से कम उम्र वालों के लिए यह नहीं रखते। आप अपना शहर खाते में बदल या हटा सकते हैं।|खाते असल्यास आम्ही तुमचे शहर ठेवतो, तुम्ही लिहिले तर. आम्ही GPS वापरत नाही, आणि 18 वर्षांखालील कोणासाठीही हे ठेवत नाही. तुम्ही तुमचे शहर खात्यात बदलू किंवा काढू शकता.
 Please tick the box to agree. We cannot make an account without it.|सहमति के लिए निशान लगाइए। इसके बिना खाता नहीं बन सकता।|संमतीसाठी खूण करा. त्याशिवाय खाते उघडता येत नाही.
 My data and consent|मेरा डेटा और सहमति|माझा डेटा आणि संमती
 For a child we do not count practice.|बच्चों के लिए हम रियाज़ नहीं गिनते।|मुलांसाठी आम्ही रियाज मोजत नाही.
@@ -2135,6 +2135,44 @@ Go on without|बिना आवाज़ आगे बढ़ें|आवा�
 No sound?|आवाज़ नहीं आ रही?|आवाज येत नाही?
 The app can try other ways|ऐप दूसरे रास्ते आज़मा सकता है|ॲप दुसरे मार्ग वापरून पाहू शकतं
 Check|जाँचें|तपासा
+You just sang your first lesson.|आपने अभी अपना पहला पाठ गाया।|तुम्ही आत्ताच तुमचा पहिला धडा गायलात.
+You just sang another lesson.|आपने अभी एक और पाठ गाया।|तुम्ही आत्ताच आणखी एक धडा गायलात.
+Keep your progress and open the whole course. It is free for now.|अपनी प्रगति सुरक्षित रखें और पूरा कोर्स खोलें। यह अभी मुफ़्त है।|तुमची प्रगती सुरक्षित ठेवा आणि पूर्ण कोर्स उघडा. तो सध्या मोफत आहे.
+Save my progress|मेरी प्रगति सुरक्षित रखें|माझी प्रगती सुरक्षित ठेवा
+100 today. Can you do it again tomorrow?|आज 100। क्या कल फिर कर सकते हैं?|आज 100. उद्या पुन्हा जमेल का?
+{n} today. Can you beat it tomorrow?|आज {1}। क्या कल इससे आगे जा सकते हैं?|आज {1}. उद्या यापुढे जाता येईल का?
+Create a free account so that your scores stay safe, even on a new phone.|मुफ़्त खाता बनाएँ, ताकि आपके अंक सुरक्षित रहें, नए फ़ोन पर भी।|मोफत खाते तयार करा, म्हणजे तुमचे गुण सुरक्षित राहतील, नव्या फोनवरही.
+Keep my scores|मेरे अंक सुरक्षित रखें|माझे गुण सुरक्षित ठेवा
+Good to hear you again.|आपको फिर सुनकर अच्छा लगा।|तुम्हाला पुन्हा ऐकून छान वाटले.
+The whole course is waiting for you, free for now. You only need your email.|पूरा कोर्स आपका इंतज़ार कर रहा है, अभी मुफ़्त। सिर्फ़ आपका ईमेल चाहिए।|पूर्ण कोर्स तुमची वाट पाहत आहे, सध्या मोफत. फक्त तुमचा ईमेल हवा.
+What do you love to sing?|आपको क्या गाना पसंद है?|तुम्हाला काय गायला आवडते?
+Film songs|फ़िल्मी गीत|चित्रपट गीते
+Bhajans|भजन|भजने
+Ghazals|ग़ज़लें|गझला
+Classical|शास्त्रीय|शास्त्रीय
+Folk songs|लोकगीत|लोकगीते
+Marathi songs|मराठी गीत|मराठी गाणी
+Your age|आपकी उम्र|तुमचे वय
+{n} to {n}|{1} से {2}|{1} ते {2}
+60 or older|60 या ज़्यादा|60 किंवा जास्त
+You are|आप हैं|तुम्ही आहात
+Woman|महिला|स्त्री
+Man|पुरुष|पुरुष
+Other|अन्य|इतर
+Send me short singing tips by email. At most one or two a week, and I can stop at any time.|मुझे ईमेल पर गाने के छोटे सुझाव भेजें। हफ़्ते में ज़्यादा से ज़्यादा एक या दो, और मैं कभी भी बंद कर सकता/सकती हूँ।|मला ईमेलवर गाण्याच्या छोट्या टिप्स पाठवा. आठवड्यात जास्तीत जास्त एक किंवा दोन, आणि मी कधीही बंद करू शकतो/शकते.
+A little about you|थोड़ा आपके बारे में|थोडे तुमच्याबद्दल
+It helps us choose songs and lessons. You can skip any of it.|इससे हमें गीत और पाठ चुनने में मदद मिलती है। आप इनमें से कुछ भी छोड़ सकते हैं।|यामुळे आम्हाला गाणी आणि धडे निवडायला मदत होते. यातले काहीही तुम्ही सोडू शकता.
+It helps us choose songs and lessons. You can skip this.|इससे हमें गीत और पाठ चुनने में मदद मिलती है। आप इसे छोड़ सकते हैं।|यामुळे आम्हाला गाणी आणि धडे निवडायला मदत होते. तुम्ही हे सोडू शकता.
+Tell us a little about you, so that we can choose songs and lessons. You can skip any of it.|थोड़ा अपने बारे में बताएँ, ताकि हम गीत और पाठ चुन सकें। आप इनमें से कुछ भी छोड़ सकते हैं।|थोडे तुमच्याबद्दल सांगा, म्हणजे आम्ही गाणी आणि धडे निवडू शकू. यातले काहीही तुम्ही सोडू शकता.
+About you|आपके बारे में|तुमच्याबद्दल
+Singing tips by email|ईमेल पर गाने के सुझाव|ईमेलवर गाण्याच्या टिप्स
+Short, and at most one or two a week|छोटे, और हफ़्ते में ज़्यादा से ज़्यादा एक या दो|छोट्या, आणि आठवड्यात जास्तीत जास्त एक किंवा दोन
+Your age group, gender and what you love to sing, if you tell us|आपका आयु वर्ग, लिंग और पसंदीदा गाने, अगर आप बताएँ|तुमचा वयोगट, लिंग आणि आवडती गाणी, तुम्ही सांगितले तर
+To choose songs and lessons, and to write emails that fit you. Not for anyone under 18|गीत और पाठ चुनने के लिए, और आपके हिसाब से ईमेल लिखने के लिए। 18 से कम उम्र वालों के लिए नहीं|गाणी आणि धडे निवडण्यासाठी, आणि तुम्हाला साजेसे ईमेल लिहिण्यासाठी. 18 वर्षांखालील कोणासाठीही नाही
+What you tell us about you|आप अपने बारे में जो बताते हैं|तुम्ही तुमच्याबद्दल जे सांगता
+Your age group, your gender and what you love to sing are kept only if you tap them. We use them to choose songs and lessons and to write emails that fit you. We do not ask anyone under 18. You can change or empty them under Account.|आपका आयु वर्ग, लिंग और पसंदीदा गाने तभी रखे जाते हैं जब आप उन्हें चुनें। हम इनसे गीत और पाठ चुनते हैं और आपके हिसाब से ईमेल लिखते हैं। 18 से कम उम्र वालों से हम नहीं पूछते। आप इन्हें खाते में बदल या हटा सकते हैं।|तुमचा वयोगट, लिंग आणि आवडती गाणी तुम्ही निवडली तरच ठेवली जातात. त्यावरून आम्ही गाणी आणि धडे निवडतो आणि तुम्हाला साजेसे ईमेल लिहितो. 18 वर्षांखालील कोणालाही आम्ही विचारत नाही. तुम्ही हे खात्यात बदलू किंवा काढू शकता.
+Emails|ईमेल|ईमेल
+A new account gets one welcome email. Singing tips come only if you turn them on, and each one has a link to stop them.|नए खाते को एक स्वागत ईमेल मिलता है। गाने के सुझाव तभी आते हैं जब आप उन्हें चालू करें, और हर एक में उन्हें बंद करने का लिंक होता है।|नवीन खात्याला एक स्वागत ईमेल मिळतो. गाण्याच्या टिप्स तुम्ही चालू केल्या तरच येतात, आणि प्रत्येकीत त्या बंद करण्याची लिंक असते.
 Sur of the day|आज का सुर|आजचा सूर
 Your achievements|आपकी उपलब्धियाँ|तुमची कामगिरी
 Long, calm Sa|लंबा, शांत सा|लांब, शांत सा
@@ -2234,32 +2272,4 @@ Save the picture, then post it on Instagram, Facebook or WhatsApp.|तस्व�
 Only this picture is shared, never your voice.|सिर्फ़ यह तस्वीर शेयर होती है, आपकी आवाज़ कभी नहीं।|फक्त हे चित्र शेअर होतं, तुमचा आवाज कधीच नाही.
 Save the picture|तस्वीर सेव करें|चित्र सेव्ह करा
 That did not work. Save the picture and post it yourself.|यह नहीं हो पाया। तस्वीर सेव करके खुद पोस्ट करें।|हे झालं नाही. चित्र सेव्ह करून स्वतः पोस्ट करा.
-What do you love to sing?|आपको क्या गाना पसंद है?|तुम्हाला काय गायला आवडते?
-Film songs|फ़िल्मी गीत|चित्रपट गीते
-Bhajans|भजन|भजने
-Ghazals|ग़ज़लें|गझला
-Classical|शास्त्रीय|शास्त्रीय
-Folk songs|लोकगीत|लोकगीते
-Marathi songs|मराठी गीत|मराठी गाणी
-Your age|आपकी उम्र|तुमचे वय
-{n} to {n}|{1} से {2}|{1} ते {2}
-60 or older|60 या ज़्यादा|60 किंवा जास्त
-You are|आप हैं|तुम्ही आहात
-Woman|महिला|स्त्री
-Man|पुरुष|पुरुष
-Other|अन्य|इतर
-Send me short singing tips by email. At most one or two a week, and I can stop at any time.|मुझे ईमेल पर गाने के छोटे सुझाव भेजें। हफ़्ते में ज़्यादा से ज़्यादा एक या दो, और मैं कभी भी बंद कर सकता/सकती हूँ।|मला ईमेलवर गाण्याच्या छोट्या टिप्स पाठवा. आठवड्यात जास्तीत जास्त एक किंवा दोन, आणि मी कधीही बंद करू शकतो/शकते.
-A little about you|थोड़ा आपके बारे में|थोडे तुमच्याबद्दल
-It helps us choose songs and lessons. You can skip any of it.|इससे हमें गीत और पाठ चुनने में मदद मिलती है। आप इनमें से कुछ भी छोड़ सकते हैं।|यामुळे आम्हाला गाणी आणि धडे निवडायला मदत होते. यातले काहीही तुम्ही सोडू शकता.
-It helps us choose songs and lessons. You can skip this.|इससे हमें गीत और पाठ चुनने में मदद मिलती है। आप इसे छोड़ सकते हैं।|यामुळे आम्हाला गाणी आणि धडे निवडायला मदत होते. तुम्ही हे सोडू शकता.
-Tell us a little about you, so that we can choose songs and lessons. You can skip any of it.|थोड़ा अपने बारे में बताएँ, ताकि हम गीत और पाठ चुन सकें। आप इनमें से कुछ भी छोड़ सकते हैं।|थोडे तुमच्याबद्दल सांगा, म्हणजे आम्ही गाणी आणि धडे निवडू शकू. यातले काहीही तुम्ही सोडू शकता.
-About you|आपके बारे में|तुमच्याबद्दल
-Singing tips by email|ईमेल पर गाने के सुझाव|ईमेलवर गाण्याच्या टिप्स
-Short, and at most one or two a week|छोटे, और हफ़्ते में ज़्यादा से ज़्यादा एक या दो|छोट्या, आणि आठवड्यात जास्तीत जास्त एक किंवा दोन
-Your age group, gender and what you love to sing, if you tell us|आपका आयु वर्ग, लिंग और पसंदीदा गाने, अगर आप बताएँ|तुमचा वयोगट, लिंग आणि आवडती गाणी, तुम्ही सांगितले तर
-To choose songs and lessons, and to write emails that fit you. Not for anyone under 18|गीत और पाठ चुनने के लिए, और आपके हिसाब से ईमेल लिखने के लिए। 18 से कम उम्र वालों के लिए नहीं|गाणी आणि धडे निवडण्यासाठी, आणि तुम्हाला साजेसे ईमेल लिहिण्यासाठी. 18 वर्षांखालील कोणासाठीही नाही
-What you tell us about you|आप अपने बारे में जो बताते हैं|तुम्ही तुमच्याबद्दल जे सांगता
-Your age group, your gender and what you love to sing are kept only if you tap them. We use them to choose songs and lessons and to write emails that fit you. We do not ask anyone under 18. You can change or empty them under Account.|आपका आयु वर्ग, लिंग और पसंदीदा गाने तभी रखे जाते हैं जब आप उन्हें चुनें। हम इनसे गीत और पाठ चुनते हैं और आपके हिसाब से ईमेल लिखते हैं। 18 से कम उम्र वालों से हम नहीं पूछते। आप इन्हें खाते में बदल या हटा सकते हैं।|तुमचा वयोगट, लिंग आणि आवडती गाणी तुम्ही निवडली तरच ठेवली जातात. त्यावरून आम्ही गाणी आणि धडे निवडतो आणि तुम्हाला साजेसे ईमेल लिहितो. 18 वर्षांखालील कोणालाही आम्ही विचारत नाही. तुम्ही हे खात्यात बदलू किंवा काढू शकता.
-Emails|ईमेल|ईमेल
-A new account gets one welcome email. Singing tips come only if you turn them on, and each one has a link to stop them.|नए खाते को एक स्वागत ईमेल मिलता है। गाने के सुझाव तभी आते हैं जब आप उन्हें चालू करें, और हर एक में उन्हें बंद करने का लिंक होता है।|नवीन खात्याला एक स्वागत ईमेल मिळतो. गाण्याच्या टिप्स तुम्ही चालू केल्या तरच येतात, आणि प्रत्येकीत त्या बंद करण्याची लिंक असते.
 `;
