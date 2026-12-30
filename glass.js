@@ -1,50 +1,45 @@
-// The look of the website: light and dark, the bending glass of the bar, and what moves while the page is scrolled. The flower on top is bloom.js
+// The look of the website: light and dark, the flower on top (bloom.js), and a soft glide for the mouse wheel. Nothing on the page changes with the scroll
 {
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], root = document.documentElement, bar = $('header'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, dusk = matchMedia('(prefers-color-scheme:dark)');
 
-  // ---- light and dark. The new look opens as a circle from the button. Until somebody chooses, the page follows the phone
-  const paint = (m) => { root.dataset.mode = m; bar.dataset.mode = m; $('meta[name=theme-color]')?.setAttribute('content', m === 'dark' ? '#101b46' : '#a9d6fb'); };
+  // ---- light and dark. Until somebody chooses, the page follows the phone
+  let under = () => root.dataset.mode; // the look of what lies behind the bar
+  const paint = (m) => { root.dataset.mode = m; bar.dataset.mode = under(); $('meta[name=theme-color]')?.setAttribute('content', m === 'dark' ? '#101b46' : '#a9d6fb'); };
   paint(root.dataset.mode);
-  $('#mode').onclick = (e) => {
-    const m = root.dataset.mode === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('sadhana-mode', m); } catch (x) {}
-    if (calm || !document.startViewTransition || /^Apple/.test(navigator.vendor)) return paint(m);
-    const q = $('#mode').getBoundingClientRect(), x = q.x + q.width / 2, y = q.y + q.height / 2, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    document.startViewTransition(() => paint(m)).ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
-  };
+  $('#mode').onclick = () => { const m = root.dataset.mode === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('sadhana-mode', m); } catch (x) {} paint(m); };
   dusk.addEventListener('change', () => { let m; try { m = localStorage.getItem('sadhana-mode'); } catch (x) {} if (!m) paint(dusk.matches ? 'dark' : 'light'); });
 
-  // ---- the bar bends what lies behind its edge, like thick glass: a picture tells the browser how far to move each point. Chromium only, others keep the frosted glass
-  if (/Chrome\//.test(navigator.userAgent) && CSS.supports('backdrop-filter', 'url(#a)')) {
-    const EDGE = 24, POWER = 70; let last = '';
-    const bend = () => {
-      const w = bar.offsetWidth, h = bar.offsetHeight; if (!w || last === w + 'x' + h) return; last = w + 'x' + h;
-      const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), im = g.createImageData(w, h), r = Math.min(parseFloat(getComputedStyle(bar).borderTopLeftRadius) || 0, h / 2);
-      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const dx = i + .5 - Math.max(r, Math.min(w - r, i + .5)), dy = j + .5 - Math.max(r, Math.min(h - r, j + .5)), l = Math.hypot(dx, dy) || 1, k = Math.max(0, 1 - Math.max(0, r - l) / EDGE) ** 2, o = (j * w + i) * 4; im.data[o] = 128 - dx / l * k * 127; im.data[o + 1] = 128 - dy / l * k * 127; im.data[o + 2] = 128; im.data[o + 3] = 255; }
-      g.putImageData(im, 0, 0); $('#lens')?.closest('svg').remove();
-      document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feDisplacementMap in="b" in2="m" scale="${POWER}" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
-      bar.style.backdropFilter = 'url(#lens) saturate(1.6)';
-    };
-    new ResizeObserver(bend).observe(bar);
+  const hero = $('.hero'), halves = $$('.half'), contact = $('#contact');
+  if (hero) {
+    // ---- the bar takes the look of the light or the dark half when it lies over one
+    under = () => halves.find((h) => { const b = h.getBoundingClientRect(); return b.top < 43 && b.bottom > 43; })?.dataset.mode || root.dataset.mode;
+    // ---- the chat button makes room for the download on top and for the contact buttons below (phones, site.css)
+    let moved = -1e9; const look = () => { const m = under(); if (bar.dataset.mode !== m) bar.dataset.mode = m; root.classList.toggle('first', scrollY < innerHeight * .4); root.classList.toggle('there', contact.getBoundingClientRect().top < innerHeight * .8); };
+    addEventListener('scroll', () => { moved = performance.now(); look(); }, { passive: true }); addEventListener('resize', look); look();
+    // ---- the flower turns slowly while it is seen, and rests while the page is being scrolled, so that scrolling stays smooth
+    if (typeof Bloom !== 'undefined' && Bloom) {
+      let on = true, still = '', clock = 0, was = 0; new IntersectionObserver((L) => { on = L[L.length - 1].isIntersecting; }).observe(hero);
+      // its own clock, so that it goes on from where it rested instead of jumping
+      const frame = (t) => { requestAnimationFrame(frame); const now = root.dataset.mode + innerWidth + 'x' + innerHeight, go = !calm && performance.now() - moved > 150; if (on && go) clock += Math.min(50, t - was); was = t; if (on && (go || still !== now)) { still = now; Bloom.draw(clock, 0, root.dataset.mode === 'dark', calm); } };
+      requestAnimationFrame(frame);
+    }
   }
 
-  // ---- what comes in as it is reached
-  const seen = new IntersectionObserver((L) => L.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('seen'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' }); $$('.up').forEach((e) => seen.observe(e));
-
-  // ---- the sections that stand still while the page moves on: --p goes from 0 to 1. Nothing is drawn while nothing changes
-  const T = $$('[data-p]'), hero = $('.hero'), how = $('.how'), modes = $('.modes'), steps = $$('.steps>div'), scr = $$('.stack .scr'); let last = -1, still = null;
-  if (T.length) {
-    addEventListener('resize', () => { last = -1; still = null; });
-    const frame = (t) => {
-      requestAnimationFrame(frame); const y = scrollY;
-      if (y !== last) {
-        // the chat button steps aside while reading on, and where the contact buttons are; scrolling back brings it back
-        if (last >= 0 && Math.abs(y - last) > 2) root.classList.toggle('down', y > last); root.classList.toggle('there', $('#contact').getBoundingClientRect().top < innerHeight * .8);
-        last = y; root.classList.toggle('first', y < innerHeight * .4); for (const s of T) { const b = s.getBoundingClientRect(), way = b.height - innerHeight; s.p = way > 0 ? Math.max(0, Math.min(1, -b.top / way)) : 0; s.style.setProperty('--p', s.p.toFixed(4)); }
-        const k = Math.min(2, Math.floor(how.p * 3)); steps.forEach((e, i) => { e.classList.toggle('on', i === k); e.classList.toggle('past', i < k); }); scr.forEach((e, i) => e.classList.toggle('on', i % 3 === k));
-      }
-      const m = modes.getBoundingClientRect(), w = m.top < 40 && m.bottom > 40 ? (modes.p < .79 ? 'light' : 'dark') : root.dataset.mode; if (bar.dataset.mode !== w) bar.dataset.mode = w;
-      if (typeof Bloom !== 'undefined' && Bloom && hero.p < 1) { const now = root.dataset.mode + hero.p; if (!calm || still !== now) { still = now; Bloom.draw(t, hero.p, root.dataset.mode === 'dark', calm); } }
+  // ---- a mouse wheel moves a page in steps; here the page glides after it. Touch screens, touchpads, keys and the scroll bar stay the browser's own, and so does everything for people who asked for less motion
+  if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    let to = 0, mid = 0, at = 0, id = 0, was = 0; const stop = () => { cancelAnimationFrame(id); id = 0; };
+    const step = (t) => {
+      if (Math.abs(scrollY - at) > 2) return stop(); // something else moved the page: let it
+      const k = 1 - Math.exp(-Math.max(0, Math.min(34, t - was)) / 65); was = t; mid += (to - mid) * k; at += (mid - at) * k; // twice, so that it also starts softly
+      if (Math.abs(to - at) < .6 && Math.abs(to - mid) < .6) at = to;
+      scrollTo({ top: at, behavior: 'instant' }); if (at === to) return stop(); id = requestAnimationFrame(step);
     };
-    requestAnimationFrame(frame);
+    addEventListener('wheel', (e) => {
+      const wheel = e.deltaMode === 1 || (e.wheelDeltaY && e.wheelDeltaY % 120 === 0 && Math.abs(e.deltaY) >= 50); // a touchpad sends small, uneven steps
+      if (!wheel || e.deltaX || e.ctrlKey || e.shiftKey || e.defaultPrevented || e.target.closest?.('dialog,#help,textarea')) return stop();
+      e.preventDefault(); if (!id) { at = mid = to = scrollY; was = performance.now(); }
+      to = Math.max(0, Math.min(root.scrollHeight - innerHeight, to + e.deltaY * (e.deltaMode === 1 ? 36 : 1))); if (!id) id = requestAnimationFrame(step);
+    }, { passive: false });
+    for (const k of ['pointerdown', 'keydown', 'resize', 'hashchange']) addEventListener(k, stop);
   }
 }
