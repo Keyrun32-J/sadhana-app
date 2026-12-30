@@ -6,10 +6,10 @@ const oops = (say) => Object.assign(new Error(say), { say });
 const TestServer = {
   all: () => store('sadhana-test-server') || {}, put(m, x) { const A = this.all(); if (x) A[m] = { ...A[m], ...x }; else delete A[m]; store('sadhana-test-server', A); },
   async send(email, name, isNew) { if (!isNew && !this.all()[email]) throw oops('There is no account with this email yet. Check the spelling, or create an account.'); this.code = String(100000 + Math.floor(Math.random() * 900000)); this.name = name; return this.code; },
-  async verify(email, code) { if (code !== this.code) throw oops('That code is not right. Please check it.'); const old = this.all()[email]; if (!old) this.put(email, { name: this.name, joined: Date.now() }); else if (this.name) this.put(email, { name: this.name }); this.code = null; return { email, ...this.all()[email] }; },
-  async pull(me) { const x = this.all()[me.email]; if (!x) throw oops('signed out'); return { email: me.email, ...x }; },
+  async verify(email, code) { if (code !== this.code) throw oops('That code is not right. Please check it.'); const old = this.all()[email]; if (!old) this.put(email, { name: this.name, joined: Date.now() }); else if (this.name) this.put(email, { name: this.name }); this.code = null; return { email, city: '', ...this.all()[email] }; },
+  async pull(me) { const x = this.all()[me.email]; if (!x) throw oops('signed out'); return { email: me.email, city: '', ...x }; },
   async push(me, state) { this.put(me.email, { state }); }, async setSub(me, sub, joined) { this.put(me.email, { sub, ...(joined && { joined }) }); },
-  async remove(me) { this.put(me.email, null); }, async out() {}, async settings() { return null; }, async use() {}, async forget() {}, async consent() {},
+  async city(me, c) { this.put(me.email, { city: c }); return c; }, async remove(me) { this.put(me.email, null); }, async out() {}, async settings() { return null; }, async use() {}, async forget() {}, async consent() {},
 };
 const LiveServer = {
   async call(path, { method = 'GET', body, me, prefer, again, stay } = {}) {
@@ -22,7 +22,9 @@ const LiveServer = {
   fresh(me) { return (this.busy ??= this.call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: me.renew } }).then((j) => { this.keep(me, j); if (Me.now === me) store('sadhana-account', me); }).finally(() => { this.busy = null; })); },
   async send(email, name, isNew) { this.name = name; try { await this.call('/auth/v1/otp', { method: 'POST', body: { email, create_user: isNew, data: name ? { name } : {} } }); } catch (e) { if (!isNew && /otp_disabled|signup_disabled|user_not_found/.test(e.code)) throw oops('There is no account with this email yet. Check the spelling, or create an account.'); throw e; } },
   async verify(email, code) { let j; try { j = await this.call('/auth/v1/verify', { method: 'POST', body: { type: 'email', email, token: code } }); } catch (e) { throw e.status ? oops('That code is not right, or it is too old. Please check it.') : e; } const me = this.keep({ email, name: j.user.user_metadata?.name || this.name || '' }, j); const f = await this.facts(me); return { ...me, ...f }; },
-  async facts(me) { const [p, m] = await Promise.all([this.call('/rest/v1/progress?select=state', { me }), this.call('/rest/v1/membership?select=joined,plan,status,until', { me })]), x = m?.[0]; return { state: p?.[0]?.state, joined: x ? Date.parse(x.joined) : Date.now(), sub: x?.status ? { plan: x.plan, status: x.status, until: Date.parse(x.until) } : null }; },
+  async facts(me) { const [p, m, city] = await Promise.all([this.call('/rest/v1/progress?select=state', { me }), this.call('/rest/v1/membership?select=joined,plan,status,until', { me }), this.city(me).catch(() => undefined)]), x = m?.[0]; return { state: p?.[0]?.state, joined: x ? Date.parse(x.joined) : Date.now(), sub: x?.status ? { plan: x.plan, status: x.status, until: Date.parse(x.until) } : null, ...(typeof city === 'string' && { city }) }; },
+  // server/places.sql. Without c it only reads
+  async city(me, c) { return this.call('/rest/v1/rpc/app_city', { method: 'POST', me, body: c === undefined ? {} : { p_city: c, p_set: true } }); },
   async pull(me) { const f = await this.facts(me); return { ...me, ...f }; },
   async push(me, state) { await this.call('/rest/v1/progress?on_conflict=user_id', { method: 'POST', me, prefer: 'resolution=merge-duplicates,return=minimal', body: { user_id: me.id, state } }); },
   async remove(me) { await this.call('/rest/v1/rpc/delete_my_account', { method: 'POST', me, body: {} }); }, async out(me) { await this.call('/auth/v1/logout', { method: 'POST', me }).catch(() => {}); },
