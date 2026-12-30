@@ -2135,4 +2135,137 @@ Go on without|बिना आवाज़ आगे बढ़ें|आवा�
 No sound?|आवाज़ नहीं आ रही?|आवाज येत नाही?
 The app can try other ways|ऐप दूसरे रास्ते आज़मा सकता है|ॲप दुसरे मार्ग वापरून पाहू शकतं
 Check|जाँचें|तपासा
+Today I met my own note.|आज मुझे मेरा अपना सुर मिला।|आज मला माझा स्वतःचा स्वर भेटला.
+Day one. The best part has not happened yet.|पहला दिन। सबसे अच्छा हिस्सा अभी बाकी है।|पहिला दिवस. सगळ्यात छान भाग अजून यायचा आहे.
+That was me. Singing. Me!|वह मेरी आवाज़ थी। सच में, मेरी!|तो माझा आवाज होता. खरंच, माझा!
+One day in, and I want more.|बस एक दिन हुआ, और मन करता है और गाऊँ।|एकच दिवस झाला, आणि अजून गावंसं वाटतंय.
+There was a note in me all along.|एक सुर हमेशा से मेरे अंदर था।|एक स्वर कायम माझ्या आतच होता.
+Where was this voice hiding?|यह आवाज़ अब तक कहाँ छिपी थी?|हा आवाज इतके दिवस कुठे लपला होता?
+First try. Shaky. Mine.|पहली कोशिश। काँपती हुई। पर मेरी।|पहिला प्रयत्न. थरथरता. पण माझा.
+New things are hard. I began.|नई चीज़ें कठिन होती हैं। मैंने शुरू किया।|नवीन गोष्टी अवघड असतात. मी सुरुवात केली.
+One breath, one hum, a quieter head.|एक साँस, एक गुनगुनाहट, और मन शांत।|एक श्वास, एक गुणगुणणं, आणि मन शांत.
+The day was loud. I was one note.|दिन शोर से भरा था। मैं बस एक सुर।|दिवस गोंगाटाचा होता. मी फक्त एक स्वर.
+Two days. This is how it starts.|दो दिन। शुरुआत ऐसे ही होती है।|दोन दिवस. सुरुवात अशीच होते.
+I came back. That is the hard part.|मेरी वापसी हुई। कठिन हिस्सा यही है।|पुन्हा सुरुवात केली. हेच अवघड असतं.
+I sang to the ceiling fan. It stayed for all of it.|मैंने पंखे को गाना सुनाया। उसने आख़िर तक सुना।|मी पंख्याला गाणं ऐकवलं. त्याने शेवटपर्यंत ऐकलं.
+The kettle and I are now in tune.|अब केतली और मैं एक ही सुर में हैं।|आता किटली आणि मी एकाच सुरात आहोत.
+Hard day. I sang anyway.|कठिन दिन। फिर भी मैंने गाया।|अवघड दिवस. तरीही मी गायलं.
+Not my best voice. Still my voice.|आवाज़ आज सबसे अच्छी नहीं थी। पर मेरी थी।|आवाज आज सर्वोत्तम नव्हता. पण माझा होता.
+My hum opened its mouth!|मेरी गुनगुनाहट ने आज मुँह खोला!|माझ्या गुणगुणण्याने आज तोंड उघडलं!
+Did you hear that? That was me!|सुना आपने? वह मेरी आवाज़ थी!|ऐकलंत? तो माझा आवाज होता!
+From “hmm” to “aah” in one day.|एक ही दिन में “हम्म” से “आ” तक।|एकाच दिवसात “हम्म” पासून “आ” पर्यंत.
+The neighbours know my Sa now.|अब पड़ोसी भी मेरा सा पहचानते हैं।|आता शेजारीही माझा सा ओळखतात.
+A real open note. I made that.|एक सच्चा, खुला सुर। यह मैंने बनाया।|एक खरा, मोकळा स्वर. तो मी घडवला.
+Nobody gave me this note. I built it.|यह सुर किसी ने दिया नहीं। मैंने बनाया।|हा स्वर कोणी दिला नाही. मी घडवला.
+It was not pretty. It was mine.|सुंदर नहीं था। पर मेरा था।|सुंदर नव्हता. पण माझा होता.
+Shaky the whole time. Brave the whole time.|पूरे समय काँपती आवाज़। पूरे समय हिम्मत।|पूर्ण वेळ थरथरता आवाज. पूर्ण वेळ हिंमत.
+Half of singing is listening. Who knew?|आधा गाना तो सुनना है। किसे पता था?|अर्धं गाणं म्हणजे ऐकणं. कोणाला माहीत होतं?
+I closed my eyes and the room got bigger.|आँखें बंद कीं, और कमरा बड़ा हो गया।|डोळे मिटले, आणि खोली मोठी झाली.
+I listened first. Then it was easy.|पहले मैंने सुना। फिर सब आसान था।|आधी मी ऐकलं. मग सोपं झालं.
+A few minutes where nobody needed me.|कुछ मिनट, जो सिर्फ़ मेरे थे।|काही मिनिटं, जी फक्त माझी होती.
+This one is for whoever sang to me first.|यह उनके लिए, जिन्होंने मुझे पहला गाना सुनाया।|हे त्यांच्यासाठी, ज्यांनी मला पहिलं गाणं ऐकवलं.
+Today I sang for someone I love.|आज मैंने अपने किसी प्यारे के लिए गाया।|आज मी माझ्या लाडक्या व्यक्तीसाठी गायलं.
+Listening is work. I did the work.|सुनना भी मेहनत है। मैंने वह मेहनत की।|ऐकणं ही मेहनत आहे. ती मी केली.
+A slow day is a day too.|धीमा दिन भी एक दिन है।|संथ दिवस हाही एक दिवसच.
+One long note, and all of it mine.|एक लंबा सुर, और पूरा का पूरा मेरा।|एक लांब स्वर, आणि तो पूर्ण माझा.
+I held the note, and it held me.|मैंने सुर को थामा, और उसने मुझे।|मी स्वराला धरलं, आणि त्याने मला.
+I did not know I had that much breath!|पता नहीं था कि मुझमें इतनी साँस है!|माझ्यात इतका श्वास आहे, हे माहीतच नव्हतं!
+My voice went on, and on, and on!|मेरी आवाज़ चलती गई, चलती गई, चलती गई!|माझा आवाज चालत राहिला, चालतच राहिला!
+Long and slow, like evening light.|लंबा और धीमा, शाम की रोशनी जैसा।|लांब आणि संथ, संध्याकाळच्या उजेडासारखा.
+I let the note take its time.|मैंने सुर को उसका समय दिया।|मी स्वराला त्याचा वेळ दिला.
+I ran out of breath, not out of will.|साँस ख़त्म हुई, हिम्मत नहीं।|श्वास संपला, हिंमत नाही.
+Long notes are hard. I stayed.|लंबे सुर कठिन हैं। मैंने छोड़ा नहीं।|लांब स्वर अवघड असतात. सोडून दिलं नाही.
+Soft in, soft out, like closing a door on a sleeping child.|हौले से शुरू, हौले से ख़त्म, जैसे सोते बच्चे के कमरे का दरवाज़ा।|हळूच सुरू, हळूच शेवट, झोपलेल्या बाळाच्या खोलीचं दार लावावं तसं.
+Nothing sudden today. Not even me.|आज कुछ भी अचानक नहीं। मैं भी नहीं।|आज काहीच अचानक नाही. मीसुद्धा नाही.
+Thank you, day one me, for pressing start.|पहले दिन शुरू करने के लिए, ख़ुद को धन्यवाद।|पहिल्या दिवशी सुरुवात केल्याबद्दल, स्वतःचे आभार.
+My breath carried me today. I said thanks.|आज मेरी साँस ने साथ दिया। मैंने धन्यवाद कहा।|आज माझ्या श्वासाने साथ दिली. मी आभार मानले.
+Even the ending was on purpose.|आज अंत भी सोच-समझकर हुआ।|आज शेवटही ठरवून केला.
+Six days, and I still come back.|छह दिन, और सिलसिला जारी है।|सहा दिवस, आणि अजूनही सुरू आहे.
+Soft is harder than loud. I tried.|ऊँचे से कठिन है धीमा गाना। मैंने कोशिश की।|मोठ्याने गाण्यापेक्षा हळू गाणं अवघड. मी प्रयत्न केला.
+Quiet work is still work.|चुपचाप की गई मेहनत भी मेहनत है।|शांतपणे केलेली मेहनत हीसुद्धा मेहनतच.
+One week old, as a singer.|मेरे गाने की उम्र, एक हफ़्ता।|माझ्या गाण्याचं वय, एक आठवडा.
+Seven days of singing. Somebody bring sweets!|गाने के सात दिन। कोई मिठाई लाओ!|गाण्याचे सात दिवस. कोणीतरी मिठाई आणा!
+Seven days. I kept a promise to myself.|सात दिन। मैंने ख़ुद से किया वादा निभाया।|सात दिवस. मी स्वतःला दिलेला शब्द पाळला.
+A week ago I had not begun.|एक हफ़्ते पहले शुरुआत भी नहीं हुई थी।|आठवड्यापूर्वी सुरुवातही झाली नव्हती.
+Seven days I am glad I had.|सात दिन, जिनकी मुझे ख़ुशी है।|सात दिवस, ज्यांचा मला आनंद आहे.
+Thank you to everyone who listened through the door.|दरवाज़े के पीछे से सुनने वाले सभी को धन्यवाद।|दाराआडून ऐकणाऱ्या सगळ्यांचे आभार.
+Seven days, and not all of them easy.|सात दिन, और सब आसान नहीं थे।|सात दिवस, आणि सगळे सोपे नव्हते.
+It was hard, and it is done.|कठिन था, और पूरा हुआ।|अवघड होतं, आणि पूर्ण झालं.
+Hopeful|उम्मीद भरा|आशादायी
+Excited|जोश भरा|उत्साही
+Full of wonder|हैरानी भरा|आश्चर्याने भरलेलं
+It was hard|कठिन था|अवघड होतं
+Calm|शांत|शांत
+Proud|गर्व भरा|अभिमानाचं
+Playful|मस्ती भरा|मजेशीर
+Full of love|प्यार भरा|प्रेमाने भरलेलं
+Grateful|आभार भरा|कृतज्ञ
+Like celebrating|जश्न जैसा|साजरं करावंसं
+How did it feel?|कैसा लगा?|कसं वाटलं?
+One tap. The app writes the rest.|बस एक टैप। बाकी ऐप लिखता है।|फक्त एक टॅप. बाकीचं ॲप लिहितं.
+Seven days, {n} minutes of singing.|सात दिन, {1} मिनट गायन।|सात दिवस, {1} मिनिटं गायन.
+{n}% of my notes in tune, my best so far.|मेरे {1}% सुर सही लगे, अब तक सबसे अच्छा।|माझे {1}% स्वर बरोबर लागले, आतापर्यंत सर्वोत्तम.
+{n} minutes of singing, at {}.|{1} मिनट गायन, समय {2}।|{1} मिनिटं गायन, वेळ {2}.
+Day {n} of singing, at {}.|गायन का दिन {1}, समय {2}।|गायनाचा दिवस {1}, वेळ {2}.
+Take a few, keep the best|कुछ फ़ोटो लें, सबसे अच्छी रखें|काही फोटो काढा, सर्वात छान ठेवा
+Tap the one you like.|जो पसंद हो उस पर टैप करें।|आवडलेल्या फोटोवर टॅप करा.
+Your photo stays on this phone until you share it.|जब तक आप शेयर न करें, फ़ोटो इसी फ़ोन पर रहती है।|तुम्ही शेअर करेपर्यंत फोटो याच फोनवर राहतो.
+Take a photo|फ़ोटो लें|फोटो काढा
+Take another|एक और लें|आणखी एक काढा
+Choose from my photos|मेरी फ़ोटो में से चुनें|माझ्या फोटोंमधून निवडा
+Photo {n}|फ़ोटो {1}|फोटो {1}
+Make my picture|मेरी तस्वीर बनाएँ|माझं चित्र बनवा
+Only words today|आज सिर्फ़ शब्द|आज फक्त शब्द
+That photo did not open. Please try another.|वह फ़ोटो नहीं खुली। कृपया दूसरी चुनें।|तो फोटो उघडला नाही. कृपया दुसरा निवडा.
+Day {n} is ready|दिन {1} तैयार है|दिवस {1} तयार आहे
+Move the photo|फ़ोटो खिसकाएँ|फोटो सरकवा
+Other words|दूसरे शब्द|दुसरे शब्द
+Other photo|दूसरी फ़ोटो|दुसरा फोटो
+Share it|शेयर करें|शेअर करा
+Keep it for myself|अपने लिए रखें|माझ्यासाठी ठेवा
+Share day {n}|दिन {1} शेयर करें|दिवस {1} शेअर करा
+Next, choose Instagram, Facebook or WhatsApp.|आगे Instagram, Facebook या WhatsApp चुनें।|पुढे Instagram, Facebook किंवा WhatsApp निवडा.
+Save the picture, then post it on Instagram, Facebook or WhatsApp.|तस्वीर सेव करें, फिर Instagram, Facebook या WhatsApp पर डालें।|चित्र सेव्ह करा, मग Instagram, Facebook किंवा WhatsApp वर टाका.
+Only this picture is shared, never your voice.|सिर्फ़ यह तस्वीर शेयर होती है, आपकी आवाज़ कभी नहीं।|फक्त हे चित्र शेअर होतं, तुमचा आवाज कधीच नाही.
+Choose where|कहाँ, यह चुनें|कुठे ते निवडा
+Save the picture|तस्वीर सेव करें|चित्र सेव्ह करा
+That did not work. Save the picture and post it yourself.|यह नहीं हो पाया। तस्वीर सेव करके ख़ुद डालें।|ते झालं नाही. चित्र सेव्ह करून स्वतः टाका.
+Your line has begun|आपकी रेखा शुरू हुई|तुमची रेषा सुरू झाली
+Seven days, one line|सात दिन, एक रेखा|सात दिवस, एक रेषा
+Your line grew by one day|आपकी रेखा एक दिन और बढ़ी|तुमची रेषा एका दिवसाने वाढली
+Tomorrow it goes on from exactly here.|कल यह ठीक यहीं से आगे बढ़ेगी।|उद्या ती इथूनच पुढे जाईल.
+Slide to see all of it. Shared or not, it stays on this phone.|पूरी देखने के लिए खिसकाएँ। शेयर करें या न करें, यह इसी फ़ोन पर रहती है।|पूर्ण पाहण्यासाठी सरकवा. शेअर करा वा नको, ती याच फोनवर राहते.
+Next time|अगली बार|पुढच्या वेळी
+Your line of days|आपके दिनों की रेखा|तुमच्या दिवसांची रेषा
+A picture for every day|हर दिन की एक तस्वीर|प्रत्येक दिवसाचं एक चित्र
+After each lesson the app makes a picture from your day. The pictures join into one long line.|हर पाठ के बाद ऐप आपके दिन की तस्वीर बनाता है। सब तस्वीरें जुड़कर एक लंबी रेखा बनती हैं।|प्रत्येक धड्यानंतर ॲप तुमच्या दिवसाचं चित्र बनवतं. सगळी चित्रं जोडून एक लांब रेषा होते.
+Your line is waiting at the edge of day {n}.|आपकी रेखा दिन {1} के किनारे इंतज़ार कर रही है।|तुमची रेषा दिवस {1} च्या काठावर वाट पाहत आहे.
+Make today’s picture|आज की तस्वीर बनाएँ|आजचं चित्र बनवा
+Test: make day {n} without singing|परीक्षण: बिना गाए दिन {1} बनाएँ|चाचणी: न गाता दिवस {1} बनवा
+Test: go to day {n}|परीक्षण: दिन {1} पर जाएँ|चाचणी: दिवस {1} वर जा
+Remove this picture|यह तस्वीर हटाएँ|हे चित्र काढून टाका
+Tap again to remove|हटाने के लिए फिर टैप करें|काढण्यासाठी पुन्हा टॅप करा
+Be our learner of the week?|हमारे सप्ताह के शिष्य बनेंगे?|आठवड्याचे विद्यार्थी व्हाल?
+Each week Sadhana shows one learner on its Instagram. Only if you say yes.|हर हफ़्ते साधना अपने Instagram पर एक शिष्य को दिखाता है। सिर्फ़ आपकी हाँ पर।|दर आठवड्याला साधना आपल्या Instagram वर एका विद्यार्थ्याला दाखवतं. फक्त तुमच्या होकारानेच.
+Tell me more|और बताएँ|आणखी सांगा
+Learner of the week|सप्ताह के शिष्य|आठवड्याचे विद्यार्थी
+The first week|पहला हफ़्ता|पहिला आठवडा
+May Sadhana show your week?|क्या साधना आपका हफ़्ता दिखा सकता है?|साधना तुमचा आठवडा दाखवू शकतं का?
+We would post your picture, first name and goal on Sadhana’s Instagram and tag you. Say stop at any time and we take it down.|हम आपकी तस्वीर, नाम और लक्ष्य साधना के Instagram पर डालेंगे और आपको टैग करेंगे। जब चाहें मना करें, हम हटा देंगे।|आम्ही तुमचं चित्र, नाव आणि ध्येय साधनाच्या Instagram वर टाकू आणि तुम्हाला टॅग करू. कधीही नको म्हणा, आम्ही काढून टाकू.
+First name|नाम|नाव
+Your Instagram name|आपका Instagram नाम|तुमचं Instagram नाव
+My goal|मेरा लक्ष्य|माझं ध्येय
+Sing a whole song|एक पूरा गाना गाना|एक पूर्ण गाणं गाणं
+Sing my first raag|अपना पहला राग गाना|माझा पहिला राग गाणं
+Sing for my family|परिवार के लिए गाना|कुटुंबासाठी गाणं
+Sing on a stage|मंच पर गाना|मंचावर गाणं
+I am 18 or older|मेरी उम्र 18 या उससे ज़्यादा है|माझं वय 18 किंवा त्याहून जास्त आहे
+Yes, show this picture of me|हाँ, मेरी यह तस्वीर दिखाएँ|हो, माझं हे चित्र दाखवा
+Test version: nothing is sent.|परीक्षण संस्करण: कुछ भी भेजा नहीं जाता।|चाचणी आवृत्ती: काहीही पाठवलं जात नाही.
+No, thank you|नहीं, धन्यवाद|नको, धन्यवाद
+This is how it would look|यह ऐसा दिखेगा|हे असं दिसेल
+Sadhana chooses one learner every week and tells you before anything is posted.|साधना हर हफ़्ते एक शिष्य चुनता है और कुछ भी डालने से पहले आपको बताता है।|साधना दर आठवड्याला एक विद्यार्थी निवडतं आणि काहीही टाकण्याआधी तुम्हाला सांगतं.
+Meet our learner of the week. Seven days of singing, and the first step to the goal is done.|मिलिए हमारे सप्ताह के शिष्य से। गायन के सात दिन, और लक्ष्य की ओर पहला क़दम पूरा।|भेटा आमच्या आठवड्याच्या विद्यार्थ्याला. गायनाचे सात दिवस, आणि ध्येयाकडे पहिलं पाऊल पूर्ण.
+Your photos|आपकी फ़ोटो|तुमचे फोटो
+The photo you choose for the picture of the day, and the picture, stay on your phone. They are not sent to us. When you tap Share, only the app you choose gets the picture.|दिन की तस्वीर के लिए चुनी फ़ोटो और वह तस्वीर आपके फ़ोन पर ही रहती हैं। वे हमें नहीं भेजी जातीं। शेयर करें पर टैप करने पर तस्वीर सिर्फ़ उसी ऐप को मिलती है जिसे आप चुनते हैं।|दिवसाच्या चित्रासाठी निवडलेला फोटो आणि ते चित्र तुमच्या फोनवरच राहतात. ते आम्हाला पाठवले जात नाहीत. शेअर करा वर टॅप केल्यावर चित्र फक्त तुम्ही निवडलेल्या ॲपलाच मिळतं.
 `;
