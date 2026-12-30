@@ -1,5 +1,5 @@
 // The phone app of KJ's admin page. The app itself (never any numbers or names) is kept on the phone, so that it opens at once; a new version is fetched as soon as there is one, and the page then takes it over (customers/index.html, "a newer version"). Also the soft alert, which carries nothing of the message.
-const V = '878a13c76a', SHELL = ['./', 'start.js?v=' + V, 'admin.css?v=' + V, 'admin.js?v=' + V, 'round-192.png', 'inter-latin.woff2'];
+const V = 'c2e02b62bf', SHELL = ['./', 'start.js?v=' + V, 'admin.css?v=' + V, 'admin.js?v=' + V, 'round-192.png', 'inter-latin.woff2'];
 addEventListener('install', (e) => e.waitUntil((async () => {
   const c = await caches.open('admin-' + V); await c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })));
   if (!(await (await c.match('./')).text()).includes('admin.js?v=' + V)) { await caches.delete('admin-' + V); throw new Error('the website is still between two versions'); } await skipWaiting();
