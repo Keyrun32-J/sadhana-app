@@ -102,7 +102,7 @@ const OS = /Android/.test(navigator.userAgent) ? 'android' : /iPhone|iPad|iPod/.
 const glide = (box) => {
   const p = el('i', '', 'pill'), B = () => [...box.querySelectorAll('button')].filter((b) => b.offsetWidth); p.setAttribute('aria-hidden', true); box.prepend(p); let x0 = null, held = false, first = true, over = null;
   const at = (x, w) => { p.style.width = w + 'px'; p.style.transform = `translate3d(${x}px,0,0) scale(1,1)`; };
-  const snug = () => { box.style.setProperty('--k', 1); const L = B(); if (!L.length) return; const words = L.map((b) => b.querySelector('span')).filter(Boolean), k = words.length ? Math.min(...words.map((t) => (t.parentElement.offsetWidth - 5) / t.offsetWidth)) : (box.parentElement.clientWidth - 14) / (L.at(-1).offsetLeft + L.at(-1).offsetWidth); if (k < 1) box.style.setProperty('--k', Math.max(.6, k * .99).toFixed(3)); };
+  const snug = () => { box.style.setProperty('--k', 1); const L = B(); if (!L.length) return; const words = L.map((b) => b.querySelector('span')).filter(Boolean), k = words.length ? Math.min(...words.map((t) => (t.parentElement.offsetWidth - 12) / t.offsetWidth)) : (box.parentElement.clientWidth - 14) / (L.at(-1).offsetLeft + L.at(-1).offsetWidth); if (k < 1) box.style.setProperty('--k', Math.max(.5, k * .99).toFixed(3)); };
   box.glide = () => { if (held) return; snug(); const b = B().find((x) => x.getAttribute('aria-pressed') === 'true'); if (!b) return; if (first) { p.style.transition = 'none'; at(b.offsetLeft, b.offsetWidth); p.offsetWidth; p.style.transition = ''; first = false; } else at(b.offsetLeft, b.offsetWidth); };
   const mark = (b) => { if (over === b) return; over?.classList.remove('over'); over = b; b?.classList.add('over'); }, end = () => { x0 = null; held = false; box.classList.remove('held'); mark(null); };
   // no pointer capture: a finger is already held by the button it touched, and taking it over ends the movement.
@@ -120,7 +120,7 @@ const glide = (box) => {
   addEventListener('pointercancel', () => { if (x0 === null) return; cancelAnimationFrame(run); end(); box.glide(); });
   box.addEventListener('click', (e) => { if (Date.now() - eat < 400) { eat = 0; e.stopPropagation(); e.preventDefault(); } }, true); // the finger's own click after a slide
   box.addEventListener('touchmove', (e) => { if (held) e.preventDefault(); }, { passive: false });
-  new ResizeObserver(() => box.glide()).observe(box); document.fonts?.ready.then(() => box.glide());
+  { const o = new ResizeObserver(() => box.glide()); o.observe(box); for (const t of box.querySelectorAll('span')) o.observe(t); } document.fonts?.ready.then(() => box.glide()); // also when the letters change document.fonts?.ready.then(() => box.glide());
 };
 glide($('views'));
 // each heading and what follows it become one glass widget
