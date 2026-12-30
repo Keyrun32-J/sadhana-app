@@ -43,3 +43,5 @@
 .whys+.chat{margin-top:16px}.whys{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.whys button{min-height:44px;padding:8px 14px;font-size:15px;border-radius:22px;background:var(--panel)}.whys [aria-pressed=true]{background:var(--act)!important;color:var(--actt)!important}.chat .tick1{display:flex;align-items:center;gap:12px;min-height:44px}.chat .tick1 input{width:24px;height:24px;min-height:0;padding:0;flex:none;accent-color:var(--act)}
 /* consent (consent.js): yes and no look the same on purpose */
 .tick{display:flex;gap:12px;align-items:flex-start;margin:16px 0 4px;font-size:16px;line-height:1.4;cursor:pointer}.tick input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--act)}.yn{display:grid;gap:10px}#sheet .yn .go{margin:0}
+/* after a message: the kind word, and the offer of a notification (chat.js, bell.js) */
+.cwait{margin-top:14px;padding:14px 16px;border-radius:20px;background:var(--panel)}.cwait p{margin:0;font-size:16px;line-height:1.45}.cbell:not(:empty),.rbell:not(:empty){margin-top:10px}.rbell:not(:empty){margin-bottom:16px}.cbell .wide,.rbell .wide{width:100%}

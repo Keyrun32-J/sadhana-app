@@ -65,7 +65,7 @@ const describe = (r) => {
   });
   if (r.mark) $('skb').append(sketch(r));
 };
-const thanks = () => { showSheet(`<h2 id="sh" tabindex="-1">Thank you, we got it</h2><p class="read">Each step lights up one more note. At Ga it is fixed.</p><div id="st3"></div><p class="read">Our answer comes to you here, in the app.</p>${closeB(les ? 'Back to the lesson' : 'Done')}<button class="text cdel" data-do="see">Your messages and our answers</button>`, { see: () => contact() }); $('st3').append(Chat.steps(0)); };
+const thanks = () => { showSheet(`<h2 id="sh" tabindex="-1">Thank you, we got it</h2><p class="read">Each step lights up one more note. At Ga it is fixed.</p><div id="st3"></div><p class="read">Please allow us some time. We will help you and answer you here, in the app.</p><div id="rbell" class="rbell"></div>${closeB(les ? 'Back to the lesson' : 'Done')}<button class="text cdel" data-do="see">Your messages and our answers</button>`, { see: () => contact() }); $('st3').append(Chat.steps(0)); Bell.row($('rbell')); Bell.arm(); };
 // an answer that comes while the app is open
 let watch = 0;
 const watchChat = () => { if (!watch) watch = setInterval(async () => { if (!Chat.used() || document.hidden || les || $('sheet').open || $('hi').open || pointing || tab !== 'today' || Chat.unread()) return; try { if (await Chat.load() && !les && !$('sheet').open && tab === 'today') home(); } catch (e) { /* the next look tries again */ } }, LIVE ? 60000 : 5000); };
