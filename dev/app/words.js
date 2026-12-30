@@ -1110,8 +1110,8 @@ You can see, correct or delete your data, and take back what you agreed to, unde
 Please choose your age first.|पहले अपनी उम्र चुनिए।|आधी तुमचे वय निवडा.
 A parent or guardian has to tick this.|यहाँ माता-पिता या अभिभावक को निशान लगाना है।|येथे पालकांनी खूण करायची आहे.
 I am the parent or guardian. I agree that Sadhana keeps the name, email, and my child’s lessons and singing measurements, to run the account and save progress.|मैं माता-पिता या अभिभावक हूँ। मैं सहमत हूँ कि साधना खाता चलाने और प्रगति सहेजने के लिए नाम, ईमेल और मेरे बच्चे के पाठ और गायन के माप रखे।|मी पालक आहे. खाते चालवण्यासाठी आणि प्रगती जपण्यासाठी साधनाने नाव, ईमेल आणि माझ्या मुलाचे धडे व गायनाची मोजमापे ठेवण्यास मी सहमत आहे.
-I agree that Sadhana keeps my name, email, lessons and singing measurements, to run my account and save my progress.|मैं सहमत हूँ कि साधना मेरा खाता चलाने और प्रगति सहेजने के लिए मेरा नाम, ईमेल, पाठ और गायन के माप रखे।|माझे खाते चालवण्यासाठी आणि प्रगती जपण्यासाठी साधनाने माझे नाव, ईमेल, धडे आणि गायनाची मोजमापे ठेवण्यास मी सहमत आहे.
-Your city, if you type it|आपका शहर, अगर आप लिखें|तुमचे शहर, तुम्ही लिहिले तर
+I agree that Sadhana keeps my name, email, country, lessons and singing measurements, to run my account and save my progress.|मैं सहमत हूँ कि साधना मेरा खाता चलाने और प्रगति सहेजने के लिए मेरा नाम, ईमेल, देश, पाठ और गायन के माप रखे।|माझे खाते चालवण्यासाठी आणि प्रगती जपण्यासाठी साधनाने माझे नाव, ईमेल, देश, धडे आणि गायनाची मोजमापे ठेवण्यास मी सहमत आहे.
+Your country, and your city if you type it|आपका देश, और आपका शहर अगर आप लिखें|तुमचा देश, आणि तुम्ही लिहिले तर तुमचे शहर
 To see where our learners are. Not for anyone under 18|यह देखने के लिए कि हमारे सीखने वाले कहाँ हैं। 18 से कम उम्र वालों के लिए नहीं|आमचे शिकणारे कुठे आहेत हे पाहण्यासाठी. 18 वर्षांखालील कोणासाठीही नाही
 Which city are you from?|आप किस शहर से हैं?|तुम्ही कोणत्या शहरातले आहात?
 You can leave this empty. It shows us where our learners are.|आप इसे खाली छोड़ सकते हैं। इससे हमें पता चलता है कि हमारे सीखने वाले कहाँ हैं।|तुम्ही हे रिकामे ठेवू शकता. यातून आम्हाला कळते की आमचे शिकणारे कुठे आहेत.
@@ -1120,7 +1120,7 @@ Your city|आपका शहर|तुमचे शहर
 Not given|नहीं बताया|सांगितलेले नाही
 Tell us|बताएँ|सांगा
 Where you are|आप कहाँ हैं|तुम्ही कुठे आहात
-With an account we keep your city if you type it. We do not use GPS, and we do not keep this for anyone under 18. You can change or empty your city under Account.|खाता होने पर हम आपका शहर रखते हैं, अगर आप लिखें। हम GPS का उपयोग नहीं करते, और 18 से कम उम्र वालों के लिए यह नहीं रखते। आप अपना शहर खाते में बदल या हटा सकते हैं।|खाते असल्यास आम्ही तुमचे शहर ठेवतो, तुम्ही लिहिले तर. आम्ही GPS वापरत नाही, आणि 18 वर्षांखालील कोणासाठीही हे ठेवत नाही. तुम्ही तुमचे शहर खात्यात बदलू किंवा काढू शकता.
+With an account we keep the country you use the app from, and your city if you type it. We do not use GPS, and we do not keep this for anyone under 18. You can change or empty your city under Account.|खाता होने पर हम वह देश रखते हैं जहाँ से आप ऐप चलाते हैं, और आपका शहर अगर आप लिखें। हम GPS का उपयोग नहीं करते, और 18 से कम उम्र वालों के लिए यह नहीं रखते। आप अपना शहर खाते में बदल या हटा सकते हैं।|खाते असल्यास तुम्ही ज्या देशातून अ‍ॅप वापरता तो देश आम्ही ठेवतो, आणि तुम्ही लिहिले तर तुमचे शहर. आम्ही GPS वापरत नाही, आणि 18 वर्षांखालील कोणासाठीही हे ठेवत नाही. तुम्ही तुमचे शहर खात्यात बदलू किंवा काढू शकता.
 Please tick the box to agree. We cannot make an account without it.|सहमति के लिए निशान लगाइए। इसके बिना खाता नहीं बन सकता।|संमतीसाठी खूण करा. त्याशिवाय खाते उघडता येत नाही.
 My data and consent|मेरा डेटा और सहमति|माझा डेटा आणि संमती
 For a child we do not count practice.|बच्चों के लिए हम रियाज़ नहीं गिनते।|मुलांसाठी आम्ही रियाज मोजत नाही.

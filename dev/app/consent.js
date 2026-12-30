@@ -12,7 +12,7 @@ const keepConsent = (x) => {
   Object.assign(Agree, { id: Agree.id || newId(), v: WORDING, lang: LANG }, x, { at: Math.max(Date.now(), Agree.at + 1), sent: 0 }); if (Agree.child) Agree.count = false;
   store('sadhana-consent', Agree); sendConsent(); if (mayCount()) sendUse(); else forgetUse().catch(() => {});
 };
-const KEPT = [['Your name and email', 'So that you can sign in, also on a new phone'], ['Your lessons and singing measurements', 'So that your progress is saved'], ['Your city, if you type it', 'To see where our learners are. Not for anyone under 18'], ['Your age group, gender and what you love to sing, if you tell us', 'To choose songs and lessons, and to write emails that fit you. Not for anyone under 18']];
+const KEPT = [['Your name and email', 'So that you can sign in, also on a new phone'], ['Your lessons and singing measurements', 'So that your progress is saved'], ['Your country, and your city if you type it', 'To see where our learners are. Not for anyone under 18'], ['Your age group, gender and what you love to sing, if you tell us', 'To choose songs and lessons, and to write emails that fit you. Not for anyone under 18']];
 const askConsent = (then) => {
   let child = Agree.at ? Agree.child : null, done = false; const d = $('sheet');
   const draw = (focus) => {
@@ -31,5 +31,5 @@ const askConsent = (then) => {
   draw(); d.addEventListener('close', () => { if (!les) home(); if (then && (done || Agree.at)) then(); }, { once: true });
 };
 // the tick for the account itself, at sign-up
-const agreeTick = () => `<label class="tick"><input type="checkbox" id="tick"><span>${Agree.child ? 'I am the parent or guardian. I agree that Sadhana keeps the name, email, and my child’s lessons and singing measurements, to run the account and save progress.' : 'I agree that Sadhana keeps my name, email, lessons and singing measurements, to run my account and save my progress.'}</span></label>`;
+const agreeTick = () => `<label class="tick"><input type="checkbox" id="tick"><span>${Agree.child ? 'I am the parent or guardian. I agree that Sadhana keeps the name, email, and my child’s lessons and singing measurements, to run the account and save progress.' : 'I agree that Sadhana keeps my name, email, country, lessons and singing measurements, to run my account and save my progress.'}</span></label>`;
 const consentRow = () => `<h3 class="wkh">My data and consent</h3>${Agree.child && Agree.at ? '<p class="soft small">For a child we do not count practice.</p>' : `<div class="set"><span><b>Count my practice</b><span class="soft small">Minutes and lessons, to make Sadhana better</span></span><button class="sw" data-do="count" aria-pressed="${mayCount()}" aria-label="Count my practice">${mayCount() ? 'On' : 'Off'}</button></div>`}<button class="text" data-do="mine">See what I agreed to</button>`;
