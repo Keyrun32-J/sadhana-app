@@ -2113,6 +2113,13 @@ Thank you, we got it|धन्यवाद, हमें मिल गया|ध
 Each step lights up one more note. At Ga it is fixed.|हर कदम पर एक और सुर जलता है। ग पर वह ठीक हो चुका है।|प्रत्येक टप्प्यावर आणखी एक स्वर उजळतो. ग वर ते दुरुस्त झालेले असते.
 Our answer comes to you here, in the app.|हमारा जवाब यहीं ऐप में आएगा।|आमचे उत्तर इथेच ॲपमध्ये येईल.
 Back to the lesson|पाठ पर वापस|धड्याकडे परत
+Thank you for writing to us. Please allow us some time. We will help you and answer you here.|हमें लिखने के लिए धन्यवाद। कृपया हमें थोड़ा समय दें। हम आपकी मदद करेंगे और यहीं जवाब देंगे।|आम्हाला लिहिल्याबद्दल धन्यवाद. कृपया आम्हाला थोडा वेळ द्या. आम्ही तुम्हाला मदत करू आणि इथेच उत्तर देऊ.
+Please allow us some time. We will help you and answer you here, in the app.|कृपया हमें थोड़ा समय दें। हम आपकी मदद करेंगे और यहीं ऐप में जवाब देंगे।|कृपया आम्हाला थोडा वेळ द्या. आम्ही तुम्हाला मदत करू आणि इथेच ॲपमध्ये उत्तर देऊ.
+Tell me when you answer|जवाब आने पर मुझे बताएँ|उत्तर आल्यावर मला कळवा
+Your phone will tell you when we have answered.|हमारा जवाब आने पर आपका फ़ोन आपको बताएगा।|आमचे उत्तर आल्यावर तुमचा फोन तुम्हाला कळवेल.
+Your phone does not allow notifications from Sadhana. The answer still comes here.|आपका फ़ोन साधना की सूचनाओं की अनुमति नहीं देता। जवाब फिर भी यहीं आएगा।|तुमचा फोन साधनाच्या सूचनांना परवानगी देत नाही. उत्तर तरीही इथेच येईल.
+Open Sadhana to read the answer.|जवाब पढ़ने के लिए साधना खोलें।|उत्तर वाचण्यासाठी साधना उघडा.
+If you ask your phone to tell you about our answer, we also keep the address your browser gives us for that notification, until the chat is deleted.|अगर आप हमारे जवाब की सूचना फ़ोन पर माँगते हैं, तो हम उस सूचना के लिए आपके ब्राउज़र का दिया पता भी रखते हैं, जब तक चैट हटाई नहीं जाती।|आमच्या उत्तराची सूचना फोनवर मागितल्यास, त्या सूचनेसाठी तुमच्या ब्राउझरने दिलेला पत्ताही आम्ही चॅट हटवेपर्यंत ठेवतो.
 We got it|हमें मिला|मिळाले
 Looking at it|देख रहे हैं|पाहत आहोत
 Fixed|ठीक हुआ|दुरुस्त
