@@ -689,11 +689,11 @@ Perform again|फिर से प्रस्तुति दें|पुन�
 Continue your course|अपना कोर्स जारी रखें|तुमचा कोर्स पुढे सुरू ठेवा
 Start the course|कोर्स शुरू करें|कोर्स सुरू करा
 Your first lesson, ten easy minutes|आपका पहला पाठ, दस आसान मिनट|तुमचा पहिला धडा, दहा सोपी मिनिटे
-I have an account|मेरा खाता है|माझे खाते आहे
+Already have an account? Sign in|पहले से खाता है? साइन इन करें|आधीच खाते आहे? साइन इन करा
 Sadhana|साधना|साधना
 Get your voice ready, morning or any time|अपनी आवाज़ तैयार करें, सुबह या कभी भी|तुमचा आवाज तयार करा, सकाळी किंवा कधीही
 How long|कितनी देर|किती वेळ
-Look around|ऐप देखें|ॲप पाहा
+Explore the app|ऐप देखें|ॲप पाहा
 How long today?|आज कितनी देर?|आज किती वेळ?
 Settle|मन शांत करें|मन शांत करा
 Your tune|आपकी धुन|तुमची धून
@@ -932,7 +932,6 @@ A free account opens the whole app. There is nothing to pay and no password: we 
 Create free account|मुफ़्त खाता बनाएँ|मोफत खाते तयार करा
 Create your free account|अपना मुफ़्त खाता बनाएँ|तुमचे मोफत खाते तयार करा
 Lesson 1 is open to everyone. All other lessons, songs and the warm up open when you sign up.|पाठ 1 सबके लिए खुला है। बाक़ी सभी पाठ, गाने और वॉर्म-अप साइन अप करने पर खुलते हैं।|धडा 1 सर्वांसाठी खुला आहे. बाकी सर्व धडे, गाणी आणि वॉर्म-अप साइन अप केल्यावर उघडतात.
-Sign up free|मुफ़्त साइन अप करें|मोफत साइन अप करा
 Create your account|अपना खाता बनाएँ|तुमचे खाते तयार करा
 Welcome back|फिर से स्वागत है|पुन्हा स्वागत आहे
 Welcome back, {}|फिर से स्वागत है, {1}|पुन्हा स्वागत आहे, {1}
@@ -2050,7 +2049,7 @@ Sadhana, {}|साधना, {1}|साधना, {1}
 Real instruments: harmonium recorded by donyaquick (Freesound 330410, CC BY 3.0); tanpura recorded by sankalp at Dhrupad Sansar, IIT Bombay, and at Tapan Music Center, Barcelona (Freesound 155272 and 153263, CC BY 4.0); tabla by dio_333 (Freesound, CC0, through Sonic Pi). All edited.|असली वाद्य: हारमोनियम की रिकॉर्डिंग donyaquick (Freesound 330410, CC BY 3.0); तानपूरा की रिकॉर्डिंग sankalp, Dhrupad Sansar, IIT Bombay और Tapan Music Center, Barcelona (Freesound 155272 और 153263, CC BY 4.0); तबला dio_333 (Freesound, CC0, Sonic Pi से)। सभी में बदलाव किए गए हैं।|खरी वाद्ये: हार्मोनियमचे रेकॉर्डिंग donyaquick (Freesound 330410, CC BY 3.0); तानपुऱ्याचे रेकॉर्डिंग sankalp, Dhrupad Sansar, IIT Bombay आणि Tapan Music Center, Barcelona (Freesound 155272 आणि 153263, CC BY 4.0); तबला dio_333 (Freesound, CC0, Sonic Pi मधून). सर्वांमध्ये बदल केले आहेत.
 Harmonium, from Sa to high Sa|हारमोनियम, सा से तार सा तक|हार्मोनियम, सा ते तार सा
 M T W T F S S|सो मं बु गु शु श र|सो मं बु गु शु श र
-Look around here first|पहले यहाँ देखें|आधी इथे पाहा
+Explore the app first|पहले ऐप देखें|आधी ॲप पाहा
 Open Sadhana in Safari|साधना को Safari में खोलें|साधना Safari मध्ये उघडा
 Put Sadhana on your iPhone|साधना को अपने iPhone पर लगाएँ|साधना तुमच्या iPhone वर ठेवा
 This app cannot use the microphone or add Sadhana to your phone. Safari can.|यह ऐप माइक इस्तेमाल नहीं कर सकता और साधना को फ़ोन पर नहीं लगा सकता। Safari कर सकता है।|हे ॲप माइक वापरू शकत नाही आणि साधना फोनवर ठेवू शकत नाही. Safari करू शकते.

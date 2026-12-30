@@ -162,7 +162,7 @@ const notices = () => {
   if (a.k === 'ended') L.push({ id: 'ended', t: a.was ? 'Your membership has ended' : 'Your free time is over', d: `${KEEP}.`, b: 'See memberships', go: () => plans() });
   if (say && msg.kind === 'signup' && mayJoin() && !Me.now) L.push({ ...say, b: 'Create account', go: () => signUp() });
   if (say && msg.kind === 'words') L.push({ ...say, b: 'Got it' });
-  if (needJoin()) L.push({ id: 'join', push: 1, t: 'Create your free account', d: 'Lesson 1 is open to everyone. All other lessons, songs and the warm up open when you sign up.', b: 'Sign up free', go: () => signUp() });
+  if (needJoin()) L.push({ id: 'join', push: 1, t: 'Create your free account', d: 'Lesson 1 is open to everyone. All other lessons, songs and the warm up open when you sign up.', b: 'Create account', go: () => signUp() });
   const near = n <= (a.k === 'launch' ? 14 : 3), told = msg?.kind === 'end' && !!a.end;
   if (['trial', 'launch'].includes(a.k) && (near || told)) L.push({ push: told, id: near ? 'trial' + n : 'say' + msg.id, t: `Your free time ends ${inDays(n)}`, d: `${n > 1 ? `On ${longDay(a.end)}. ` : ''}Nothing is charged by itself.`, b: shopOpen() ? 'See memberships' : 'What stays free', go: () => plans() });
   if (a.k === 'leaving' && n <= 7) L.push({ id: 'leaving' + n, t: `Your membership ends ${inDays(n)}`, d: 'You cancelled it. You can still keep it.', b: 'Keep it', go: resume });
@@ -175,7 +175,7 @@ const notices = () => {
   return L.filter((x) => ['problem', 'chat'].includes(x.id) || (x.id === 'join' ? !joinLater : x.id.startsWith('say') ? !Plan.seen[x.id] : Plan.seen[x.id] !== dayKey())); // a sent message that was put away stays away
 };
 const msgSignup = (x) => x.id === 'say' + sent()?.id && sent().kind === 'signup';
-const noticeHtml = (only) => { const x = notices().filter((q) => !only || q.push)[0]; return x ? `<section class="notice" data-id="${x.id}"><span><b>${x.t}</b><small>${x.d}</small></span><div><button data-note="${x.go ? 'go' : 'no'}">${x.b}</button>${['problem', 'chat'].includes(x.id) || !x.go ? '' : '<button class="text" data-note="no">Later</button>'}</div></section>` : ''; };
+const noticeHtml = (only) => { const x = notices().filter((q) => !only || q.push)[0]; return x ? `<section class="notice" data-id="${x.id}"><span><b>${x.t}</b><small>${x.d}</small></span><div><button data-note="${x.go ? 'go' : 'no'}">${x.b}</button>${['problem', 'chat'].includes(x.id) || !x.go ? '' : only && x.id === 'join' ? '<button class="text" id="hl">Explore the app</button>' : '<button class="text" data-note="no">Later</button>'}</div></section>` : ''; };
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-note]'); if (!b) return; e.stopPropagation(); const c = b.closest('.notice'), x = notices().find((q) => q.id === c.dataset.id); if (b.dataset.note === 'no') { Plan.seen[x.id] = dayKey(); if (x.push) { Plan.seen.account = dayKey(); if (x.id === 'join' || msgSignup(x)) joinLater = 1; } savePlan(); if ($('hi').open) c.remove(); home(); } else if (x) { if ($('hi').open) $('hi').close(); x.go(); } }, true);
 const face = () => `<button id="me" class="face" aria-label="Your account${notices().length ? ', something to read' : ''}">${Me.now?.name ? html(Me.now.name[0].toUpperCase()) : icon('face')}${notices().length ? '<i></i>' : ''}</button>`;
 
