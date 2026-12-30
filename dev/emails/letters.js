@@ -68,18 +68,25 @@ const L = {
     ask: { s: 'तुम्हाला एक प्रश्न विचारू का?', p: 'एका ओळीचे उत्तर पुरेसे आहे.', a: ['साधना तुमच्यासोबत आता काही दिवस आहे. आम्ही एक छोटी टीम आहोत, आणि पुढे काय बनवायचे हे तुमच्या उत्तरावरून ठरते.'], q: 'अशी एक गोष्ट कोणती, ज्यामुळे साधनासोबत गाताना तुम्हाला जास्त मजा येईल?', t: null, b: ['न सापडलेले एखादे गाणे, न समजलेली गोष्ट, फार हळू किंवा कठीण धडा: फक्त उत्तर द्या दाबा आणि एक ओळ लिहा, कोणत्याही भाषेत.', 'ही आमच्या पहिल्या टिप्सपैकी शेवटची होती. आमच्यासोबत गायल्याबद्दल धन्यवाद.'] },
   },
 };
+// one personal email to each of the people who had an account before all this (KJ said yes to these words, 2026-12-30): day1 = finished the first day, start = not yet. mail-first.sql queues them once. English only
+const NOTE = {
+  day1: { s: (n, d) => `${n ? n + ', your' : 'Your'} first ${d > 1 ? `${d} days are` : 'day is'} done`, a: (d) => [`You finished your first ${d > 1 ? `${d} days` : 'day'} of singing. Starting is the hardest part, and you’ve done it.`, `Day ${d + 1} is ready when you are. First, a small question: was anything confusing or difficult ${d > 1 ? 'so far' : 'on day 1'}? Just reply, we read every message.`] },
+  start: { s: (n) => (n ? `${n}, shall we find your Sa?` : 'Shall we find your Sa?'), a: () => ['Welcome to Sadhana. Your first lesson takes about ten minutes, and you don’t need any experience.', 'If something stopped you, like the sound, the microphone or not knowing where to begin, just reply and we’ll help.'] },
+};
+export const NOTES = Object.keys(NOTE);
 export const WHATS = ['welcome', 'hum', 'love', 'ear', 'ask'], LANGS = Object.keys(L), SITE = 'https://sadhanaapp.in/';
 const safe = (x) => String(x).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 // a name is typed by the person: one line, short, and nothing that a mail program would turn into a link
-const calls = (n) => { const x = String(n || '').replace(/[\s\p{C}]+/gu, ' ').trim().split(' ')[0]; return x.length > 24 || /[./:@<>\d]/.test(x) ? '' : x; };
+const calls = (n) => { const x = String(n || '').replace(/[\s\p{C}]+/gu, ' ').trim().split(' ')[0]; return x.length > 24 || /[./:@<>\d]/.test(x) ? '' : x.charAt(0).toUpperCase() + x.slice(1); };
 // m: what mail_box in ../about.sql gives for one person. Answers { subject, html, text, stop }
 export const letter = (m) => {
+  const note = NOTE[m.what]; if (note) m = { ...m, lang: 'en' };
   const num = m.what === 'ear' && m.minutes >= 5 && m.days >= 2, place = m.done > 0 && !num ? (W) => [W.place(m.done)] : () => [];
-  const W = L[m.lang] || L.en, X = W[m.what], love = (m.likes || []).filter((k) => W.love.by[k]), k = m.what === 'love' ? (love.length ? love[0] : 'any') : '', Y = k ? { ...X, ...X.by[k] } : X, tip = m.what !== 'welcome';
+  const W = L[m.lang] || L.en, X = note ? { s: (k, n) => note.s(n, m.done), p: '', a: note.a(m.done), b: [], t: null } : W[m.what], love = (m.likes || []).filter((k) => W.love.by[k]), k = m.what === 'love' ? (love.length ? love[0] : 'any') : '', Y = k ? { ...X, ...X.by[k] } : X, tip = !note && m.what !== 'welcome';
   const name = calls(m.name), subject = typeof X.s === 'function' ? X.s(k, name) : X.s, stop = `${SITE}mail/?k=${m.key}&l=${m.lang in L ? m.lang : 'en'}`, far = place(W), early = m.what === 'ear' || m.what === 'ask', songs = love.map((x) => W.songs[x]), liked = songs.length > 1 ? songs.slice(0, -1).join(', ') + W.and + songs.at(-1) : songs[0],
-    first = [...Y.a, ...(num ? [X.num(m)] : early ? far : []), ...(!tip && liked ? [W.loves(liked)] : [])], hello = W.hi(name),
-    end = [...(!tip && far.length ? [`${far[0]} ${W.kept}`] : Y.b), ...(tip && !early && far.length ? [m.what === 'hum' ? `${far[0]} ${W.hum2}` : far[0]] : []), ...(tip || m.yes ? [] : [W.opt])], foot = tip ? W.why : W.once;
-  const text = [hello, ...first, ...(Y.q ? [Y.q] : []), ...(Y.t ? [`${W.try}\n${Y.t.map((x, i) => `${i + 1}. ${x}`).join('\n')}`] : []), ...end, W.answer, `${W.bye}\n${W.us}`, `--\n${foot}\n${tip ? `${W.stop}: ${stop}\n` : ''}${W.privacy}: ${SITE}privacy.html`].join('\n\n') + '\n';
+    first = [...Y.a, ...(num ? [X.num(m)] : early ? far : []), ...(!tip && !note && liked ? [W.loves(liked)] : [])], hello = note ? (name ? `Hi ${name},` : 'Hi,') : W.hi(name),
+    end = note ? [] : [...(!tip && far.length ? [`${far[0]} ${W.kept}`] : Y.b), ...(tip && !early && far.length ? [m.what === 'hum' ? `${far[0]} ${W.hum2}` : far[0]] : []), ...(tip || m.yes ? [] : [W.opt])], foot = tip ? W.why : W.once, answer = note ? [] : [W.answer], bye = note ? ['Team Sadhana'] : [W.bye, W.us];
+  const text = [hello, ...first, ...(Y.q ? [Y.q] : []), ...(Y.t ? [`${W.try}\n${Y.t.map((x, i) => `${i + 1}. ${x}`).join('\n')}`] : []), ...end, ...answer, bye.join('\n'), `--\n${foot}\n${tip ? `${W.stop}: ${stop}\n` : ''}${W.privacy}: ${SITE}privacy.html`].join('\n\n') + '\n';
   const F = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans','Noto Sans Devanagari',Arial,sans-serif;", p = (x) => `<p style="margin:0 0 16px">${safe(x)}</p>`;
   const html = `<!DOCTYPE html><html lang="${m.lang in L ? m.lang : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${safe(subject)}</title></head><body style="margin:0;padding:0;background:#ffeedd">
 <div style="display:none;max-height:0;overflow:hidden">${safe(Y.p)}</div>
@@ -90,7 +97,7 @@ export const letter = (m) => {
 <h1 style="margin:0 0 18px;font-size:25px;line-height:1.3;font-weight:700">${safe(subject)}</h1>
 ${p(hello)}${first.map(p).join('')}
 ${Y.q ? `<p style="margin:4px 0 20px;font-size:20px;line-height:1.45;font-weight:700">${safe(Y.q)}</p>` : ''}${Y.t ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 20px"><tr><td bgcolor="#fff3e6" style="background:#fff3e6;border-radius:16px;padding:18px 18px 8px"><p style="margin:0 0 10px;font-weight:700">${safe(W.try)}</p><table role="presentation" cellpadding="0" cellspacing="0">${Y.t.map((x, i) => `<tr><td valign="top" style="${F}padding:0 12px 10px 0;font-size:17px;line-height:1.5;font-weight:700;color:#a8430a">${i + 1}</td><td valign="top" style="${F}padding:0 0 10px;font-size:17px;line-height:1.5;color:#14204a">${safe(x)}</td></tr>`).join('')}</table></td></tr></table>` : ''}
-${end.map(p).join('')}${p(W.answer)}<p style="margin:0 0 16px">${safe(W.bye)}<br><b>${safe(W.us)}</b></p></td></tr>
+${end.map(p).join('')}${answer.map(p).join('')}<p style="margin:0 0 16px">${bye.length > 1 ? `${safe(bye[0])}<br>` : ''}<b>${safe(bye.at(-1))}</b></p></td></tr>
 <tr><td style="padding:18px 10px 0;font-size:14px;line-height:1.6;color:#3d4871">${safe(foot)}<br>${tip ? `<a href="${safe(stop)}" style="color:#1b4fc4">${safe(W.stop)}</a> &nbsp; ` : ''}<a href="${SITE}privacy.html" style="color:#1b4fc4">${safe(W.privacy)}</a></td></tr>
 </table></td></tr></table></body></html>`;
   return { subject, html, text, stop: tip ? stop : '' };
