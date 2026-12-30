@@ -10,7 +10,7 @@ const CONFIG = {
   plans: { // sample prices. In the shops the real price comes from Google or Apple
     year: { t: 'Yearly', price: '₹999', per: 'a year', every: 'every year', days: 365, note: 'About ₹83 a month' }, month: { t: 'Monthly', price: '₹200', per: 'a month', every: 'every month', days: 30, note: 'Leave any month' },
   },
-  tips: false, // the emails to learners (server/mail) are finished but switched off: KJ skipped them on 2026-12-30. true shows "Singing tips by email" again; then also site/privacy.html, "Emails from us"
+  tips: true, // "Singing tips by email" (server/mail). false hides it; then also change site/privacy.html, "Emails from us"
   accounts: false, // only until the live server has answered once (settings.accounts_on): without it nobody is held up by an ask to sign up that cannot work
   mustJoin: true, // everything after lesson 1 needs a free account. The live server can switch it off for all phones: settings.must_join
   site: 'https://sadhanaapp.in/', // where the Android app is downloaded, and where a newer one is found
