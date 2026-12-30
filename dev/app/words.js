@@ -1044,16 +1044,17 @@ Continue|आगे बढ़ें|पुढे चला
 Sadhana closes for a moment to install it. Then open it again.|इंस्टॉल करने के लिए साधना थोड़ी देर को बंद होगी। फिर उसे दोबारा खोलें।|इन्स्टॉल करण्यासाठी साधना थोडा वेळ बंद होईल. मग ती पुन्हा उघडा.
 That did not work. You can also get it from our website.|यह नहीं हो सका। आप इसे हमारी वेबसाइट से भी ले सकते हैं।|हे झाले नाही. तुम्ही ते आमच्या वेबसाइटवरूनही घेऊ शकता.
 Open the website|वेबसाइट खोलें|वेबसाइट उघडा
-It is installed right here. Your progress stays.|यह यहीं इंस्टॉल होता है। आपकी प्रगति बनी रहेगी।|ते इथेच इन्स्टॉल होते. तुमची प्रगती कायम राहील.
+It takes about a minute, and your progress stays safe.|इसमें लगभग एक मिनट लगता है, और आपकी प्रगति सुरक्षित रहती है।|याला साधारण एक मिनिट लागतो आणि तुमची प्रगती सुरक्षित राहते.
+Update now|अभी अपडेट करें|आता अपडेट करा
 Update|अपडेट करें|अपडेट करा
 Let Sadhana update by itself|साधना को अपने आप अपडेट होने दें|साधनाला आपोआप अपडेट होऊ द्या
 You allow it once. Your progress always stays.|आप एक बार अनुमति देते हैं। आपकी प्रगति हमेशा बनी रहती है।|तुम्ही एकदाच परवानगी देता. तुमची प्रगती नेहमी कायम राहते.
 Allow|अनुमति दें|परवानगी द्या
 Please update Sadhana|कृपया साधना अपडेट करें|कृपया साधना अपडेट करा
 This version no longer works as it should. The update takes about a minute, and your progress stays.|यह संस्करण अब ठीक से काम नहीं करता। अपडेट में लगभग एक मिनट लगता है, और आपकी प्रगति बनी रहती है।|ही आवृत्ती आता नीट चालत नाही. अपडेटला साधारण एक मिनिट लागतो आणि तुमची प्रगती कायम राहते.
-A newer Sadhana is ready|साधना का नया संस्करण तैयार है|साधनाची नवी आवृत्ती तयार आहे
-Download it and open the file. Your progress stays.|डाउनलोड करके फ़ाइल खोलें। आपकी प्रगति बनी रहेगी।|डाउनलोड करून फाइल उघडा. तुमची प्रगती तशीच राहील.
-Get it|डाउनलोड करें|डाउनलोड करा
+Your new Sadhana is here|आपकी नई साधना आ गई है|तुमची नवी साधना आली आहे
+Download it and open the file. Your progress stays safe.|डाउनलोड करके फ़ाइल खोलें। आपकी प्रगति सुरक्षित रहेगी।|डाउनलोड करून फाइल उघडा. तुमची प्रगती सुरक्षित राहील.
+Get the update|नया ऐप डाउनलोड करें|नवे ॲप डाउनलोड करा
 Keep your progress safe|अपनी प्रगति सुरक्षित रखें|तुमची प्रगती सुरक्षित ठेवा
 With a free account it also comes to a new phone.|मुफ़्त खाते से यह नए फ़ोन पर भी आ जाती है।|मोफत खात्याने ती नव्या फोनवरही येते.
 Your account|आपका खाता|तुमचे खाते
