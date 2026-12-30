@@ -2234,4 +2234,32 @@ Save the picture, then post it on Instagram, Facebook or WhatsApp.|तस्व�
 Only this picture is shared, never your voice.|सिर्फ़ यह तस्वीर शेयर होती है, आपकी आवाज़ कभी नहीं।|फक्त हे चित्र शेअर होतं, तुमचा आवाज कधीच नाही.
 Save the picture|तस्वीर सेव करें|चित्र सेव्ह करा
 That did not work. Save the picture and post it yourself.|यह नहीं हो पाया। तस्वीर सेव करके खुद पोस्ट करें।|हे झालं नाही. चित्र सेव्ह करून स्वतः पोस्ट करा.
+What do you love to sing?|आपको क्या गाना पसंद है?|तुम्हाला काय गायला आवडते?
+Film songs|फ़िल्मी गीत|चित्रपट गीते
+Bhajans|भजन|भजने
+Ghazals|ग़ज़लें|गझला
+Classical|शास्त्रीय|शास्त्रीय
+Folk songs|लोकगीत|लोकगीते
+Marathi songs|मराठी गीत|मराठी गाणी
+Your age|आपकी उम्र|तुमचे वय
+{n} to {n}|{1} से {2}|{1} ते {2}
+60 or older|60 या ज़्यादा|60 किंवा जास्त
+You are|आप हैं|तुम्ही आहात
+Woman|महिला|स्त्री
+Man|पुरुष|पुरुष
+Other|अन्य|इतर
+Send me short singing tips by email. At most one or two a week, and I can stop at any time.|मुझे ईमेल पर गाने के छोटे सुझाव भेजें। हफ़्ते में ज़्यादा से ज़्यादा एक या दो, और मैं कभी भी बंद कर सकता/सकती हूँ।|मला ईमेलवर गाण्याच्या छोट्या टिप्स पाठवा. आठवड्यात जास्तीत जास्त एक किंवा दोन, आणि मी कधीही बंद करू शकतो/शकते.
+A little about you|थोड़ा आपके बारे में|थोडे तुमच्याबद्दल
+It helps us choose songs and lessons. You can skip any of it.|इससे हमें गीत और पाठ चुनने में मदद मिलती है। आप इनमें से कुछ भी छोड़ सकते हैं।|यामुळे आम्हाला गाणी आणि धडे निवडायला मदत होते. यातले काहीही तुम्ही सोडू शकता.
+It helps us choose songs and lessons. You can skip this.|इससे हमें गीत और पाठ चुनने में मदद मिलती है। आप इसे छोड़ सकते हैं।|यामुळे आम्हाला गाणी आणि धडे निवडायला मदत होते. तुम्ही हे सोडू शकता.
+Tell us a little about you, so that we can choose songs and lessons. You can skip any of it.|थोड़ा अपने बारे में बताएँ, ताकि हम गीत और पाठ चुन सकें। आप इनमें से कुछ भी छोड़ सकते हैं।|थोडे तुमच्याबद्दल सांगा, म्हणजे आम्ही गाणी आणि धडे निवडू शकू. यातले काहीही तुम्ही सोडू शकता.
+About you|आपके बारे में|तुमच्याबद्दल
+Singing tips by email|ईमेल पर गाने के सुझाव|ईमेलवर गाण्याच्या टिप्स
+Short, and at most one or two a week|छोटे, और हफ़्ते में ज़्यादा से ज़्यादा एक या दो|छोट्या, आणि आठवड्यात जास्तीत जास्त एक किंवा दोन
+Your age group, gender and what you love to sing, if you tell us|आपका आयु वर्ग, लिंग और पसंदीदा गाने, अगर आप बताएँ|तुमचा वयोगट, लिंग आणि आवडती गाणी, तुम्ही सांगितले तर
+To choose songs and lessons, and to write emails that fit you. Not for anyone under 18|गीत और पाठ चुनने के लिए, और आपके हिसाब से ईमेल लिखने के लिए। 18 से कम उम्र वालों के लिए नहीं|गाणी आणि धडे निवडण्यासाठी, आणि तुम्हाला साजेसे ईमेल लिहिण्यासाठी. 18 वर्षांखालील कोणासाठीही नाही
+What you tell us about you|आप अपने बारे में जो बताते हैं|तुम्ही तुमच्याबद्दल जे सांगता
+Your age group, your gender and what you love to sing are kept only if you tap them. We use them to choose songs and lessons and to write emails that fit you. We do not ask anyone under 18. You can change or empty them under Account.|आपका आयु वर्ग, लिंग और पसंदीदा गाने तभी रखे जाते हैं जब आप उन्हें चुनें। हम इनसे गीत और पाठ चुनते हैं और आपके हिसाब से ईमेल लिखते हैं। 18 से कम उम्र वालों से हम नहीं पूछते। आप इन्हें खाते में बदल या हटा सकते हैं।|तुमचा वयोगट, लिंग आणि आवडती गाणी तुम्ही निवडली तरच ठेवली जातात. त्यावरून आम्ही गाणी आणि धडे निवडतो आणि तुम्हाला साजेसे ईमेल लिहितो. 18 वर्षांखालील कोणालाही आम्ही विचारत नाही. तुम्ही हे खात्यात बदलू किंवा काढू शकता.
+Emails|ईमेल|ईमेल
+A new account gets one welcome email. Singing tips come only if you turn them on, and each one has a link to stop them.|नए खाते को एक स्वागत ईमेल मिलता है। गाने के सुझाव तभी आते हैं जब आप उन्हें चालू करें, और हर एक में उन्हें बंद करने का लिंक होता है।|नवीन खात्याला एक स्वागत ईमेल मिळतो. गाण्याच्या टिप्स तुम्ही चालू केल्या तरच येतात, आणि प्रत्येकीत त्या बंद करण्याची लिंक असते.
 `;

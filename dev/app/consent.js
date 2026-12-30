@@ -12,7 +12,7 @@ const keepConsent = (x) => {
   Object.assign(Agree, { id: Agree.id || newId(), v: WORDING, lang: LANG }, x, { at: Math.max(Date.now(), Agree.at + 1), sent: 0 }); if (Agree.child) Agree.count = false;
   store('sadhana-consent', Agree); sendConsent(); if (mayCount()) sendUse(); else forgetUse().catch(() => {});
 };
-const KEPT = [['Your name and email', 'So that you can sign in, also on a new phone'], ['Your lessons and singing measurements', 'So that your progress is saved'], ['Your country, and your city if you type it', 'To see where our learners are. Not for anyone under 18']];
+const KEPT = [['Your name and email', 'So that you can sign in, also on a new phone'], ['Your lessons and singing measurements', 'So that your progress is saved'], ['Your country, and your city if you type it', 'To see where our learners are. Not for anyone under 18'], ['Your age group, gender and what you love to sing, if you tell us', 'To choose songs and lessons, and to write emails that fit you. Not for anyone under 18']];
 const askConsent = (then) => {
   let child = Agree.at ? Agree.child : null, done = false; const d = $('sheet');
   const draw = (focus) => {

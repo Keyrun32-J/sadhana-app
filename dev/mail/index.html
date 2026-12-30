@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<script>{ let m; try { m = localStorage.getItem('sadhana-mode'); } catch (e) {} document.documentElement.dataset.mode = m === 'light' || m === 'dark' ? m : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; }</script>
+<title>Sadhana: singing tips by email</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="stylesheet" href="../site.css">
+<style>#go{margin-top:20px;border:0;min-height:52px;padding:0 26px;border-radius:26px;background:#1b4fc4;color:#fff;font-family:inherit;font-weight:600;font-size:17px;cursor:pointer}#go:disabled{opacity:.6}#go:focus-visible{outline:3px solid #ffc27a;outline-offset:3px}#say{font-size:18px;line-height:1.6;margin-top:14px}</style>
+</head>
+<body>
+<header class="g"><a class="mark" href="../"><img src="../symbol.svg" alt="" width="34" height="34">Sadhana</a></header>
+<main class="doc" style="min-height:60vh"><h1 id="t">Singing tips by email</h1><p id="say" role="status"></p><button id="go" hidden></button><noscript><p>Please turn on JavaScript, or write to <a href="mailto:support@sadhanaapp.in">support@sadhanaapp.in</a> and we stop the emails for you.</p></noscript></main>
+<script>
+// The stop link in the tips (app/server/mail/letters.js). Nothing happens before the tap, because mail programs open links by themselves to check them.
+// ?k = the key of this person, only good for this. ?k=demo tries the page without a server
+{ const Q = new URLSearchParams(location.search), k = Q.get('k') || '', $ = (i) => document.getElementById(i), W = {
+  en: ['Singing tips by email', 'Tap the button and we stop the tips. Your account and your progress stay as they are.', 'Stop the tips', 'Done. You get no more tips from us. Emails with a sign-in code still come when you ask for one.', 'Turn them on again', 'The tips are on again. Nice to have you.', 'That did not work. Please try again, or write to support@sadhanaapp.in.', 'This link is not complete. Please open it from the email, or write to support@sadhanaapp.in.'],
+  hi: ['ईमेल पर गाने के सुझाव', 'बटन दबाएँ और हम सुझाव भेजना बंद कर देंगे। आपका खाता और आपकी प्रगति वैसे ही रहेंगे।', 'सुझाव बंद करें', 'हो गया। अब हमारी ओर से सुझाव नहीं आएँगे। साइन इन का कोड माँगने पर वह ईमेल आता रहेगा।', 'फिर से चालू करें', 'सुझाव फिर से चालू हैं। अच्छा लगा।', 'यह नहीं हो पाया। फिर से कोशिश करें, या support@sadhanaapp.in पर लिखें।', 'यह लिंक अधूरा है। इसे ईमेल से खोलें, या support@sadhanaapp.in पर लिखें।'],
+  mr: ['ईमेलवर गाण्याच्या टिप्स', 'बटण दाबा आणि आम्ही टिप्स पाठवणे बंद करू. तुमचे खाते आणि प्रगती तशीच राहील.', 'टिप्स बंद करा', 'झाले. आता आमच्याकडून टिप्स येणार नाहीत. साइन इन कोड मागितल्यावर तो ईमेल येत राहील.', 'पुन्हा चालू करा', 'टिप्स पुन्हा चालू आहेत. छान वाटले.', 'हे झाले नाही. पुन्हा प्रयत्न करा, किंवा support@sadhanaapp.in वर लिहा.', 'ही लिंक अपूर्ण आहे. ती ईमेलमधून उघडा, किंवा support@sadhanaapp.in वर लिहा.'] }, l = W[Q.get('l')] ? Q.get('l') : 'en', T = W[l], b = $('go');
+  document.documentElement.lang = l; document.title = 'Sadhana: ' + T[0]; $('t').textContent = T[0]; let on = false; // what the next tap asks for
+  if (k !== 'demo' && !/^[0-9a-f-]{36}$/i.test(k)) $('say').textContent = T[7]; else { $('say').textContent = T[1]; b.textContent = T[2]; b.hidden = false; }
+  b.onclick = async () => { b.disabled = true; try {
+    if (k !== 'demo') { const r = await fetch('https://tcgehsdhuhgomshfefrs.supabase.co/rest/v1/rpc/mail_stop', { method: 'POST', headers: { apikey: 'sb_publishable_NDvlEfMYOzlWI5BQB5slJg_86ctQaVw', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_key: k, p_on: on }) }); if (!r.ok || await r.json() !== on) throw 0; }
+    $('say').textContent = T[on ? 5 : 3]; on = !on; b.textContent = T[on ? 4 : 2]; } catch (e) { $('say').textContent = T[6]; } b.disabled = false; };
+}
+</script>
+</body>
+</html>
