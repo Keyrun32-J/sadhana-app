@@ -1086,6 +1086,46 @@ Every day at {n}, unless you have sung|हर दिन {1} बजे, अगर
 Off|बंद|बंद
 On|चालू|चालू
 Help us improve|हमें बेहतर बनाने में मदद करें|सुधारणेसाठी मदत करा
+Your data, your choice|आपका डेटा, आपका फ़ैसला|तुमचा डेटा, तुमचा निर्णय
+Before you sing, see what Sadhana keeps and why. Your voice is measured on your phone and never sent to us.|गाने से पहले देखिए कि साधना क्या रखता है और क्यों। आपकी आवाज़ आपके फ़ोन पर ही मापी जाती है, हमें कभी नहीं भेजी जाती।|गाण्याआधी पाहा, साधना काय ठेवते आणि का. तुमचा आवाज तुमच्या फोनवरच मोजला जातो, आम्हाला कधीच पाठवला जात नाही.
+How old are you?|आपकी उम्र क्या है?|तुमचे वय किती आहे?
+18 or older|18 या उससे ज़्यादा|18 किंवा जास्त
+Under 18|18 से कम|18 पेक्षा कमी
+If you create an account, we keep|अगर आप खाता बनाते हैं, तो हम रखते हैं|तुम्ही खाते उघडल्यास आम्ही ठेवतो
+Your name and email|आपका नाम और ईमेल|तुमचे नाव आणि ईमेल
+So that you can sign in, also on a new phone|ताकि आप नए फ़ोन पर भी साइन इन कर सकें|म्हणजे नवीन फोनवरही साइन इन करता येईल
+Your lessons and singing measurements|आपके पाठ और गायन के माप|तुमचे धडे आणि गायनाची मोजमापे
+So that your progress is saved|ताकि आपकी प्रगति सुरक्षित रहे|म्हणजे तुमची प्रगती जपली जाईल
+May we count your practice?|क्या हम आपका रियाज़ गिन सकते हैं?|आम्ही तुमचा रियाज मोजू का?
+Minutes and lessons, to make Sadhana better. You can change this at any time under your account.|मिनट और पाठ, ताकि साधना बेहतर बने। इसे आप अपने खाते में कभी भी बदल सकते हैं।|मिनिटे आणि धडे, साधना अधिक चांगली करण्यासाठी. हे तुम्ही तुमच्या खात्यात कधीही बदलू शकता.
+Minutes and lessons, to make Sadhana better|मिनट और पाठ, ताकि साधना बेहतर बने|मिनिटे आणि धडे, साधना अधिक चांगली करण्यासाठी
+Yes, count it|हाँ, गिनिए|हो, मोजा
+No, do not count it|नहीं, मत गिनिए|नाही, मोजू नका
+Decide later|बाद में तय करें|नंतर ठरवू
+A parent or guardian has to decide this. Please give them the phone. For a child we do not count practice.|यह फ़ैसला माता-पिता या अभिभावक को करना है। कृपया फ़ोन उन्हें दीजिए। बच्चों के लिए हम रियाज़ नहीं गिनते।|हा निर्णय पालकांनी घ्यायचा आहे. कृपया फोन त्यांना द्या. मुलांसाठी आम्ही रियाज मोजत नाही.
+I am the parent or guardian, I am 18 or older, and I agree that my child uses Sadhana as described here.|मैं माता-पिता या अभिभावक हूँ, मेरी उम्र 18 या उससे ज़्यादा है, और मैं सहमत हूँ कि मेरा बच्चा यहाँ बताए अनुसार साधना इस्तेमाल करे।|मी पालक आहे, माझे वय 18 किंवा जास्त आहे, आणि येथे सांगितल्याप्रमाणे माझ्या मुलाने साधना वापरण्यास मी सहमत आहे.
+Agree and go on|सहमत, आगे बढ़ें|सहमत, पुढे चला
+Your rights|आपके अधिकार|तुमचे हक्क
+You can see, correct or delete your data, and take back what you agreed to, under your account. If our answer does not help you, you can complain to the Data Protection Board of India.|आप अपने खाते में जाकर अपना डेटा देख, सुधार या मिटा सकते हैं और अपनी सहमति वापस ले सकते हैं। अगर हमारे जवाब से मदद न मिले, तो आप भारतीय डेटा संरक्षण बोर्ड में शिकायत कर सकते हैं।|तुमच्या खात्यात तुम्ही तुमचा डेटा पाहू, दुरुस्त करू किंवा पुसू शकता आणि संमती मागे घेऊ शकता. आमच्या उत्तराने मदत झाली नाही, तर तुम्ही भारतीय डेटा संरक्षण मंडळाकडे तक्रार करू शकता.
+Please choose your age first.|पहले अपनी उम्र चुनिए।|आधी तुमचे वय निवडा.
+A parent or guardian has to tick this.|यहाँ माता-पिता या अभिभावक को निशान लगाना है।|येथे पालकांनी खूण करायची आहे.
+I am the parent or guardian. I agree that Sadhana keeps the name, email, and my child’s lessons and singing measurements, to run the account and save progress.|मैं माता-पिता या अभिभावक हूँ। मैं सहमत हूँ कि साधना खाता चलाने और प्रगति सहेजने के लिए नाम, ईमेल और मेरे बच्चे के पाठ और गायन के माप रखे।|मी पालक आहे. खाते चालवण्यासाठी आणि प्रगती जपण्यासाठी साधनाने नाव, ईमेल आणि माझ्या मुलाचे धडे व गायनाची मोजमापे ठेवण्यास मी सहमत आहे.
+I agree that Sadhana keeps my name, email, country, lessons and singing measurements, to run my account and save my progress.|मैं सहमत हूँ कि साधना मेरा खाता चलाने और प्रगति सहेजने के लिए मेरा नाम, ईमेल, देश, पाठ और गायन के माप रखे।|माझे खाते चालवण्यासाठी आणि प्रगती जपण्यासाठी साधनाने माझे नाव, ईमेल, देश, धडे आणि गायनाची मोजमापे ठेवण्यास मी सहमत आहे.
+Your country, and your city if you type it|आपका देश, और आपका शहर अगर आप लिखें|तुमचा देश, आणि तुम्ही लिहिले तर तुमचे शहर
+To see where our learners are. Not for anyone under 18|यह देखने के लिए कि हमारे सीखने वाले कहाँ हैं। 18 से कम उम्र वालों के लिए नहीं|आमचे शिकणारे कुठे आहेत हे पाहण्यासाठी. 18 वर्षांखालील कोणासाठीही नाही
+Which city are you from?|आप किस शहर से हैं?|तुम्ही कोणत्या शहरातले आहात?
+You can leave this empty. It shows us where our learners are.|आप इसे खाली छोड़ सकते हैं। इससे हमें पता चलता है कि हमारे सीखने वाले कहाँ हैं।|तुम्ही हे रिकामे ठेवू शकता. यातून आम्हाला कळते की आमचे शिकणारे कुठे आहेत.
+It shows us where our learners are. You can skip this.|इससे हमें पता चलता है कि हमारे सीखने वाले कहाँ हैं। आप इसे छोड़ सकते हैं।|यातून आम्हाला कळते की आमचे शिकणारे कुठे आहेत. तुम्ही हे सोडू शकता.
+Your city|आपका शहर|तुमचे शहर
+Not given|नहीं बताया|सांगितलेले नाही
+Tell us|बताएँ|सांगा
+Where you are|आप कहाँ हैं|तुम्ही कुठे आहात
+With an account we keep the country you use the app from, and your city if you type it. We do not use GPS, and we do not keep this for anyone under 18. You can change or empty your city under Account.|खाता होने पर हम वह देश रखते हैं जहाँ से आप ऐप चलाते हैं, और आपका शहर अगर आप लिखें। हम GPS का उपयोग नहीं करते, और 18 से कम उम्र वालों के लिए यह नहीं रखते। आप अपना शहर खाते में बदल या हटा सकते हैं।|खाते असल्यास तुम्ही ज्या देशातून अ‍ॅप वापरता तो देश आम्ही ठेवतो, आणि तुम्ही लिहिले तर तुमचे शहर. आम्ही GPS वापरत नाही, आणि 18 वर्षांखालील कोणासाठीही हे ठेवत नाही. तुम्ही तुमचे शहर खात्यात बदलू किंवा काढू शकता.
+Please tick the box to agree. We cannot make an account without it.|सहमति के लिए निशान लगाइए। इसके बिना खाता नहीं बन सकता।|संमतीसाठी खूण करा. त्याशिवाय खाते उघडता येत नाही.
+My data and consent|मेरा डेटा और सहमति|माझा डेटा आणि संमती
+For a child we do not count practice.|बच्चों के लिए हम रियाज़ नहीं गिनते।|मुलांसाठी आम्ही रियाज मोजत नाही.
+See what I agreed to|देखें मैंने किस पर सहमति दी|मी कशाला संमती दिली ते पाहा
+. Here is the|। यह रही|. हे पाहा:
 Count my practice|मेरा रियाज़ गिनें|माझा रियाज मोजा
 Minutes and lessons only. No name, no voice|सिर्फ़ मिनट और पाठ। न नाम, न आवाज़|फक्त मिनिटे आणि धडे. नाव नाही, आवाज नाही
 Count my practice, without my name|मेरा रियाज़ बिना नाम के गिनें|माझा रियाज नावाशिवाय मोजा
@@ -1114,7 +1154,7 @@ You can still keep it.|आप इसे अब भी रख सकते है
 See what stays free.|देखें क्या मुफ़्त रहेगा।|काय मोफत राहील ते पाहा.
 The microphone is used only while you practise or use the tuner. The sound is measured on your phone and then forgotten. It is never sent anywhere. A recording is made only when you tap Record, stays on your phone, and you can delete it.|माइक सिर्फ़ रियाज़ या ट्यूनर के समय इस्तेमाल होता है। आवाज़ आपके फ़ोन पर मापी जाती है और फिर भुला दी जाती है। वह कहीं नहीं भेजी जाती। रिकॉर्डिंग तभी होती है जब आप "रिकॉर्ड करें" दबाएँ; वह आपके फ़ोन में रहती है और आप उसे हटा सकते हैं।|माइक फक्त रियाज करताना किंवा ट्यूनर वापरताना चालू असतो. आवाज तुमच्या फोनवरच मोजला जातो आणि मग विसरला जातो. तो कुठेही पाठवला जात नाही. तुम्ही "रेकॉर्ड करा" दाबल्यावरच रेकॉर्डिंग होते; ते तुमच्या फोनमध्ये राहते आणि तुम्ही ते काढून टाकू शकता.
 What we keep|हम क्या रखते हैं|आम्ही काय ठेवतो
-Without an account, your lessons and measurements stay on your phone. To see how Sadhana is used, the app sends us the minutes you sang that day, how many days of the course you have finished, whether it is the Android or web app, and a random number for this phone, not your name. You can turn this off under Account, Count my practice. With an account we keep your email, your name if you give it, your lessons, and the measurements of your singing, such as how many notes were in tune, so that they come back on a new phone and we can see how Sadhana is used.|खाते के बिना आपके पाठ और माप आपके फ़ोन में रहते हैं। साधना का उपयोग समझने के लिए ऐप हमें उस दिन गाए मिनट, कोर्स के पूरे हुए दिन, ऐप Android है या वेब, और इस फ़ोन की एक मनमानी संख्या भेजता है, आपका नाम नहीं। इसे "आपका खाता" में "मेरा रियाज़ गिनें" से बंद कर सकते हैं। खाता हो तो हम आपका ईमेल, दिया हो तो नाम, आपके पाठ और गायन के माप रखते हैं, जैसे कितने सुर सही थे, ताकि वे नए फ़ोन पर लौट आएँ और हम देख सकें कि साधना का उपयोग कैसे होता है।|खात्याशिवाय तुमचे धडे आणि मोजमापे तुमच्या फोनमध्येच राहतात. साधनाचा वापर समजण्यासाठी ॲप आम्हाला त्या दिवशी गायलेली मिनिटे, कोर्सचे पूर्ण झालेले दिवस, ॲप Android आहे की वेब, आणि या फोनचा एक कोणताही क्रमांक पाठवते, तुमचे नाव नाही. "तुमचे खाते" मधील "माझा रियाज मोजा" इथून हे बंद करता येते. खाते असल्यास आम्ही तुमचा ईमेल, दिले असल्यास नाव, तुमचे धडे आणि गाण्याची मोजमापे ठेवतो, जसे किती स्वर सुरात होते, म्हणजे ती नव्या फोनवर परत येतात आणि साधनाचा वापर कसा होतो ते आम्हाला दिसते.
+Without an account, your lessons and measurements stay on your phone. Only if you say yes to counting, the app sends us the minutes you sang that day, how many days of the course you have finished, whether it is the Android or web app, and a random number for this phone, not your name. You can turn this off under Account, Count my practice. We also keep what you agreed to, with the date and language, as proof. With an account we keep your email, your name if you give it, your lessons, and the measurements of your singing, such as how many notes were in tune, so that they come back on a new phone. We look at how you use Sadhana only if you said yes to counting.|खाते के बिना आपके पाठ और माप आपके फ़ोन में रहते हैं। ऐप हमें सिर्फ़ तभी, जब आप गिनती के लिए हाँ कहें, उस दिन गाए मिनट, कोर्स के पूरे हुए दिन, ऐप Android है या वेब, और इस फ़ोन की एक मनमानी संख्या भेजता है, आपका नाम नहीं। इसे "आपका खाता" में "मेरा रियाज़ गिनें" से बंद कर सकते हैं। आपने किस बात पर सहमति दी, यह भी हम तारीख़ और भाषा के साथ सबूत के रूप में रखते हैं। खाता हो तो हम आपका ईमेल, दिया हो तो नाम, आपके पाठ और गायन के माप रखते हैं, जैसे कितने सुर सही थे, ताकि वे नए फ़ोन पर लौट आएँ। आप साधना का उपयोग कैसे करते हैं, यह हम तभी देखते हैं जब आपने गिनती के लिए हाँ कहा हो।|खात्याशिवाय तुमचे धडे आणि मोजमापे तुमच्या फोनमध्येच राहतात. तुम्ही मोजणीला हो म्हटले तरच ॲप आम्हाला त्या दिवशी गायलेली मिनिटे, कोर्सचे पूर्ण झालेले दिवस, ॲप Android आहे की वेब, आणि या फोनचा एक कोणताही क्रमांक पाठवते, तुमचे नाव नाही. "तुमचे खाते" मधील "माझा रियाज मोजा" इथून हे बंद करता येते. तुम्ही कशाला संमती दिली, हेही आम्ही तारीख आणि भाषेसह पुरावा म्हणून ठेवतो. खाते असल्यास आम्ही तुमचा ईमेल, दिले असल्यास नाव, तुमचे धडे आणि गाण्याची मोजमापे ठेवतो, जसे किती स्वर सुरात होते, म्हणजे ती नव्या फोनवर परत येतात. तुम्ही साधना कशी वापरता, हे तुम्ही मोजणीला हो म्हटले असेल तरच आम्ही पाहतो.
 Writing to us|हमें लिखना|आम्हाला लिहिणे
 When you use Contact us, we keep your messages, and your name and email if you give them, to answer you. Delete this chat, under the messages, removes them from our server.|जब आप "हमसे संपर्क करें" से लिखते हैं, तो जवाब देने के लिए हम आपके संदेश, और दिए हों तो नाम व ईमेल रखते हैं। संदेशों के नीचे "यह चैट हटाएँ" उन्हें हमारे सर्वर से हटा देता है।|तुम्ही "आमच्याशी संपर्क साधा" मधून लिहिता तेव्हा उत्तर देण्यासाठी आम्ही तुमचे संदेश, आणि दिले असल्यास नाव व ईमेल ठेवतो. संदेशांखालील "हे चॅट काढून टाका" ते आमच्या सर्व्हरवरून काढून टाकते.
 What we do not do|हम क्या नहीं करते|आम्ही काय करत नाही
@@ -2028,7 +2068,6 @@ Open in browser|Open in browser|Open in browser
 Open in Safari|Open in Safari|Open in Safari
 Or copy the address and paste it in Safari|या पता कॉपी करके Safari में चिपकाएँ|किंवा पत्ता कॉपी करून Safari मध्ये पेस्ट करा
 If you see the share sign there, tap that|वहाँ शेयर का निशान दिखे, तो उसे दबाएँ|तिथे शेअरचे चिन्ह दिसले, तर ते दाबा
-Share|Share|Share
 , the square with an arrow|, तीर वाला चौकोर निशान|, बाण असलेला चौकोन
 Scroll down and tap|नीचे जाकर यह दबाएँ:|खाली जाऊन हे दाबा:
 Add to Home Screen|Add to Home Screen|Add to Home Screen
@@ -2096,4 +2135,141 @@ Go on without|बिना आवाज़ आगे बढ़ें|आवा�
 No sound?|आवाज़ नहीं आ रही?|आवाज येत नाही?
 The app can try other ways|ऐप दूसरे रास्ते आज़मा सकता है|ॲप दुसरे मार्ग वापरून पाहू शकतं
 Check|जाँचें|तपासा
+You just sang your first lesson.|आपने अभी अपना पहला पाठ गाया।|तुम्ही आत्ताच तुमचा पहिला धडा गायलात.
+You just sang another lesson.|आपने अभी एक और पाठ गाया।|तुम्ही आत्ताच आणखी एक धडा गायलात.
+Keep your progress and open the whole course. It is free for now.|अपनी प्रगति सुरक्षित रखें और पूरा कोर्स खोलें। यह अभी मुफ़्त है।|तुमची प्रगती सुरक्षित ठेवा आणि पूर्ण कोर्स उघडा. तो सध्या मोफत आहे.
+Save my progress|मेरी प्रगति सुरक्षित रखें|माझी प्रगती सुरक्षित ठेवा
+100 today. Can you do it again tomorrow?|आज 100। क्या कल फिर कर सकते हैं?|आज 100. उद्या पुन्हा जमेल का?
+{n} today. Can you beat it tomorrow?|आज {1}। क्या कल इससे आगे जा सकते हैं?|आज {1}. उद्या यापुढे जाता येईल का?
+Create a free account so that your scores stay safe, even on a new phone.|मुफ़्त खाता बनाएँ, ताकि आपके अंक सुरक्षित रहें, नए फ़ोन पर भी।|मोफत खाते तयार करा, म्हणजे तुमचे गुण सुरक्षित राहतील, नव्या फोनवरही.
+Keep my scores|मेरे अंक सुरक्षित रखें|माझे गुण सुरक्षित ठेवा
+Good to hear you again.|आपको फिर सुनकर अच्छा लगा।|तुम्हाला पुन्हा ऐकून छान वाटले.
+The whole course is waiting for you, free for now. You only need your email.|पूरा कोर्स आपका इंतज़ार कर रहा है, अभी मुफ़्त। सिर्फ़ आपका ईमेल चाहिए।|पूर्ण कोर्स तुमची वाट पाहत आहे, सध्या मोफत. फक्त तुमचा ईमेल हवा.
+What do you love to sing?|आपको क्या गाना पसंद है?|तुम्हाला काय गायला आवडते?
+Film songs|फ़िल्मी गीत|चित्रपट गीते
+Bhajans|भजन|भजने
+Ghazals|ग़ज़लें|गझला
+Classical|शास्त्रीय|शास्त्रीय
+Folk songs|लोकगीत|लोकगीते
+Marathi songs|मराठी गीत|मराठी गाणी
+Your age|आपकी उम्र|तुमचे वय
+{n} to {n}|{1} से {2}|{1} ते {2}
+60 or older|60 या ज़्यादा|60 किंवा जास्त
+You are|आप हैं|तुम्ही आहात
+Woman|महिला|स्त्री
+Man|पुरुष|पुरुष
+Other|अन्य|इतर
+Send me short singing tips by email. At most one a week, and I can stop at any time.|मुझे ईमेल पर गाने के छोटे सुझाव भेजें। हफ़्ते में ज़्यादा से ज़्यादा एक, और मैं कभी भी बंद कर सकता/सकती हूँ।|मला ईमेलवर गाण्याच्या छोट्या टिप्स पाठवा. आठवड्यात जास्तीत जास्त एक, आणि मी कधीही बंद करू शकतो/शकते.
+A little about you|थोड़ा आपके बारे में|थोडे तुमच्याबद्दल
+It helps us choose songs and lessons. You can skip any of it.|इससे हमें गीत और पाठ चुनने में मदद मिलती है। आप इनमें से कुछ भी छोड़ सकते हैं।|यामुळे आम्हाला गाणी आणि धडे निवडायला मदत होते. यातले काहीही तुम्ही सोडू शकता.
+It helps us choose songs and lessons. You can skip this.|इससे हमें गीत और पाठ चुनने में मदद मिलती है। आप इसे छोड़ सकते हैं।|यामुळे आम्हाला गाणी आणि धडे निवडायला मदत होते. तुम्ही हे सोडू शकता.
+Tell us a little about you, so that we can choose songs and lessons. You can skip any of it.|थोड़ा अपने बारे में बताएँ, ताकि हम गीत और पाठ चुन सकें। आप इनमें से कुछ भी छोड़ सकते हैं।|थोडे तुमच्याबद्दल सांगा, म्हणजे आम्ही गाणी आणि धडे निवडू शकू. यातले काहीही तुम्ही सोडू शकता.
+About you|आपके बारे में|तुमच्याबद्दल
+Singing tips by email|ईमेल पर गाने के सुझाव|ईमेलवर गाण्याच्या टिप्स
+Short, and at most one a week|छोटे, और हफ़्ते में ज़्यादा से ज़्यादा एक|छोट्या, आणि आठवड्यात जास्तीत जास्त एक
+Your age group, gender and what you love to sing, if you tell us|आपका आयु वर्ग, लिंग और पसंदीदा गाने, अगर आप बताएँ|तुमचा वयोगट, लिंग आणि आवडती गाणी, तुम्ही सांगितले तर
+To choose songs and lessons, and to write emails that fit you. Not for anyone under 18|गीत और पाठ चुनने के लिए, और आपके हिसाब से ईमेल लिखने के लिए। 18 से कम उम्र वालों के लिए नहीं|गाणी आणि धडे निवडण्यासाठी, आणि तुम्हाला साजेसे ईमेल लिहिण्यासाठी. 18 वर्षांखालील कोणासाठीही नाही
+What you tell us about you|आप अपने बारे में जो बताते हैं|तुम्ही तुमच्याबद्दल जे सांगता
+Your age group, your gender and what you love to sing are kept only if you tap them. We use them to choose songs and lessons and to write emails that fit you. We do not ask anyone under 18. You can change or empty them under Account.|आपका आयु वर्ग, लिंग और पसंदीदा गाने तभी रखे जाते हैं जब आप उन्हें चुनें। हम इनसे गीत और पाठ चुनते हैं और आपके हिसाब से ईमेल लिखते हैं। 18 से कम उम्र वालों से हम नहीं पूछते। आप इन्हें खाते में बदल या हटा सकते हैं।|तुमचा वयोगट, लिंग आणि आवडती गाणी तुम्ही निवडली तरच ठेवली जातात. त्यावरून आम्ही गाणी आणि धडे निवडतो आणि तुम्हाला साजेसे ईमेल लिहितो. 18 वर्षांखालील कोणालाही आम्ही विचारत नाही. तुम्ही हे खात्यात बदलू किंवा काढू शकता.
+Emails|ईमेल|ईमेल
+A new account gets one welcome email. Singing tips come only if you turn them on, and each one has a link to stop them.|नए खाते को एक स्वागत ईमेल मिलता है। गाने के सुझाव तभी आते हैं जब आप उन्हें चालू करें, और हर एक में उन्हें बंद करने का लिंक होता है।|नवीन खात्याला एक स्वागत ईमेल मिळतो. गाण्याच्या टिप्स तुम्ही चालू केल्या तरच येतात, आणि प्रत्येकीत त्या बंद करण्याची लिंक असते.
+Sur of the day|आज का सुर|आजचा सूर
+Your achievements|आपकी उपलब्धियाँ|तुमची कामगिरी
+Long, calm Sa|लंबा, शांत सा|लांब, शांत सा
+Three steps up|तीन सीढ़ियाँ ऊपर|तीन पायऱ्या वर
+Up and home again|ऊपर जाकर घर वापस|वर जाऊन पुन्हा घरी
+The jump to Pa|प तक छलांग|प पर्यंत उडी
+Down the stairs|सीढ़ियों से नीचे|पायऱ्यांवरून खाली
+A little wave|एक छोटी लहर|एक छोटी लाट
+Stand on Ma|म पर टिकें|म वर उभे राहा
+Round the hill|पहाड़ी का चक्कर|टेकडीला वळसा
+Big steps|बड़े कदम|मोठी पावलं
+Reach for high Sa|ऊँचे सा तक|वरच्या सा पर्यंत
+Just below home|घर के ठीक नीचे|घराच्या जरा खाली
+The way home|घर का रास्ता|घरची वाट
+A look over Pa|प के पार एक नज़र|प च्या पलीकडे एक नजर
+Touch Dha|ध को छुएँ|ध ला स्पर्श
+Soft landing|हल्के से उतरें|हळुवार उतरण
+The last steps up|ऊपर की आखिरी सीढ़ियाँ|वरच्या शेवटच्या पायऱ्या
+Down from the top|ऊपर से नीचे|वरून खाली
+The swing|झूला|झोका
+Slow and low|धीमे और नीचे|सावकाश आणि खाली
+Today {n}. 1 try left|आज {1}। 1 कोशिश बाकी|आज {1}. 1 प्रयत्न बाकी
+Today {n}. {n} tries left|आज {1}। {2} कोशिशें बाकी|आज {1}. {2} प्रयत्न बाकी
+Today {n}. A new one comes tomorrow|आज {1}। कल नया सुर आएगा|आज {1}. उद्या नवा सूर येईल
+The app listens and gives you a score. Your voice stays on this phone.|ऐप सुनता है और अंक देता है। आपकी आवाज़ इसी फ़ोन पर रहती है।|ॲप ऐकतं आणि गुण देतं. तुमचा आवाज याच फोनवर राहतो.
+Listen once. Then sing it back.|एक बार सुनें। फिर वही गाएँ।|एकदा ऐका. मग तेच गा.
+On aa, or with the names. Hold the last note.|आ पर, या स्वरों के नाम लेकर। आखिरी स्वर थामे रखें।|आ वर, किंवा स्वरांची नावं घेऊन. शेवटचा स्वर धरून ठेवा.
+On aa. Hold it to the end.|आ पर। अंत तक थामे रखें।|आ वर. शेवटपर्यंत धरून ठेवा.
+That did not cost a try. Come closer, or sing a little louder.|यह कोशिश गिनी नहीं गई। थोड़ा पास आएँ या थोड़ा ज़ोर से गाएँ।|हा प्रयत्न मोजला नाही. थोडे जवळ या किंवा थोडे मोठ्याने गा.
+Pure sur|सच्चा सुर|खरा सूर
+Getting close|करीब आ रहे हैं|जवळ येत आहे
+A good start|अच्छी शुरुआत|चांगली सुरुवात
+Listen, and try once more|सुनें, और एक बार फिर कोशिश करें|ऐका, आणि पुन्हा एकदा प्रयत्न करा
+Your best score so far.|अब तक का आपका सबसे अच्छा अंक।|आतापर्यंतचे तुमचे सर्वोत्तम गुण.
+{n} more than your last best today.|आज के पिछले सबसे अच्छे अंक से {1} ज़्यादा।|आजच्या आधीच्या सर्वोत्तम गुणांपेक्षा {1} जास्त.
+{n} more than yesterday.|कल से {1} ज़्यादा।|कालपेक्षा {1} जास्त.
+Your first score. Tomorrow you can beat it.|आपका पहला अंक। कल इसे पार कर सकते हैं।|तुमचे पहिले गुण. उद्या यापुढे जाऊ शकता.
+Yesterday it was {n}.|कल {1} था।|काल {1} होते.
+Your best is {n}.|आपका सबसे अच्छा अंक {1} है।|तुमचे सर्वोत्तम गुण {1} आहेत.
+{n} of 100|100 में से {1}|100 पैकी {1}
+of 100|100 में से|100 पैकी
+Your last seven days|आपके पिछले सात दिन|तुमचे गेले सात दिवस
+{n} days in a row|लगातार {1} दिन|सलग {1} दिवस
+Tomorrow:|कल:|उद्या:
+Sur of the day:|आज का सुर:|आजचा सूर:
+One more try|एक और कोशिश|आणखी एक प्रयत्न
+Try again, {n} left|फिर कोशिश करें, {1} बाकी|पुन्हा प्रयत्न करा, {1} बाकी
+Share|शेयर करें|शेअर करा
+New achievement|नई उपलब्धि|नवी कामगिरी
+Your first lesson brings the first one|पहले पाठ से पहली उपलब्धि मिलती है|पहिल्या धड्याने पहिली कामगिरी मिळते
+{n} of {n}. Touch one to share it.|{2} में से {1}। शेयर करने के लिए किसी एक को छुएँ।|{2} पैकी {1}. शेअर करण्यासाठी एकाला स्पर्श करा.
+Day 1|पहला दिन|पहिला दिवस
+1 hour|1 घंटा|1 तास
+7 notes|7 स्वर|7 स्वर
+You sang your first lesson|आपने पहला पाठ गाया|तुम्ही पहिला धडा गायलात
+Sang your first lesson|आपने पहला पाठ गाया|तुम्ही पहिला धडा गायलात
+I sang my first lesson|मैंने पहला पाठ गाया|मी पहिला धडा गायला
+You sang three days in a row|आपने लगातार तीन दिन गाया|तुम्ही सलग तीन दिवस गायलात
+Sang three days in a row|आपने लगातार तीन दिन गाया|तुम्ही सलग तीन दिवस गायलात
+I sang three days in a row|मैंने लगातार तीन दिन गाया|मी सलग तीन दिवस गायन केलं
+You finished lesson 1, your home note|आपने पाठ 1 पूरा किया, आपका सा|तुम्ही धडा 1 पूर्ण केलात, तुमचा सा
+Finished lesson 1, your home note|आपने पाठ 1 पूरा किया, आपका सा|तुम्ही धडा 1 पूर्ण केलात, तुमचा सा
+I finished lesson 1, my home note|मैंने पाठ 1 पूरा किया, मेरा सा|मी धडा 1 पूर्ण केला, माझा सा
+You sang a whole week in a row|आपने पूरे हफ़्ते रोज़ गाया|तुम्ही पूर्ण आठवडा रोज गायलात
+Sang a whole week in a row|आपने पूरे हफ़्ते रोज़ गाया|तुम्ही पूर्ण आठवडा रोज गायलात
+I sang a whole week in a row|मैंने पूरे हफ़्ते रोज़ गाया|मी पूर्ण आठवडा रोज गायन केलं
+You scored 90 or more in Sur of the day|आपने आज का सुर में 90 या ज़्यादा अंक पाए|तुम्ही आजचा सूर मध्ये 90 किंवा जास्त गुण मिळवलेत
+Scored 90 or more in Sur of the day|आपने आज का सुर में 90 या ज़्यादा अंक पाए|तुम्ही आजचा सूर मध्ये 90 किंवा जास्त गुण मिळवलेत
+I scored 90 or more in Sur of the day|मैंने आज का सुर में 90 या ज़्यादा अंक पाए|मी आजचा सूर मध्ये 90 किंवा जास्त गुण मिळवले
+You held one steady note for 10 seconds|आपने एक स्वर 10 सेकंड तक थामे रखा|तुम्ही एक स्वर 10 सेकंद धरून ठेवलात
+Held one steady note for 10 seconds|आपने एक स्वर 10 सेकंड तक थामे रखा|तुम्ही एक स्वर 10 सेकंद धरून ठेवलात
+I held one steady note for 10 seconds|मैंने एक स्वर 10 सेकंड तक थामे रखा|मी एक स्वर 10 सेकंद धरून ठेवला
+You practised for one hour in all|आपने कुल एक घंटा रियाज़ किया|तुम्ही एकूण एक तास रियाज केलात
+Practised for one hour in all|आपने कुल एक घंटा रियाज़ किया|तुम्ही एकूण एक तास रियाज केलात
+I practised for one hour in all|मैंने कुल एक घंटा रियाज़ किया|मी एकूण एक तास रियाज केला
+You sang all seven notes|आपने सातों स्वर गाए|तुम्ही सातही स्वर गायलात
+Sang all seven notes|आपने सातों स्वर गाए|तुम्ही सातही स्वर गायलात
+I sang all seven notes|मैंने सातों स्वर गाए|मी सातही स्वर गायले
+You sang 21 days in a row|आपने लगातार 21 दिन गाया|तुम्ही सलग 21 दिवस गायलात
+Sang 21 days in a row|आपने लगातार 21 दिन गाया|तुम्ही सलग 21 दिवस गायलात
+I sang 21 days in a row|मैंने लगातार 21 दिन गाया|मी सलग 21 दिवस गायन केलं
+You finished your first week in a raag|आपने राग का पहला हफ़्ता पूरा किया|तुम्ही रागाचा पहिला आठवडा पूर्ण केलात
+Finished your first week in a raag|आपने राग का पहला हफ़्ता पूरा किया|तुम्ही रागाचा पहिला आठवडा पूर्ण केलात
+I finished my first week in a raag|मैंने राग का पहला हफ़्ता पूरा किया|मी रागाचा पहिला आठवडा पूर्ण केला
+One minute of singing|एक मिनट का गायन|एक मिनिटाचं गायन
+Can you beat me?|क्या आप मुझसे आगे निकल सकते हैं?|तुम्ही माझ्या पुढे जाऊ शकता का?
+My achievement|मेरी उपलब्धि|माझी कामगिरी
+Learning to sing, one day at a time|गाना सीखना, रोज़ थोड़ा-थोड़ा|गाणं शिकणं, रोज थोडं थोडं
+I sang today|आज मैंने गाया|आज मी गायन केलं
+of my notes in tune|मेरे स्वर सुर में|माझे स्वर सुरात
+Free on iPhone and Android|iPhone और Android पर मुफ़्त|iPhone आणि Android वर मोफत
+I am learning to sing with Sadhana.|मैं Sadhana के साथ गाना सीख रहा/रही हूँ।|मी Sadhana सोबत गाणं शिकत आहे.
+Share your progress|अपनी प्रगति शेयर करें|तुमची प्रगती शेअर करा
+The picture you share|जो तस्वीर आप शेयर करते हैं|तुम्ही शेअर करता ते चित्र
+Next, choose Instagram, Facebook or WhatsApp.|आगे Instagram, Facebook या WhatsApp चुनें।|पुढे Instagram, Facebook किंवा WhatsApp निवडा.
+Save the picture, then post it on Instagram, Facebook or WhatsApp.|तस्वीर सेव करें, फिर Instagram, Facebook या WhatsApp पर डालें।|चित्र सेव्ह करा, मग Instagram, Facebook किंवा WhatsApp वर टाका.
+Only this picture is shared, never your voice.|सिर्फ़ यह तस्वीर शेयर होती है, आपकी आवाज़ कभी नहीं।|फक्त हे चित्र शेअर होतं, तुमचा आवाज कधीच नाही.
+Save the picture|तस्वीर सेव करें|चित्र सेव्ह करा
+That did not work. Save the picture and post it yourself.|यह नहीं हो पाया। तस्वीर सेव करके खुद पोस्ट करें।|हे झालं नाही. चित्र सेव्ह करून स्वतः पोस्ट करा.
 `;
