@@ -2268,4 +2268,24 @@ Sadhana chooses one learner every week and tells you before anything is posted.|
 Meet our learner of the week. Seven days of singing, and the first step to the goal is done.|मिलिए हमारे सप्ताह के शिष्य से। गायन के सात दिन, और लक्ष्य की ओर पहला क़दम पूरा।|भेटा आमच्या आठवड्याच्या विद्यार्थ्याला. गायनाचे सात दिवस, आणि ध्येयाकडे पहिलं पाऊल पूर्ण.
 Your photos|आपकी फ़ोटो|तुमचे फोटो
 The photo you choose for the picture of the day, and the picture, stay on your phone. They are not sent to us. When you tap Share, only the app you choose gets the picture.|दिन की तस्वीर के लिए चुनी फ़ोटो और वह तस्वीर आपके फ़ोन पर ही रहती हैं। वे हमें नहीं भेजी जातीं। शेयर करें पर टैप करने पर तस्वीर सिर्फ़ उसी ऐप को मिलती है जिसे आप चुनते हैं।|दिवसाच्या चित्रासाठी निवडलेला फोटो आणि ते चित्र तुमच्या फोनवरच राहतात. ते आम्हाला पाठवले जात नाहीत. शेअर करा वर टॅप केल्यावर चित्र फक्त तुम्ही निवडलेल्या ॲपलाच मिळतं.
+Magazine cover|पत्रिका का कवर|मासिकाचं मुखपृष्ठ
+Film poster|फ़िल्म का पोस्टर|चित्रपटाचं पोस्टर
+Four frames|चार फ़्रेम|चार चौकटी
+Concert ticket|कॉन्सर्ट का टिकट|मैफलीचं तिकीट
+Vinyl record|विनाइल रिकॉर्ड|विनाईल रेकॉर्ड
+Newspaper|अख़बार|वर्तमानपत्र
+Postage stamp|डाक टिकट|टपाल तिकीट
+Big words|बड़े शब्द|मोठे शब्द
+Sunrise|सूर्योदय|सूर्योदय
+Palace arch|महल की मेहराब|महालाची कमान
+Flower garland|फूलों की माला|फुलांची माळ
+Two photos|दो फ़ोटो|दोन फोटो
+One colour|एक रंग|एक रंग
+Gold seal|सुनहरी मुहर|सोनेरी मोहोर
+Sunburst|सूरज की किरणें|सूर्यकिरणं
+Ripples|लहरें|लहरी
+Only words|सिर्फ़ शब्द|फक्त शब्द
+Templates|डिज़ाइन|डिझाइन
+Add a photo|फ़ोटो जोड़ें|फोटो जोडा
+Day|दिन|दिवस
 `;

@@ -13,3 +13,6 @@
 .pst a.btn2{color:inherit;text-decoration:none}.pst a.btn2.first{background:var(--act);color:var(--actt)}
 #sheet .pst :is(button,.btn2){margin:0!important}#foot #next.wide{color:var(--ink)}
 #sheet .pst .go{max-width:none}.pst .pic.s{height:min(calc(100dvh - 396px),480px)}
+.pst .mk{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.pst .mk .pic{height:min(calc(100dvh - 346px),300px)}.pst .mk .side{display:grid;gap:10px;min-width:0}.pst .mk .side button{width:100%;padding-inline:8px}.pst .mk .mv{grid-template-columns:1fr;gap:2px;text-align:center}
+.pst .tps{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:4px 18px}.pst .tps::-webkit-scrollbar{display:none}#sheet .pst .tps button{flex:none;width:54px;height:96px;min-height:0;padding:0;border-radius:12px;overflow:hidden;background:var(--panel)}.tps canvas{display:block;width:100%;height:100%}#sheet .tps [aria-pressed=true]{outline:3px solid var(--sun);outline-offset:1px}
+@media(min-height:760px){.pst .mk{grid-template-columns:1fr}.pst .mk .pic{height:min(calc(100dvh - 440px),520px)}.pst .mk .side{grid-template-columns:1fr 1fr}.pst .mk .mv{grid-column:1/-1;grid-template-columns:auto 1fr;gap:12px}}
