@@ -929,9 +929,16 @@ One moment|एक पल|एक क्षण
 That did not work. Please try again.|यह नहीं हो सका। कृपया फिर कोशिश करें।|हे झाले नाही. कृपया पुन्हा प्रयत्न करा.
 Sign up to go on|आगे बढ़ने के लिए साइन अप करें|पुढे जाण्यासाठी साइन अप करा
 A free account opens the whole app. There is nothing to pay and no password: we send a code to your email.|मुफ़्त खाते से पूरा ऐप खुल जाता है। न पैसे देने हैं, न पासवर्ड: हम आपके ईमेल पर एक कोड भेजते हैं।|मोफत खात्याने पूर्ण ॲप उघडते. पैसे नाहीत आणि पासवर्डही नाही: आम्ही तुमच्या ईमेलवर कोड पाठवतो.
+Save your progress|अपनी प्रगति सहेजें|तुमची प्रगती जपा
+Your progress is only on this phone. Save it with a free account. You only need your email.|आपकी प्रगति सिर्फ़ इसी फ़ोन में है। इसे मुफ़्त खाते से सहेजें। सिर्फ़ आपका ईमेल चाहिए।|तुमची प्रगती फक्त याच फोनमध्ये आहे. ती मोफत खात्याने जपा. फक्त तुमचा ईमेल लागतो.
+With a free account it stays safe. You only need your email.|मुफ़्त खाते से यह सुरक्षित रहती है। सिर्फ़ आपका ईमेल चाहिए।|मोफत खात्याने ती सुरक्षित राहते. फक्त तुमचा ईमेल लागतो.
+Only lesson 1 is open|सिर्फ़ पाठ 1 खुला है|फक्त धडा 1 खुला आहे
+All 27 lessons are open|सभी 27 पाठ खुले हैं|सर्व 27 धडे खुले आहेत
+Free, and you can start without an account.|मुफ़्त, और आप बिना खाते के शुरू कर सकते हैं।|मोफत, आणि तुम्ही खात्याशिवाय सुरू करू शकता.
+Opens with a free account|मुफ़्त खाते से खुलता है|मोफत खात्याने उघडते
 Create free account|मुफ़्त खाता बनाएँ|मोफत खाते तयार करा
 Create your free account|अपना मुफ़्त खाता बनाएँ|तुमचे मोफत खाते तयार करा
-Lesson 1 is open to everyone. All other lessons, songs and the warm up open when you sign up.|पाठ 1 सबके लिए खुला है। बाक़ी सभी पाठ, गाने और वॉर्म-अप साइन अप करने पर खुलते हैं।|धडा 1 सर्वांसाठी खुला आहे. बाकी सर्व धडे, गाणी आणि वॉर्म-अप साइन अप केल्यावर उघडतात.
+The other lessons, songs and the warm up open with a free account. You only need your email.|बाक़ी पाठ, गाने और वॉर्म-अप मुफ़्त खाते से खुलते हैं। सिर्फ़ आपका ईमेल चाहिए।|बाकीचे धडे, गाणी आणि वॉर्म-अप मोफत खात्याने उघडतात. फक्त तुमचा ईमेल लागतो.
 Create your account|अपना खाता बनाएँ|तुमचे खाते तयार करा
 Welcome back|फिर से स्वागत है|पुन्हा स्वागत आहे
 Welcome back, {}|फिर से स्वागत है, {1}|पुन्हा स्वागत आहे, {1}
@@ -2143,7 +2150,7 @@ Save my progress|मेरी प्रगति सुरक्षित रख
 Create a free account so that your scores stay safe, even on a new phone.|मुफ़्त खाता बनाएँ, ताकि आपके अंक सुरक्षित रहें, नए फ़ोन पर भी।|मोफत खाते तयार करा, म्हणजे तुमचे गुण सुरक्षित राहतील, नव्या फोनवरही.
 Keep my scores|मेरे अंक सुरक्षित रखें|माझे गुण सुरक्षित ठेवा
 Good to hear you again.|आपको फिर सुनकर अच्छा लगा।|तुम्हाला पुन्हा ऐकून छान वाटले.
-The whole course is waiting for you, free for now. You only need your email.|पूरा कोर्स आपका इंतज़ार कर रहा है, अभी मुफ़्त। सिर्फ़ आपका ईमेल चाहिए।|पूर्ण कोर्स तुमची वाट पाहत आहे, सध्या मोफत. फक्त तुमचा ईमेल हवा.
+Only lesson 1 is open. The other lessons, songs and the warm up open with a free account.|सिर्फ़ पाठ 1 खुला है। बाक़ी पाठ, गाने और वॉर्म-अप मुफ़्त खाते से खुलते हैं।|फक्त धडा 1 खुला आहे. बाकीचे धडे, गाणी आणि वॉर्म-अप मोफत खात्याने उघडतात.
 Sur of the day|आज का सुर|आजचा सूर
 Your achievements|आपकी उपलब्धियाँ|तुमची कामगिरी
 Long, calm Sa|लंबा, शांत सा|लांब, शांत सा

@@ -48,7 +48,7 @@ const access = () => {
   return end > now ? { k: l.on ? 'launch' : 'trial', end, all: true } : { k: 'ended', end: s ? s.until : end, was: !!s, all: false };
 };
 const FREE = ['match', 'hold', 'range', 'one']; // measuring the voice stays free, so progress never disappears
-// KJ, 2026-12-31: nobody is forced to sign up, everything is open (this replaces 2026-12-29). Only while settings.must_join is on is the rest locked. What then needs no account is what stays free for ever: lesson 1, tuner, voice checks, progress
+// KJ, 2026-12-31 (as on 2026-12-29): after lesson 1 a free account is needed. settings.must_join off opens everything. What needs no account is what stays free for ever: lesson 1, tuner, voice checks, progress
 const needJoin = () => (Plan.settings?.mustJoin ?? CONFIG.mustJoin) && mayJoin() && !Me.now && !window.__nojoin && !['member', 'leaving', 'problem'].includes(access().k); // __nojoin: tests only
 const mayAll = () => access().all && !needJoin(), locked = (after) => (needJoin() ? askJoin(after) : plans('locked'));
 const mayDay = (n) => mayAll() || n <= CONFIG.freeDays, mayDo = (q) => mayAll() || [].concat(q).every((x) => FREE.includes(x.k));

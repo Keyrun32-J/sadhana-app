@@ -1,5 +1,6 @@
 // Icons of the menu, and the colours that the drawings share with app.css. Change the look there
 const ICON = {
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   today: '<path fill="currentColor" fill-opacity=".28" d="M4 10.800 12 4l8 6.800V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9.500 20v-5h5v5"/>', course: '<path fill="currentColor" fill-opacity=".28" d="M12 7C10 5.300 7 4.800 3.500 5v13.200c3.500-.2 6.500.3 8.500 1.800 2-1.500 5-2 8.500-1.800V5C17 4.800 14 5.300 12 7z"/><path d="M12 7v13"/>',
   practice: '<rect fill="currentColor" fill-opacity=".28" x="8.800" y="3" width="6.400" height="11.500" rx="3.200"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', tuner: '<path fill="currentColor" fill-opacity=".28" d="M3.500 17.500a8.500 8.500 0 0 1 17 0z"/><path d="M12 17.500 15.500 11"/>',
 };
