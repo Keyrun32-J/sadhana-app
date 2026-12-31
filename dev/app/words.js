@@ -689,6 +689,17 @@ Perform again|फिर से प्रस्तुति दें|पुन�
 Continue your course|अपना कोर्स जारी रखें|तुमचा कोर्स पुढे सुरू ठेवा
 Start the course|कोर्स शुरू करें|कोर्स सुरू करा
 Your first lesson, ten easy minutes|आपका पहला पाठ, दस आसान मिनट|तुमचा पहिला धडा, दहा सोपी मिनिटे
+Learn to sing, step by step.|गाना सीखें, एक-एक क़दम।|गायला शिका, एकेक पाऊल.
+Indian classical singing for complete beginners. Ten minutes a day.|भारतीय शास्त्रीय गायन, बिल्कुल नए सीखने वालों के लिए। रोज़ दस मिनट।|भारतीय शास्त्रीय गायन, अगदी नव्याने शिकणाऱ्यांसाठी. रोज दहा मिनिटे.
+How it works|यह कैसे काम करता है|हे कसे चालते
+You hear a note|आप एक सुर सुनते हैं|तुम्ही एक स्वर ऐकता
+You sing the same note|आप वही सुर गाते हैं|तुम्ही तोच स्वर गाता
+See|देखें|पाहा
+Green means you got it|हरा यानी सही सुर|हिरवा म्हणजे बरोबर स्वर
+Start my first lesson|मेरा पहला पाठ शुरू करें|माझा पहिला धडा सुरू करा
+Lesson 1 is free, no account needed.|पाठ 1 मुफ़्त है, खाते की ज़रूरत नहीं।|धडा 1 मोफत आहे, खात्याची गरज नाही.
+Opens all lessons, songs and the warm up|सभी पाठ, गाने और वॉर्म-अप खुलते हैं|सर्व धडे, गाणी आणि वॉर्म-अप उघडतात
+Keeps your progress safe|आपकी प्रगति सुरक्षित रहती है|तुमची प्रगती सुरक्षित राहते
 Already have an account? Sign in|पहले से खाता है? साइन इन करें|आधीच खाते आहे? साइन इन करा
 Sadhana|साधना|साधना
 Get your voice ready, morning or any time|अपनी आवाज़ तैयार करें, सुबह या कभी भी|तुमचा आवाज तयार करा, सकाळी किंवा कधीही
