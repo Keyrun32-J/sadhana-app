@@ -11,7 +11,7 @@ const CONFIG = {
     year: { t: 'Yearly', price: '₹999', per: 'a year', every: 'every year', days: 365, note: 'About ₹83 a month' }, month: { t: 'Monthly', price: '₹200', per: 'a month', every: 'every month', days: 30, note: 'Leave any month' },
   },
   accounts: false, // only until the live server has answered once (settings.accounts_on): without it nobody is held up by an ask to sign up that cannot work
-  mustJoin: true, // everything after lesson 1 needs a free account. The live server can switch it off for all phones: settings.must_join
+  mustJoin: window.TEST_V === 'b', // KJ, 2026-12-31: everything is open without an account, people are only invited to save their progress. true: everything after lesson 1 needs a free account. The live server decides for all phones: settings.must_join
   site: 'https://sadhanaapp.in/', // where the Android app is downloaded, and where a newer one is found
   contact: 'support@sadhanaapp.in', // support address, needed before launch
   manage: 'https://play.google.com/store/account/subscriptions', // where a real membership is cancelled

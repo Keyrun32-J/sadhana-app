@@ -929,6 +929,9 @@ One moment|एक पल|एक क्षण
 That did not work. Please try again.|यह नहीं हो सका। कृपया फिर कोशिश करें।|हे झाले नाही. कृपया पुन्हा प्रयत्न करा.
 Sign up to go on|आगे बढ़ने के लिए साइन अप करें|पुढे जाण्यासाठी साइन अप करा
 A free account opens the whole app. There is nothing to pay and no password: we send a code to your email.|मुफ़्त खाते से पूरा ऐप खुल जाता है। न पैसे देने हैं, न पासवर्ड: हम आपके ईमेल पर एक कोड भेजते हैं।|मोफत खात्याने पूर्ण ॲप उघडते. पैसे नाहीत आणि पासवर्डही नाही: आम्ही तुमच्या ईमेलवर कोड पाठवतो.
+Save your progress|अपनी प्रगति सहेजें|तुमची प्रगती जपा
+Your progress is only on this phone. Save it with a free account. You only need your email.|आपकी प्रगति सिर्फ़ इसी फ़ोन में है। इसे मुफ़्त खाते से सहेजें। सिर्फ़ आपका ईमेल चाहिए।|तुमची प्रगती फक्त याच फोनमध्ये आहे. ती मोफत खात्याने जपा. फक्त तुमचा ईमेल लागतो.
+Every lesson is open and free. With an account your progress stays safe. You only need your email.|हर पाठ खुला और मुफ़्त है। खाते से आपकी प्रगति सुरक्षित रहती है। सिर्फ़ आपका ईमेल चाहिए।|प्रत्येक धडा खुला आणि मोफत आहे. खात्याने तुमची प्रगती सुरक्षित राहते. फक्त तुमचा ईमेल लागतो.
 Create free account|मुफ़्त खाता बनाएँ|मोफत खाते तयार करा
 Create your free account|अपना मुफ़्त खाता बनाएँ|तुमचे मोफत खाते तयार करा
 Lesson 1 is open to everyone. All other lessons, songs and the warm up open when you sign up.|पाठ 1 सबके लिए खुला है। बाक़ी सभी पाठ, गाने और वॉर्म-अप साइन अप करने पर खुलते हैं।|धडा 1 सर्वांसाठी खुला आहे. बाकी सर्व धडे, गाणी आणि वॉर्म-अप साइन अप केल्यावर उघडतात.
