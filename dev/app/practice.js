@@ -244,7 +244,8 @@ Object.assign(STEP, {
     q.mem ??= { best: 0 }; await STEP.phrase({ how: 'names', hint: 'Six notes in ten in tune is enough to go on.', ...q, k: 'gate', bt: q.bt || .8, then: async (sum) => {
       const n = S.day; let ok = sum.n ? sum.best >= .6 : null;
       if (ok === null) { cue('Did it feel in tune?'); const r = document.createElement('div'); r.className = 'row'; r.innerHTML = '<button id="yes">Yes</button><button id="no">Not yet</button>'; $('mid').append(r); const me = run; ok = await new Promise((f) => { $('yes').onclick = () => f(true); $('no').onclick = () => f(false); }); if (me !== run) throw 'left'; r.remove(); }
-      const g = (S.gates ??= {}), tries = (g[n]?.tries || 0) + 1, open = ok || tries > 1; $('turns').textContent = ''; g[n] = { tries, ok: open }; S.extra = open ? [] : [n - 4, n - 2, n - 1, n]; S.turn = 0; save();
+      // the check on day 10 never sends anybody back: the first raag always comes on day 11 (KJ)
+      const g = (S.gates ??= {}), tries = (g[n]?.tries || 0) + 1, open = ok || tries > 1 || n === GATES[0]; $('turns').textContent = ''; g[n] = { tries, ok: open }; S.extra = open ? [] : [n - 4, n - 2, n - 1, n]; S.turn = 0; save();
       cue(ok ? 'This is yours now.' : open ? 'You are ready to go on.' : 'It is growing.', 'ok'); tip(ok ? (sum.n ? `${Math.round(sum.best * 100)}% of the notes in tune.` : 'Trust that feeling.') : open ? 'You will keep singing it, so it keeps growing.' : 'Let us give it three more days. Then we try again.'); ready();
     } });
   },

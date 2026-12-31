@@ -1,8 +1,8 @@
 // Before each section: what it is for, and what its words mean. Three short screens, two of them with something to hear.
 // Shown once before the first day of the section (S.why, S.why2, S.why3), and again from the Course page
 const WHY = [
-  { p: 'Section 1 of 3: Notes and sound', h: 'Learn to hear a note, and to sing it back.', b: 'Singing begins with these two skills. Every pattern, raag and song after this is built on them.',
-    mid: () => '<ol class="plan"><li><b>Weeks 1 and 2</b><span>Find your home note, Sa, and hold it steady</span></li><li><b>Weeks 3 to 5</b><span>Meet all seven notes, one or two at a time</span></li><li><b>By the end</b><span>You hear a note, know it, and sing it</span></li></ol>' },
+  { p: 'Section 1 of 3: Get ready for raags', h: 'In ten days you begin your first raag.', b: 'First you learn to hear a note and to sing it back. Ten easy minutes a day.',
+    mid: () => '<ol class="plan"><li><b>Days 1 to 3</b><span>Meet the notes, and hold your home note, Sa</span></li><li><b>Days 4 to 7</b><span>Aaroh and avroh: all seven notes, up and down</span></li><li><b>Days 8 to 10</b><span>Two alankars, and you are ready</span></li></ol>' },
   { p: 'What is Sa?', h: 'Sa is your home note.', b: 'It is the first of the seven notes: Sa, Re, Ga, Ma, Pa, Dha, Ni. It has no fixed height. Every singer has their own Sa, where the voice feels easy.',
     play: [['A low Sa', (me) => one(0, 'Easy for a deep voice')], ['A high Sa', (me) => one(8, 'Easy for a high voice')]], tip: 'Tap both. Each one is Sa.' },
   { p: 'Why does Sa matter?', h: 'Every other note is measured from Sa.', b: 'A tune moves away from Sa and comes home to it. That is why the tanpura keeps Sa sounding behind you, and why we find yours first.',
@@ -20,7 +20,7 @@ const playLines = async (lines, bt, taal_) => {
   quiet(playing); await warm(); if (taal_) await drums(); drone(true); const me = run, Ls = lines.map((x) => line_(x)); cue('Listen', 'q');
   for (const L of Ls) { await bake(L, bt); if (me !== run) throw 'left'; }
   let T = clk() + .3;
-  for (const L of Ls) { harm(L, T, bt, .8); if (taal_) tabla(taal_, T, L.beats, bt, 0, .9); for (const n of L.n) { await till(T + n.at * bt); ampK = n.s; amp = .8; $('nn').textContent = NAME[n.k][0].toUpperCase() + NAME[n.k].slice(1); } T += L.beats * bt; await till(T); if (!taal_) T += .5; }
+  for (const L of Ls) { harm(L, T, bt, .8); if (taal_) tabla(taal_, T, L.beats, bt, 0, .9); for (const n of L.n) { await till(T + n.at * bt); ampK = n.s; amp = .8; if ($('nn')) $('nn').textContent = cap(n.k); else cue(cap(n.k), 'ok'); } T += L.beats * bt; await till(T); if (!taal_) T += .5; }
   amp = .2; cue('');
 };
 // two rounds of a beat cycle: the beat in the circle, and what the hand does
@@ -30,22 +30,22 @@ const playTaal = async (name) => {
   await till(T + n * t.bt); amp = .2; cue('');
 };
 const WHY2 = [
-  { p: 'Section 2 of 3: Patterns and rhythm', h: 'Move between the notes with ease, and in time.', b: 'You know the seven notes. Now you sing them in small patterns, and keep time with the tabla.',
-    mid: () => '<ol class="plan"><li><b>Weeks 6 to 8</b><span>Four patterns, and cycles of 6, 8 and 16 beats</span></li><li><b>Week 9</b><span>Nothing new: a week to feel the beat</span></li><li><b>Week 10</b><span>Two more patterns, then all of it in time</span></li></ol>' },
-  { p: 'What is a pattern?', h: 'One small shape, moved up step by step.', b: 'Singers call it a palta or alankar, and practise some every day. It teaches the voice to move freely and still land on each note.',
-    play: [['Hear a pattern', () => playLines(['S R G', 'R G M', 'G M P', 'M P D'], .55)]], tip: 'The shape stays the same. Only the first note changes.' },
-  { p: 'What is a beat cycle?', h: 'The tabla counts in circles.', b: 'A cycle is called a taal. Its beats come round again and again, and voice and tabla meet on beat&nbsp;1. You clap on some beats, and wave your hand on a light one.',
-    play: [['6 beats', () => playTaal('Dadra')], ['8 beats', () => playTaal('Keherwa')]], ring: '1', tip: 'Tap one, and clap when it says so.' },
-];
-const WHY3 = [
-  { p: 'Section 3 of 3: Raags', h: 'Sing three raags, and a song in each.', b: 'Your notes, patterns and rhythm now become music.',
-    mid: () => '<ol class="plan"><li><b>Weeks 11 to 16</b><span>Bhupali: five notes, and your first song</span></li><li><b>Weeks 17 to 24</b><span>Yaman, then Kafi, each with its song</span></li><li><b>Weeks 25 to 27</b><span>Choose one, and perform for five minutes</span></li></ol>' },
+  { p: 'Section 2 of 3: Raags', h: 'Sing three raags, and a song in each.', b: 'Two weeks for each raag. First you get to know it, then you sing it.',
+    mid: () => '<ol class="plan"><li><b>Bhupali</b><span>Five notes, and your first song</span></li><li><b>Yaman</b><span>The great evening raag, with its song</span></li><li><b>Kafi</b><span>Soft notes, and a song of spring</span></li></ol>' },
   { p: 'What is a raag?', h: 'A family of notes with its own mood.', b: 'A raag tells you which notes to use, how to climb and come down, and where to rest. Inside it, you are free.',
     play: [['Bhupali', () => playLines([RAAG.bhupali.aroh, RAAG.bhupali.avaroh], .5)], ['Kafi', () => playLines([RAAG.kafi.aroh, RAAG.kafi.avaroh], .5)]], tip: 'The same Sa, but other notes and another mood.' },
   { p: 'How is a raag sung?', h: 'Slowly first, then as a song.', b: 'The slow opening is the alaap. It has no words and no beat. Then the song begins, with tabla. Its first part is the sthayi, its second the antara.',
     play: [['Alaap', () => playLines(RAAG.bhupali.ph.slice(0, 1), .62)], ['Song', () => playLines(RAAG.bhupali.song.slice(0, 1), TAAL.Teentaal.bt, 'Teentaal')]], tip: 'Tap both, and hear the beat come in.' },
+  { p: 'What is a beat cycle?', h: 'The tabla counts in circles.', b: 'A cycle is called a taal. Its beats come round again and again, and voice and tabla meet on beat&nbsp;1. You clap on some beats, and wave your hand on a light one.',
+    play: [['6 beats', () => playTaal('Dadra')], ['8 beats', () => playTaal('Keherwa')]], ring: '1', tip: 'Tap one, and clap when it says so.' },
 ];
-const INTRO = [WHY, WHY2, WHY3], SEEN = ['why', 'why2', 'why3'], GO_ON = ['Find my Sa', 'Start singing', 'Start singing'];
+const WHY3 = [
+  { p: 'Section 3 of 3: First performance', h: 'Choose one raag, and perform it.', b: 'Everything in it you have already sung. Now you put it together.',
+    mid: () => '<ol class="plan"><li><b>Week 1</b><span>Open the raag, and learn a quick run</span></li><li><b>Week 2</b><span>More runs, and a cycle of your own</span></li><li><b>Week 3</b><span>Put it together, and sing for five minutes</span></li></ol>' },
+  { p: 'What is a taan?', h: 'A quick run of notes inside the song.', b: 'You learn it slowly, note by note. The speed comes by itself.',
+    play: [['Hear it slowly', () => playLines([RAAG.bhupali.taan[0]], 1)], ['Hear it quick', () => playLines([RAAG.bhupali.taan[0]], .7)]], tip: 'The same notes both times.' },
+];
+const INTRO = [WHY, WHY2, WHY3], SEEN = ['why', 'why2', 'why3'], GO_ON = ['Start', 'Start singing', 'Start singing'];
 const why = (i, then, sec = 0) => {
   const W_ = INTRO[sec], w = W_[i], last = i === W_.length - 1; run++; quiet(playing); quiet(droning, .25); amp = .2; ampK = 0; whyAt = i; if (!les) show(); $('deck').hidden = true; $('hurt').style.visibility = 'hidden';
   $('dots').innerHTML = W_.map((_, j) => `<i class="${j < i ? 'd' : j === i ? 'n' : ''}"></i>`).join(''); $('say').innerHTML = `<p>${w.p}</p><h2 id="h" tabindex="-1">${w.h}</h2>`;

@@ -128,7 +128,7 @@ const wipe = () => { clearTimeout(pushT); Me.now = null; for (const k of ['sadha
 const removeAccount = () => { const a = access(), paid = ['member', 'problem'].includes(a.k); showSheet(`<h2 id="sh" tabindex="-1">Delete your account?</h2><p class="read">This deletes your name, email, progress and voice measurements, and the recordings on this phone. It cannot be undone.</p>${paid ? '<p class="warnn"><b>You have a membership.</b> Deleting the account does not stop the payments. Cancel the membership first.</p><button class="go" data-do="cancel">Cancel membership</button>' : ''}${err}<button class="wide danger" data-do="yes">Delete everything</button>${backB}`, { cancel: cancelPlan, yes: (b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to delete'; return; } busy(b, async () => { await Server.remove(Me.now); try { indexedDB.deleteDatabase('find-your-sa'); } catch (e) {} wipe(); }); } }); };
 
 // ---- membership. In the test version the shop is played by the app and no money moves. The real shop comes in as window.SadhanaShop
-const HAVE = [['The whole course', '27 lessons in three sections'], ['Songs and riyaaz', 'Three raags with tabla, every day something new'], ['Your progress', 'Every note measured and compared with your first days']];
+const HAVE = [['The whole course', '11 lessons in three sections'], ['Songs and riyaaz', 'Three raags with tabla, every day something new'], ['Your progress', 'Every note measured and compared with your first days']];
 const KEEP = `Lesson 1, the tuner, the voice checks and your progress stay free`;
 let chosen = 'year';
 const plans = (why) => {
@@ -212,7 +212,7 @@ const fixPayment = () => { if (LIVE) return toStore(); showSheet(`<h2 id="sh" ta
 const askPhone = () => { try { window.SadhanaPhone?.ask(); } catch (e) {} };
 const phoneAsked = (yes) => { if (Bell.told(yes)) return; if (!yes && $('err')) $('err').textContent = 'Your phone does not allow notifications from Sadhana. You can allow them in the phone settings, under Apps, Sadhana, Notifications.'; };
 const reminders = (now = Date.now()) => {
-  const L = [], r = Plan.remind, a = access(), [h, m] = r.at.split(':').map(Number), at = (t, H, M = 0) => new Date(t).setHours(H, M, 0, 0), n = Math.min(189, S.next || 1);
+  const L = [], r = Plan.remind, a = access(), [h, m] = r.at.split(':').map(Number), at = (t, H, M = 0) => new Date(t).setHours(H, M, 0, 0), n = Math.min(LAST, S.next || 1);
   if (r.on) for (let i = 0; i < 14; i++) { const t = at(now + i * DAY, h, m); if (t <= now || !i && (S.log?.[dayKey()] || 0) >= 60) continue; L.push({ id: 100 + i, at: t, title: 'Time for riyaaz', text: mayDay(n) ? `Ten minutes: ${DAYS[n - 1].t}` : 'Sing one long Sa, and see how steady it is today.' }); }
   if (a.end && ['trial', 'launch', 'leaving'].includes(a.k) && r.trial) for (const d of [3, 1]) { const t = at(a.end - d * DAY, 10); if (t > now) L.push({ id: d, at: t, title: `Your ${a.k === 'leaving' ? 'membership' : 'free time'} ends ${inDays(d)}`, text: a.k === 'leaving' ? 'You can still keep it.' : 'Nothing is charged by itself. See what stays free.' }); }
   return L;

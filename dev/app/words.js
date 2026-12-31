@@ -911,10 +911,7 @@ Lowest to highest easy note|सबसे नीचे से सबसे ऊप
 On the note|सुर पर|स्वरावर
 The last 30 days. The middle of the line is exactly on the note.|पिछले 30 दिन। रेखा का बीच ठीक सुर पर है।|मागचे 30 दिवस. रेषेचा मध्य म्हणजे अचूक स्वर.
 Sing a lesson with the microphone on. Each note you sing will show here, with how close you were.|माइक चालू रखकर एक पाठ गाएँ। आपका हर सुर यहाँ दिखेगा, और यह भी कि आप कितने पास थे।|माइक चालू ठेवून एक धडा गा. तुमचा प्रत्येक स्वर इथे दिसेल, आणि तुम्ही किती जवळ होता तेही.
-You are in lesson {n}, day {n} of 7|आप पाठ {1} में हैं, 7 में से दिन {2}|तुम्ही धडा {1} मध्ये आहात, 7 पैकी दिवस {2}
 You finished the course|आपने कोर्स पूरा किया|तुम्ही कोर्स पूर्ण केलात
-{n} of 7 days|7 में से {1} दिन|7 पैकी {1} दिवस
-{n} of 189 days|189 में से {1} दिन|189 पैकी {1} दिवस
 Progress|प्रगति|प्रगती
 Sample numbers, not yours|नमूने की संख्याएँ, आपकी नहीं|नमुन्याचे आकडे, तुमचे नाहीत
 Show mine|मेरी दिखाएँ|माझे दाखवा
@@ -933,7 +930,6 @@ Save your progress|अपनी प्रगति सहेजें|तुम�
 Your progress is only on this phone. Save it with a free account. You only need your email.|आपकी प्रगति सिर्फ़ इसी फ़ोन में है। इसे मुफ़्त खाते से सहेजें। सिर्फ़ आपका ईमेल चाहिए।|तुमची प्रगती फक्त याच फोनमध्ये आहे. ती मोफत खात्याने जपा. फक्त तुमचा ईमेल लागतो.
 With a free account it stays safe. You only need your email.|मुफ़्त खाते से यह सुरक्षित रहती है। सिर्फ़ आपका ईमेल चाहिए।|मोफत खात्याने ती सुरक्षित राहते. फक्त तुमचा ईमेल लागतो.
 Only lesson 1 is open|सिर्फ़ पाठ 1 खुला है|फक्त धडा 1 खुला आहे
-All 27 lessons are open|सभी 27 पाठ खुले हैं|सर्व 27 धडे खुले आहेत
 Free, and you can start without an account.|मुफ़्त, और आप बिना खाते के शुरू कर सकते हैं।|मोफत, आणि तुम्ही खात्याशिवाय सुरू करू शकता.
 Opens with a free account|मुफ़्त खाते से खुलता है|मोफत खात्याने उघडते
 Create free account|मुफ़्त खाता बनाएँ|मोफत खाते तयार करा
@@ -979,7 +975,6 @@ This deletes your name, email, progress and voice measurements, and the recordin
 Delete everything|सब कुछ हटाएँ|सगळे काढून टाका
 Tap again to delete|हटाने के लिए फिर दबाएँ|काढून टाकण्यासाठी पुन्हा दाबा
 The whole course|पूरा कोर्स|पूर्ण कोर्स
-27 lessons in three sections|तीन भागों में 27 पाठ|तीन भागांत 27 धडे
 Songs and riyaaz|गाने और रियाज़|गाणी आणि रियाज
 Three raags with tabla, every day something new|तबले के साथ तीन राग, हर दिन कुछ नया|तबल्यासोबत तीन राग, रोज काहीतरी नवे
 Every note measured and compared with your first days|हर सुर मापा जाता है और शुरुआती दिनों से तुलना होती है|प्रत्येक स्वर मोजला जातो आणि सुरुवातीच्या दिवसांशी तुलना होते
@@ -1354,14 +1349,12 @@ Microphone is off|माइक बंद है|माइक बंद आहे
 The app will ask when you start|शुरू करते समय ऐप पूछेगा|सुरू करताना ॲप विचारेल
 Hold it in tune for two seconds.|इसे दो सेकंड सुर में टिकाएँ।|दोन सेकंद सुरात धरून ठेवा.
 Notes of this lesson|इस पाठ के सुर|या धड्याचे स्वर
-Lesson {n} of 27|27 में से पाठ {1}|27 पैकी धडा {1}
 Start day {n}|दिन {1} शुरू करें|दिवस {1} सुरू करा
 You gave your first performance|आपने अपनी पहली प्रस्तुति दी|तुम्ही तुमचे पहिले सादरीकरण केलेत
 Good to see you. Take the last day again|आपको देखकर अच्छा लगा। पिछला दिन फिर से करें|तुम्हाला पाहून छान वाटले. मागचा दिवस पुन्हा करा
 Start, {n} minutes|शुरू करें, {1} मिनट|सुरू करा, {1} मिनिटे
 Length of today's lesson|आज के पाठ की अवधि|आजच्या धड्याचा कालावधी
 Go on to the next day|अगले दिन पर जाएँ|पुढच्या दिवसावर जा
-Section {n}: {}. Lesson {n}, day {n} of 7|भाग {1}: {2}। पाठ {3}, 7 में से दिन {4}|भाग {1}: {2}. धडा {3}, 7 पैकी दिवस {4}
 30 seconds|30 सेकंड|30 सेकंद
 1 and a half min|डेढ़ मिनट|दीड मिनिट
 2 and a half min|ढाई मिनट|अडीच मिनिटे
@@ -1386,7 +1379,6 @@ What is Sa, and why it matters|सा क्या है, और क्यो�
 What patterns and beat cycles are|पलटे और ताल क्या हैं|पलटे आणि ताल म्हणजे काय
 What a raag is, and how it is sung|राग क्या है, और कैसे गाया जाता है|राग म्हणजे काय, आणि तो कसा गातात
 Three short screens, with sound|तीन छोटे परदे, आवाज़ के साथ|तीन छोटे पडदे, आवाजासह
-You are here, day {n} of 7|आप यहाँ हैं, 7 में से दिन {1}|तुम्ही इथे आहात, 7 पैकी दिवस {1}
 Every lesson is open for you.|हर पाठ आपके लिए खुला है।|प्रत्येक धडा तुमच्यासाठी खुला आहे.
 Lesson 1 is free. The others need a membership.|पाठ 1 मुफ़्त है। बाक़ी के लिए सदस्यता चाहिए।|धडा 1 मोफत आहे. बाकीच्यांसाठी सदस्यत्व लागते.
 Lesson 1 is open. The others open with a free account.|पाठ 1 खुला है। बाक़ी मुफ़्त खाते से खुलते हैं।|धडा 1 खुला आहे. बाकीचे मोफत खात्याने उघडतात.
@@ -2250,4 +2242,123 @@ Save the picture, then post it on Instagram, Facebook or WhatsApp.|तस्व�
 Only this picture is shared, never your voice.|सिर्फ़ यह तस्वीर शेयर होती है, आपकी आवाज़ कभी नहीं।|फक्त हे चित्र शेअर होतं, तुमचा आवाज कधीच नाही.
 Save the picture|तस्वीर सेव करें|चित्र सेव्ह करा
 That did not work. Save the picture and post it yourself.|यह नहीं हो पाया। तस्वीर सेव करके खुद पोस्ट करें।|हे झालं नाही. चित्र सेव्ह करून स्वतः पोस्ट करा.
+Meet the notes, and your Sa|सुरों से मिलें, और अपने सा से|स्वरांना भेटा, आणि तुमच्या सा ला
+You know what a note is, and you have your own Sa.|अब आप जानते हैं कि सुर क्या है, और आपका अपना सा है।|स्वर म्हणजे काय ते तुम्हाला कळले, आणि तुमचा स्वतःचा सा मिळाला.
+All our music is made of seven notes. Listen to them climb.|हमारा सारा संगीत सात सुरों से बना है। उन्हें चढ़ते हुए सुनें।|आपले सगळे संगीत सात स्वरांचे आहे. ते वर चढताना ऐका.
+Watch the keys. Each note has its own place and its own name.|पट्टियों को देखें। हर सुर की अपनी जगह और अपना नाम है।|पट्ट्यांकडे पाहा. प्रत्येक स्वराची स्वतःची जागा आणि नाव आहे.
+Going up|ऊपर जाते हुए|वर जाताना
+Coming down|नीचे आते हुए|खाली येताना
+A tune|एक धुन|एक चाल
+Only Sa|सिर्फ़ सा|फक्त सा
+A steady Sa|स्थिर सा|स्थिर सा
+Nobody else hears this. On day 10 you will hear how far you have come.|इसे कोई और नहीं सुनता। दसवें दिन आप सुनेंगे कि कितना आगे आए।|हे दुसरे कोणी ऐकत नाही. दहाव्या दिवशी तुम्ही किती पुढे आलात ते ऐकाल.
+Aaroh: Sa, Re, Ga, Ma|आरोह: सा, रे, ग, म|आरोह: सा, रे, ग, म
+You have begun to climb: four notes, up and home.|चढ़ना शुरू हो गया: चार सुर, ऊपर और फिर घर।|चढायला सुरुवात झाली: चार स्वर, वर आणि परत घरी.
+Re and Ga|रे और ग|रे आणि ग
+Aaroh means going up. One step at a time.|आरोह यानी ऊपर जाना। एक-एक सुर करके।|आरोह म्हणजे वर जाणे. एका वेळी एक स्वर.
+Aaroh: all the way up|आरोह: पूरा ऊपर तक|आरोह: अगदी वरपर्यंत
+Pa, Dha, Ni and high Sa|प, ध, नि और तार सा|प, ध, नि आणि तार सा
+High Sa is Sa again, one floor up. If it feels tight, sing it softly.|तार सा वही सा है, एक मंज़िल ऊपर। खिंचाव लगे तो धीमे गाएँ।|तार सा म्हणजे तोच सा, एक मजला वर. ताण वाटला तर हळू गा.
+The whole aaroh|पूरा आरोह|संपूर्ण आरोह
+Avroh: coming down|अवरोह: नीचे आना|अवरोह: खाली येणे
+All the way up.|पूरा ऊपर तक।|अगदी वरपर्यंत.
+Avroh means coming down. Do not let the notes sink.|अवरोह यानी नीचे आना। सुरों को गिरने न दें।|अवरोह म्हणजे खाली येणे. स्वर उतरू देऊ नका.
+Say the names as you sing.|गाते हुए सुरों के नाम लें।|गाताना स्वरांची नावे घ्या.
+Your first alankar. Singers practise these every day.|आपका पहला अलंकार। गायक रोज़ इनका रियाज़ करते हैं।|तुमचा पहिला अलंकार. गायक रोज यांचा रियाज करतात.
+Each note twice|हर सुर दो बार|प्रत्येक स्वर दोनदा
+An alankar is a small shape that climbs. Touch each note again, gently.|अलंकार सुरों का छोटा रूप है जो ऊपर चढ़ता है। हर सुर को हल्के से दोबारा छुएँ।|अलंकार म्हणजे वर चढणारा स्वरांचा छोटा आकार. प्रत्येक स्वराला हलकेच पुन्हा स्पर्श करा.
+Two alankars are yours.|दो अलंकार आपके हो गए।|दोन अलंकार तुमचे झाले.
+Ready for your first raag|पहले राग के लिए तैयार|पहिल्या रागासाठी तयार
+Your notes are firm. Tomorrow you meet your first raag, Bhupali.|आपके सुर पक्के हैं। कल आप अपने पहले राग भूपाली से मिलेंगे।|तुमचे स्वर पक्के झाले. उद्या तुमचा पहिला राग, भूपाळी.
+Sing aaroh and avroh, twice.|आरोह और अवरोह दो बार गाएँ।|आरोह आणि अवरोह दोनदा गा.
+You know what {} is, and how it moves.|अब आप जानते हैं कि {1} क्या है और कैसे चलता है।|{1} काय आहे आणि कसा चालतो ते तुम्हाला कळले.
+First get to know it. Then sing it.|पहले इसे जानें। फिर गाएँ।|आधी त्याची ओळख करून घ्या. मग गा.
+Tap each one and only listen.|हर एक को दबाएँ और सिर्फ़ सुनें।|प्रत्येक दाबा आणि फक्त ऐका.
+Its notes|इसके सुर|याचे स्वर
+Five notes. No Ma, no Ni|पाँच सुर। न म, न नि|पाच स्वर. म नाही, नि नाही
+Its mood|इसका भाव|याचा भाव
+Calm and devotional|शांत और भक्ति भरा|शांत आणि भक्तिमय
+When it is sung|कब गाते हैं|कधी गातात
+Early night, about 7 to 9|रात का पहला पहर, लगभग 7 से 9|रात्रीची सुरुवात, साधारण 7 ते 9
+Its main note|इसका मुख्य सुर|याचा मुख्य स्वर
+Ga. Rest here|ग। यहाँ ठहरें|ग. इथे थांबा
+Pa. Rest here|प। यहाँ ठहरें|प. इथे थांबा
+Its phrase|इसकी पकड़|याची पकड
+Its song|इसकी बंदिश|याची बंदिश
+{} steps over Ma and Ni.|{1} म और नि को छोड़ देता है।|{1} म आणि नि वगळतो.
+Sargam in {}|{1} में सरगम|{1} मध्ये सरगम
+Your alankars now belong to {}.|आपके अलंकार अब {1} के हो गए।|तुमचे अलंकार आता {1} चे झाले.
+Only the notes of {}.|सिर्फ़ {1} के सुर।|फक्त {1} चे स्वर.
+Your ear knows {}.|आपका कान {1} को पहचानता है।|तुमचा कान {1} ओळखतो.
+Which note of {} is it?|यह {1} का कौन सा सुर है?|हा {1} चा कोणता स्वर आहे?
+Alaap: the first four phrases|आलाप: पहले चार टुकड़े|आलाप: पहिले चार तुकडे
+Four slow phrases|चार धीमे टुकड़े|चार संथ तुकडे
+Alaap: up to the high Sa, and home|आलाप: तार सा तक, और वापस घर|आलाप: तार सा पर्यंत, आणि परत घरी
+Four higher phrases|चार ऊँचे टुकड़े|चार वरचे तुकडे
+The song in sargam: first half|सरगम में बंदिश: पहला आधा|सरगममध्ये बंदिश: पहिला अर्धा भाग
+This half of a song is called the sthayi.|बंदिश के इस आधे हिस्से को स्थायी कहते हैं।|बंदिशीच्या या अर्ध्या भागाला स्थायी म्हणतात.
+Two lines, in note names|दो पंक्तियाँ, सुरों के नाम से|दोन ओळी, स्वरांच्या नावांनी
+Once more|एक बार फिर|पुन्हा एकदा
+With the tabla|तबले के साथ|तबल्यासोबत
+You sang with Teentaal, the most used beat of all.|आपने तीनताल के साथ गाया, जो सबसे ज़्यादा बजने वाला ताल है।|तुम्ही तीनतालासोबत गायलात, सर्वात जास्त वापरला जाणारा ताल.
+The song in sargam: second half|सरगम में बंदिश: दूसरा आधा|सरगममध्ये बंदिश: दुसरा अर्धा भाग
+The antara goes high and comes home. You know every line.|अंतरा ऊपर जाता है और घर लौटता है। अब हर पंक्ति आपको आती है।|अंतरा वर जातो आणि घरी परततो. आता प्रत्येक ओळ तुम्हाला येते.
+Two more lines|दो और पंक्तियाँ|आणखी दोन ओळी
+Your first raag, and your first song. Next comes Yaman.|आपका पहला राग और पहली बंदिश। अब यमन।|तुमचा पहिला राग आणि पहिली बंदिश. आता यमन.
+All seven, with a raised Ma|सातों, और म तीव्र|सातही, आणि म तीव्र
+Loving and peaceful|प्रेम भरा और शांत|प्रेमळ आणि शांत
+The first part of the night|रात का पहला पहर|रात्रीचा पहिला प्रहर
+First the way up, then the way down.|पहले चढ़ना, फिर उतरना।|आधी चढणे, मग उतरणे.
+Two raags, two songs. Next comes Kafi.|दो राग, दो बंदिशें। अब काफ़ी।|दोन राग, दोन बंदिशी. आता काफी.
+All seven, with a soft Ga and Ni|सातों, और ग व नि कोमल|सातही, आणि ग व नि कोमल
+Tender, like a folk song|कोमल, लोकगीत जैसा|हळवा, लोकगीतासारखा
+Late evening, about 9 to 12|रात का दूसरा पहर, लगभग 9 से 12|रात्रीचा दुसरा प्रहर, साधारण 9 ते 12
+This was you on day 3. This is you now.|यह तीसरे दिन के आप थे। यह आज के आप हैं।|हे तिसऱ्या दिवशीचे तुम्ही. हे आजचे तुम्ही.
+First you hear what a note is. Two days are only for Sa, your home note. Then you go up, which is called aaroh, and come down, which is avroh.|पहले आप सुनेंगे कि सुर क्या होता है। दो दिन सिर्फ़ सा के लिए हैं, जो आपका मूल सुर है। फिर ऊपर जाएँगे, जिसे आरोह कहते हैं, और नीचे आएँगे, जिसे अवरोह कहते हैं।|आधी स्वर म्हणजे काय ते ऐका. दोन दिवस फक्त सा साठी, तो तुमचा मूळ स्वर. मग वर जायचे, त्याला आरोह म्हणतात, आणि खाली यायचे, त्याला अवरोह म्हणतात.
+Two alankars|दो अलंकार|दोन अलंकार
+An alankar is a small shape that climbs step by step. Sa Sa, Re Re. Then Sa Re Ga, Re Ga Ma. They make your notes firm for the raags.|अलंकार सुरों का छोटा रूप है जो सुर-दर-सुर चढ़ता है। सा सा, रे रे। फिर सा रे ग, रे ग म। इनसे रागों के लिए सुर पक्के होते हैं।|अलंकार म्हणजे एकेका स्वराने वर चढणारा छोटा आकार. सा सा, रे रे. मग सा रे ग, रे ग म. यांनी रागांसाठी स्वर पक्के होतात.
+A raag is a family of notes with its own mood. Bhupali has five notes and is sung in the early night. You learn its aaroh, avroh and sargam, then its alaap.|राग सुरों का एक परिवार है जिसका अपना भाव होता है। भूपाली में पाँच सुर हैं और इसे रात के पहले पहर में गाते हैं। आप इसका आरोह, अवरोह और सरगम सीखेंगे, फिर आलाप।|राग म्हणजे स्वतःचा भाव असलेले स्वरांचे कुटुंब. भूपाळीत पाच स्वर आहेत आणि तो रात्रीच्या सुरुवातीला गातात. त्याचा आरोह, अवरोह आणि सरगम शिका, मग आलाप.
+Your first song, line by line in sargam, then with tabla, then with its words about an evening and its stars.|आपकी पहली बंदिश, सरगम में एक-एक पंक्ति, फिर तबले के साथ, फिर साँझ और तारों वाले बोलों के साथ।|तुमची पहिली बंदिश, सरगममध्ये एकेक ओळ, मग तबल्यासोबत, मग संध्याकाळ आणि ताऱ्यांच्या शब्दांसह.
+A tune about lamps and a quiet night, first in sargam, then with words.|दीयों और शांत रात की बंदिश, पहले सरगम में, फिर बोलों के साथ।|दिवे आणि शांत रात्रीची बंदिश, आधी सरगममध्ये, मग शब्दांसह.
+A song of colour and spring, first in sargam, then with words.|रंग और फागुन की बंदिश, पहले सरगम में, फिर बोलों के साथ।|रंग आणि वसंताची बंदिश, आधी सरगममध्ये, मग शब्दांसह.
+Know your notes, Sa, aaroh and avroh in ten days.|दस दिन में सुर, सा, आरोह और अवरोह पहचानें।|दहा दिवसांत स्वर, सा, आरोह आणि अवरोह ओळखा.
+Bhupali, Yaman and Kafi, two weeks each, with a song.|भूपाली, यमन और काफ़ी, हर एक के दो हफ़्ते, अपनी बंदिश के साथ।|भूपाळी, यमन आणि काफी, प्रत्येकी दोन आठवडे, बंदिशीसह.
+Ten minutes a day.|रोज़ दस मिनट।|रोज दहा मिनिटे.
+Perform|प्रस्तुति|सादरीकरण
+Choose one raag and sing it for five minutes.|एक राग चुनें और उसे पाँच मिनट गाएँ।|एक राग निवडा आणि तो पाच मिनिटे गा.
+Get ready for raags|रागों की तैयारी|रागांची तयारी
+Section 1 of 3: Get ready for raags|भाग 1/3: रागों की तैयारी|भाग 1/3: रागांची तयारी
+In ten days you begin your first raag.|दस दिन में आप पहला राग शुरू करेंगे।|दहा दिवसांत तुम्ही पहिला राग सुरू कराल.
+First you learn to hear a note and to sing it back. Ten easy minutes a day.|पहले सुर को सुनना और वैसा ही गाना सीखें। रोज़ दस आसान मिनट।|आधी स्वर ऐकायला आणि तसाच गायला शिका. रोज दहा सोपी मिनिटे.
+Days {n} to {n}|दिन {1} से {2}|दिवस {1} ते {2}
+Meet the notes, and hold your home note, Sa|सुरों से मिलें, और अपना मूल सुर सा थामें|स्वरांना भेटा, आणि तुमचा मूळ स्वर सा धरा
+Two alankars, and you are ready|दो अलंकार, और आप तैयार हैं|दोन अलंकार, आणि तुम्ही तयार
+Section 2 of 3: Raags|भाग 2/3: राग|भाग 2/3: राग
+Two weeks for each raag. First you get to know it, then you sing it.|हर राग के दो हफ़्ते। पहले उसे जानें, फिर गाएँ।|प्रत्येक रागाला दोन आठवडे. आधी त्याची ओळख, मग गायन.
+Five notes, and your first song|पाँच सुर, और आपकी पहली बंदिश|पाच स्वर, आणि तुमची पहिली बंदिश
+The great evening raag, with its song|शाम का महान राग, अपनी बंदिश के साथ|संध्याकाळचा महान राग, त्याच्या बंदिशीसह
+Soft notes, and a song of spring|कोमल सुर, और फागुन की बंदिश|कोमल स्वर, आणि वसंताची बंदिश
+Section 3 of 3: First performance|भाग 3/3: पहली प्रस्तुति|भाग 3/3: पहिले सादरीकरण
+Choose one raag, and perform it.|एक राग चुनें, और उसे प्रस्तुत करें।|एक राग निवडा, आणि तो सादर करा.
+Everything in it you have already sung. Now you put it together.|इसमें सब कुछ आप पहले गा चुके हैं। अब उसे जोड़ना है।|यातले सगळे तुम्ही आधीच गायले आहे. आता ते एकत्र जोडायचे.
+Open the raag, and learn a quick run|राग की शुरुआत करें, और एक तान सीखें|रागाची सुरुवात करा, आणि एक तान शिका
+More runs, and a cycle of your own|और तानें, और एक आवर्तन आपका अपना|आणखी ताना, आणि एक आवर्तन तुमचे स्वतःचे
+Put it together, and sing for five minutes|सब जोड़ें, और पाँच मिनट गाएँ|सगळे जोडा, आणि पाच मिनिटे गा
+What is a taan?|तान क्या है?|तान म्हणजे काय?
+A quick run of notes inside the song.|बंदिश के बीच सुरों की तेज़ दौड़।|बंदिशीच्या मध्ये स्वरांची जलद धाव.
+You learn it slowly, note by note. The speed comes by itself.|इसे धीरे-धीरे, सुर-दर-सुर सीखेंगे। गति अपने आप आती है।|ती सावकाश, एकेक स्वराने शिका. वेग आपोआप येतो.
+The same notes both times.|दोनों बार वही सुर।|दोन्ही वेळा तेच स्वर.
+Hear it slowly|धीमे सुनें|सावकाश ऐका
+Hear it quick|तेज़ सुनें|जलद ऐका
+All {n} lessons are open|सभी {1} पाठ खुले हैं|सर्व {1} धडे खुले आहेत
+Lesson {n} of {n}|{2} में से पाठ {1}|{2} पैकी धडा {1}
+{n} of {n} days|{2} में से {1} दिन|{2} पैकी {1} दिवस
+You are in lesson {n}, day {n} of {n}|आप पाठ {1} में हैं, {3} में से दिन {2}|तुम्ही धडा {1} मध्ये आहात, {3} पैकी दिवस {2}
+You are here, day {n} of {n}|आप यहाँ हैं, {2} में से दिन {1}|तुम्ही इथे आहात, {2} पैकी दिवस {1}
+Section {n}: {}. Lesson {n}, day {n} of {n}|भाग {1}: {2}। पाठ {3}, {5} में से दिन {4}|भाग {1}: {2}. धडा {3}, {5} पैकी दिवस {4}
+11 lessons in three sections|तीन भागों में 11 पाठ|तीन भागांत 11 धडे
+A few short screens, with sound|कुछ छोटे परदे, आवाज़ के साथ|काही छोटे पडदे, आवाजासह
+What a performance is made of|प्रस्तुति किन चीज़ों से बनती है|सादरीकरण कशाचे बनते
+You held your home note for three days|आपने तीन दिन अपना मूल सुर साधा|तुम्ही तीन दिवस तुमचा मूळ स्वर साधलात
+Held your home note for three days|तीन दिन अपना मूल सुर साधा|तीन दिवस मूळ स्वर साधला
 `;

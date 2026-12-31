@@ -61,9 +61,9 @@ const surEnd = (n, before_ = 0) => {
 ICON.share = '<path d="M12 15V4M8 7.500 12 3.500l4 4M6 11.500H5.500a1.500 1.500 0 0 0-1.500 1.500v6a1.500 1.500 0 0 0 1.500 1.500h13a1.500 1.500 0 0 0 1.500-1.500v-6a1.500 1.500 0 0 0-1.500-1.500H18"/>';
 const upTo = (a, b) => { for (let i = a; i <= b; i++) if (!S.done[i]) return false; return true; }, sungMin = () => Object.values(S.log || {}).reduce((a, b) => a + b, 0) / 60, rowMax = () => Math.max(longestRow(), surRow());
 const WINS = { // big words of the picture, what for, when it is reached
-  first: ['Day 1', 'You sang your first lesson', () => Object.keys(S.done).length > 0], row3: ['3 days', 'You sang three days in a row', () => rowMax() >= 3], sa: ['Sa', 'You finished lesson 1, your home note', () => upTo(1, 7)],
+  first: ['Day 1', 'You sang your first lesson', () => Object.keys(S.done).length > 0], row3: ['3 days', 'You sang three days in a row', () => rowMax() >= 3], sa: ['Sa', 'You held your home note for three days', () => upTo(1, 3)],
   row7: ['7 days', 'You sang a whole week in a row', () => rowMax() >= 7], sur: ['90+', 'You scored 90 or more in Sur of the day', () => !!S.surs], hold: ['10 seconds', 'You held one steady note for 10 seconds', () => (S.voice?.hold || 0) >= 10],
-  hour: ['1 hour', 'You practised for one hour in all', () => sungMin() >= 60], seven: ['7 notes', 'You sang all seven notes', () => upTo(29, 35)], row21: ['21 days', 'You sang 21 days in a row', () => rowMax() >= 21], raag: ['Raag', 'You finished your first week in a raag', () => upTo(71, 77)],
+  hour: ['1 hour', 'You practised for one hour in all', () => sungMin() >= 60], seven: ['7 notes', 'You sang all seven notes', () => upTo(4, 7)], row21: ['21 days', 'You sang 21 days in a row', () => rowMax() >= 21], raag: ['Raag', 'You finished your first week in a raag', () => upTo(11, 17)],
 };
 const newWon = (quietly) => { const W = (S.won ??= {}), L = Object.keys(WINS).filter((k) => !W[k] && WINS[k][2]()); for (const k of L) W[k] = Date.now(); if (L.length && !quietly) save(); return L; };
 if (!S.won) newWon(1); // what was reached before this page existed is simply there
