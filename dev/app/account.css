@@ -6,8 +6,8 @@
 @media(prefers-reduced-motion:no-preference){.notice.fresh [data-note=go]{animation:glow 2.4s ease-out infinite}@keyframes glow{from{box-shadow:0 0 0 0 #2b1a0866}60%,to{box-shadow:0 0 0 9px #2b1a0800}}}
 .wide.del{color:var(--bad)} /* the same shape as its neighbours, red words */
 /* the ask to sign up on the opening screen: two wide buttons, one above the other on a phone, side by side where there is room */
-.notice.joins{padding:18px}.notice.joins b{font-size:20px}.notice.joins div{display:grid;gap:8px}.notice.joins button{min-height:52px;font-size:18px;border-radius:26px}.notice.joins #hs{min-height:44px;font-size:16px;padding-inline:4px;color:var(--act);text-decoration:underline;text-underline-offset:4px;grid-column:1/-1}.notice.joins #hl,.notice.joins .ltr{min-height:46px;font-size:16px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--hair)}
-@media(min-width:480px){.notice.joins div{grid-template-columns:1fr 1fr}.notice.joins #hl,.notice.joins .ltr{min-height:52px}}
+.notice.joins{padding:18px}.notice.joins b{font-size:20px}.notice.joins div{display:grid;gap:8px}.notice.joins button{min-height:52px;font-size:18px;border-radius:26px}.notice.joins #hs{min-height:44px;font-size:16px;padding-inline:4px;color:var(--act);text-decoration:underline;text-underline-offset:4px;grid-column:1/-1}.notice.joins #hl{min-height:46px;font-size:16px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--hair)}
+@media(min-width:480px){.notice.joins div{grid-template-columns:1fr 1fr}.notice.joins #hl{min-height:52px}}
 /* on a low window the ornament gives way, so that the button is seen without scrolling */
 @media(max-height:720px){.hi .wel:has(+.notice.joins) .str{height:min(9vh,60px)}.hi .wel:has(+.notice.joins){margin:0;gap:6px}}@media(max-height:600px){.hi .wel:has(+.notice.joins) .str{display:none}}
 .two{display:flex;justify-content:center;gap:6px}.full{width:100%}
@@ -45,3 +45,5 @@
 .tick{display:flex;gap:12px;align-items:flex-start;margin:16px 0 4px;font-size:16px;line-height:1.4;cursor:pointer}.tick input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--act)}.yn{display:grid;gap:10px}#sheet .yn .go{margin:0}
 /* after a message: the kind word, and the offer of a notification (chat.js, bell.js) */
 .cwait{margin-top:14px;padding:14px 16px;border-radius:20px;background:var(--panel)}.cwait p{margin:0;font-size:16px;line-height:1.45}.cbell:not(:empty),.rbell:not(:empty){margin-top:10px}.rbell:not(:empty){margin-bottom:16px}.cbell .wide,.rbell .wide{width:100%}
+/* the opening screen without an account: everything open (the course first, one wide button) or only lesson 1 (a lock on what is closed) */
+.pick.all{padding:20px}.pick.all>span{padding:0!important}.pick.all .go{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px}.hi .wel:has(~.pick.all) .str{height:min(9vh,72px)}.hi .wel:has(~.pick.all){margin:0;gap:6px}.hi .lang~.wel:has(~.pick.all) .str{height:min(7vh,56px)}.notice.joins>span>b{font-size:26px;letter-spacing:-.03em;line-height:1.15;margin-bottom:4px}.pick .lockd{background:var(--tint);color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair)}
