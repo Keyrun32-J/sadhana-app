@@ -59,7 +59,7 @@ const Hook = (() => {
     q.textContent = 'Hum any note.'; say.textContent = 'Hum: mmm'; fill.setAttribute('stroke-dasharray', '0 200'); note.textContent = sample ? 'Sample voice: the microphone is not on.' : 'Whatever feels easy. There is no wrong note.'; const l = []; let held = 0, home = null, then = performance.now(), t0 = then, quiet = then;
     while (held < 3) {
       await pause(.033); if (!on()) return false; const now = performance.now(), dt = Math.min(.1, (now - then) / 1000), s = sample ? (now - t0 < 1500 ? null : -2 + .1 * Math.sin(now / 95)) : Voice.hear(); then = now;
-      if (s === null) { if (now - quiet > 500) say.textContent = held ? 'Breathe, and hum again' : 'Hum: mmm'; if (now - quiet > 1200 && home === null) l.length = 0; if (now - quiet > 9000) note.textContent = 'I cannot hear you yet. Come closer and hum a little louder.'; continue; }
+      if (s === null) { if (now - quiet > 500) say.textContent = held ? 'Hum again' : 'Hum: mmm'; if (now - quiet > 1200 && home === null) l.length = 0; if (now - quiet > 9000) note.textContent = 'I cannot hear you yet. Come closer and hum a little louder.'; continue; }
       quiet = now; if (home === null) { l.push([now, s]); while (now - l[0][0] > 900) l.shift(); const x = l.map((v) => v[1]).sort((a, b) => a - b), n = x.length; say.textContent = 'Good. Keep going'; if (n > 17 && now - l[0][0] > 750 && x[Math.floor(n * .9)] - x[Math.floor(n * .1)] < 1.2) { home = x[n >> 1]; held = .75; } }
       else { const d = ((s - home + 6) % 12 + 12) % 12 - 6, ok = Math.abs(d) < .9; if (ok) held += dt; say.textContent = ok ? 'Yes. Stay there' : 'Come back to your note'; }
       fill.setAttribute('stroke-dasharray', `${Math.min(100, held / 3 * 100)} 200`);
