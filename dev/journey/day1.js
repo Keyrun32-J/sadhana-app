@@ -8,7 +8,7 @@ const Day1 = (() => {
     ['ease', 0, 'Did that feel easy?', BALL('b3', 'Sa'), 'Your Sa should feel as easy as talking.', '<button class="go" data-ease="0">Yes, easy</button><div class="two"><button data-ease="-2">Too high</button><button data-ease="2">Too low</button></div>'],
     ['ear', 1, 'Did the note go up or down?', '<div class="pair"><i></i><i></i></div>', 'Just listen. Your ear already knows.', '<div class="two big2"><button data-up="1">Up</button><button data-up="0">Down</button></div><button class="later" id="ag1">Hear it again</button>'],
     ['stay', 2, 'Stay with your note.', BALL('b4', 'Sa'), 'The tanpura holds your Sa. Hum whenever you like. Nothing is counted here.', '<a class="go" href="#10">Finish day 1</a>'],
-    ['done', 2, 'Day 1 is done.', '<div class="line1"></div>', '', '<a class="go" href="#4">Done</a>']];
+    ['done', 2, 'Day 1 is done.', '<div class="line1"></div>', '', '<a class="go" href="#11">Go on</a>']];
   const html = () => PARTS.map(([id, i, h, mid, say, low], k) => `<div data-s="${6 + k}" class="sc d1" id="d-${id}">${id === 'done' ? '' : top(i)}<h1>${h}</h1><div class="mid1">${mid}<p class="ok w1" role="status">&nbsp;</p><p class="s1">${say}</p></div><div class="low">${low}</div></div>`).join('');
   let trace = [], held = 0; const near = (s) => ((s - Hook.sa + 6) % 12 + 12) % 12 - 6, el = (b, q) => b.querySelector(q), word = (b, t, ok = true) => { const e = el(b, '.w1'); if (e.textContent !== t) e.textContent = t; e.style.setProperty('color', ok ? '#8be3c4' : '#fff', 'important'); };
   const QUICK = /quick/.test(location.search), voice = async (b, on) => (Voice.on || Hook.declined ? true : Hook.listen(b, on));
@@ -42,5 +42,5 @@ const Day1 = (() => {
     word(b, real ? `${Math.max(1, Math.round(held))} seconds on your note` : 'On your note'); el(b, '.s1').innerHTML = `${real ? 'This line is your voice today.' : 'This line is a sample voice.'} Green is where it met your Sa.<br><br><b>Tomorrow:</b> your hum opens into a full, singing sound.`; };
   const go = (n, b, on, k) => { Voice.drone(null); return [hum, null, ear, stay, done][n - 6]?.(b, on, k); };
   document.addEventListener('click', (e) => { const x = e.target.closest('[data-ease]'), h = e.target.closest('.hurt'); if (x) { const d = +x.dataset.ease; if (d) Hook.sa += d; location.hash = d ? (location.hash === '#6.1' ? '#6.2' : '#6.1') : '#6.3'; } if (h) { const s = h.closest('.sc').querySelector('.s1'); s.innerHTML = '<b>Then rest now.</b> Singing should never hurt. Drink some water, and come back tomorrow, softer.'; } });
-  return { html, go };
+  return { html, go, get held() { return held; } };
 })();
