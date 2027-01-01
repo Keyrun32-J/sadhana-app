@@ -7,11 +7,17 @@ const Voice = (() => {
     await wake(); if (notes) return; notes = await ac.decodeAudioData(await (await fetch('../app/notes.mp3')).arrayBuffer());
     const x = notes.getChannelData(0); while (first < x.length && Math.abs(x[first]) < .004) first++; first /= notes.sampleRate;
   };
-  const play = async (semi, sec) => {
-    await load(); const k = Math.max(0, Math.min(KEYS - 1, Math.floor((semi - LOW) / 2))), r = 2 ** ((semi - LOW - 2 * k) / 12), s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + .05;
-    s.buffer = notes; s.playbackRate.value = r; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.9, t + .06); g.gain.setValueAtTime(.9, t + sec - .4); g.gain.linearRampToValueAtTime(0, t + sec); s.connect(g).connect(ac.destination); s.start(t, first + k * 6, (sec + .1) * r);
-    await new Promise((ok) => setTimeout(ok, sec * 1000 + 50 + (ac.outputLatency || 0) * 1000));
+  // A note never stops short (KJ, 2027-01-01): it fades over its last `tail` seconds. The recording holds 5.4 seconds; a longer note goes over softly into a second copy of it
+  const FADE = Float32Array.from({ length: 64 }, (_, i) => (1 - i / 63) ** 2), IN = Float32Array.from({ length: 32 }, (_, i) => Math.sin(i / 31 * Math.PI / 2)), OUT = IN.slice().reverse(); let ringing = [];
+  const play = async (semi, sec, tail = Math.min(.6, sec / 2)) => {
+    await load(); const k = Math.max(0, Math.min(KEYS - 1, Math.floor((semi - LOW) / 2))), r = 2 ** ((semi - LOW - 2 * k) / 12), g = ac.createGain(), t = ac.currentTime + .05, held = 5.2 / r, lap = .8;
+    const part = (at, skip, join, on) => { const s = ac.createBufferSource(), p = ac.createGain(); s.buffer = notes; s.playbackRate.value = r; if (join) p.gain.setValueCurveAtTime(IN, at, lap); if (on) p.gain.setValueCurveAtTime(OUT, at + held - skip - lap, lap); s.connect(p).connect(g); s.start(at, first + k * 6 + skip * r, (held - skip) * r); return s; };
+    const src = []; for (let at = t, skip = 0; ;) { const on = at + held - skip < t + sec; src.push(part(at, skip, skip, on)); if (!on) break; at += held - skip - lap; skip = 1; }
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.9, t + .06); g.gain.setValueCurveAtTime(FADE.map((x) => x * .9), t + sec - tail, tail); const out = ac.createGain(); g.connect(out).connect(ac.destination); src.at(-1).stop(t + sec + .05); const me = { out }; ringing.push(me);
+    await new Promise((ok) => setTimeout(ok, sec * 1000 + 50 + (ac.outputLatency || 0) * 1000)); ringing = ringing.filter((x) => x !== me);
   };
+  // when somebody moves on in the middle of a note
+  const hush = (sec = .7) => { for (const { out } of ringing) { const t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(0, t, sec / 4); } ringing = []; };
   // the same settings as in the app: with echo cancelling an Android phone treats the sound as a phone call
   const open = async () => {
     await wake(); if (mic) return; const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
@@ -20,5 +26,5 @@ const Voice = (() => {
   const shut = () => { mic?.getTracks().forEach((t) => t.stop()); mic = null; };
   let last = 0;
   const hear = () => { if (!mic) return null; an.getFloatTimeDomainData(buf); const f = pitch(half(buf), ac.sampleRate / 2, last); last = f || 0; return f && loud > .002 ? 12 * Math.log2(f / D3) : null; };
-  return { wake, load, play, open, shut, hear, get on() { return !!mic; } };
+  return { wake, load, play, hush, open, shut, hear, get on() { return !!mic; } };
 })();

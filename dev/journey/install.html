@@ -42,10 +42,11 @@ h1{font-size:clamp(36px,11vw,46px);line-height:1.08;letter-spacing:-.035em;font-
 let run = 0; const all = [...document.querySelectorAll('[data-s]')], $ = (i) => document.getElementById(i), off = 4;
 Hook.draw(all[3], Hook.LAST, '', true);
 const show = async () => {
+  Voice.hush();
   const [n, k] = (location.hash.slice(1) || '0').split('.').map((x, i) => Math.min(i ? Hook.LAST : off, +x || 0)), me = ++run, on = () => me === run; all.forEach((e, i) => e.classList.toggle('on', i === n)); scrollTo(0, 0); if (n !== 1) Voice.shut();
   if (n === 2) { Hook.draw(all[n], k || 0, (k || 0) < Hook.LAST ? `2.${(k || 0) + 1}` : 3); Hook.tell(all[n], k || 0, on); } // #2, #2.1, #2.2: the moments of the story
   if (n === 1) { await Hook.listen(); if (on() && await Hook.hum(on, $('q'), $('say'), document.querySelector('.fl'), $('note'))) location.hash = '#2'; }
 };
 // the icon, and going on without installing, lead to first.html, step 4
-document.addEventListener('click', (e) => { if (e.target.closest('.again')) return Hook.tell(all[2], +location.hash.split('.')[1] || 0, ((me) => () => me === run)(run)); const b = e.target.closest('[data-go]'); if (b && /off|in/.test(b.dataset.go)) location.href = 'first.html'; else if (b) location.hash = '#' + b.dataset.go; }); addEventListener('hashchange', show); show();
+document.addEventListener('click', (e) => { if (e.target.closest('.again')) return Hook.tell(all[2], +location.hash.split('.')[1] || 0, ((me) => () => me === run)(run)); const b = e.target.closest('[data-go]'); if (b && /off|in/.test(b.dataset.go)) { Voice.hush(.4); setTimeout(() => { location.href = 'first.html'; }, 400); } else if (b) location.hash = '#' + b.dataset.go; }); addEventListener('hashchange', show); show();
 </script></body></html>

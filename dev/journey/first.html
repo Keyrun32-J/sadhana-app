@@ -45,6 +45,7 @@ h1{font-size:clamp(36px,11vw,46px);line-height:1.08;letter-spacing:-.035em;font-
 // #0: has hummed (install.html and iphone.html lead here), #1: has not. #2 hum and #3 to #3.3 story are the agreed screens (hook.js)
 let run = 0; const all = [...document.querySelectorAll('[data-s]')], $ = (i) => document.getElementById(i);
 const show = async () => {
+  Voice.hush();
   const [n, k = 0] = (location.hash.slice(1) || '0').split('.').map((x, i) => Math.min(i ? Hook.LAST : 5, +x || 0)), me = ++run, on = () => me === run; all.forEach((e, i) => e.classList.toggle('on', i === n)); scrollTo(0, 0); if (n !== 2) Voice.shut();
   if (!n) $('sun').innerHTML = Hook.pic() + '<small>Your Sa. Tap to hear it</small>';
   if (n === 3) { Hook.draw(all[3], k, k < Hook.LAST ? `3.${k + 1}` : 0, false, k < Hook.LAST ? {} : { low: () => '', go: 'Start learning' }); Hook.tell(all[3], k, on); }
