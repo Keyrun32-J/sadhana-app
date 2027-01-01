@@ -3,8 +3,8 @@
 const Hook = (() => {
   // One small story in four moments (KJ, 2027-01-01: "give them more context ... your home note ... 7 notes ... how raag bhoopali will sound with your note"; later that day: fireworks that are "mature and smart", the vocal cords as an instrument, sargam before raags). Every moment waits for a tap
   const KEY = ['D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B', 'C', 'C♯'], SUR = { 0: 'Sa', 2: 'Re', 4: 'Ga', 5: 'Ma', 7: 'Pa', 9: 'Dha', 11: 'Ni' }, W = 340;
-  const kept = sessionStorage.getItem('hum'); // the hum is kept while this tab is open, so the next page goes on from it
-  let pics = 0, sa = kept === null ? -2 : +kept, sample = kept === null, tries = 0, heard = !sample; const pause = (s) => new Promise((r) => setTimeout(r, s * 1000)), key = () => KEY[((sa % 12) + 12) % 12], spoken = () => key().replace('♯', ' sharp');
+  const kept = localStorage.getItem('journey-hum'); // the hum is kept on the phone, so the next page, or another day, goes on from it
+  let pics = 0, sa = kept === null ? -2 : +kept, sample = kept === null, tries = 0, heard = !sample, declined = false; const pause = (s) => new Promise((r) => setTimeout(r, s * 1000)), key = () => KEY[((sa % 12) + 12) % 12], spoken = () => key().replace('♯', ' sharp');
   const curve = (pts) => pts.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [a, b] = pts[i - 1], m = (a + x) / 2; return `C${m} ${b} ${m} ${y} ${x} ${y}`; }).join('');
   // a row of notes as a picture: higher notes stand higher, each with its name
   const notes = (tune, aria) => { let at = 0; const len = tune.reduce((a, n) => a + n[1], 0) - tune[tune.length - 1][1], pts = tune.map(([s, l]) => { const x = 30 + at / len * (W - 60); at += l; return [x, 158 - s * 11]; });
@@ -50,7 +50,7 @@ const Hook = (() => {
     for (;;) {
       await Promise.race([Voice.wake().catch(() => {}), pause(1)]); try { await Voice.open(); sample = false; } catch (e) { sample = true; } clearTimeout(late); if (!on()) return false; if (!sample) break;
       h.textContent = 'Sadhana cannot hear you yet.'; box.classList.add('ask'); note('Allow the microphone for this page in your browser, and try again. Your voice stays on your phone.'); const old = [...low.childNodes]; low.innerHTML = '<button class="go" data-m="1">Try again</button><button class="later" data-m="0">Just listen for now</button>';
-      const again = await new Promise((ok) => low.querySelectorAll('[data-m]').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); ok(+b.dataset.m); }; })); low.replaceChildren(...old); if (!again) break;
+      const again = await new Promise((ok) => low.querySelectorAll('[data-m]').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); ok(+b.dataset.m); }; })); low.replaceChildren(...old); if (!again) { declined = true; break; }
     }
     box.classList.remove('ask'); note(''); h.textContent = was; Voice.load().catch(() => {}); return on();
   };
@@ -64,8 +64,8 @@ const Hook = (() => {
       else { const d = ((s - home + 6) % 12 + 12) % 12 - 6, ok = Math.abs(d) < .9; if (ok) held += dt; say.textContent = ok ? 'Yes. Stay there' : 'Come back to your note'; }
       fill.setAttribute('stroke-dasharray', `${Math.min(100, held / 3 * 100)} 200`);
     }
-    sa = Math.max(-10, Math.min(19, Math.round(home))); heard = !sample; sessionStorage.setItem('hum', sa); Voice.shut(); await pause(.8); return on();
+    sa = Math.max(-10, Math.min(19, Math.round(home))); heard = !sample; localStorage.setItem('journey-hum', sa); Voice.shut(); await pause(.8); return on();
   };
   const home = async () => { await Voice.load(); Voice.hush(); await Voice.play(sa, 6, 3); };
-  return { LAST, sparks, home, pic: () => SCENES[0].pic(), draw, tell, listen, hum, get sa() { return sa; }, set sa(v) { sa = Math.max(-10, Math.min(19, v)); sessionStorage.setItem('hum', sa); }, get sample() { return sample; }, get heard() { return heard; } };
+  return { LAST, sparks, home, pic: () => SCENES[0].pic(), draw, tell, listen, hum, get sa() { return sa; }, set sa(v) { sa = Math.max(-10, Math.min(19, v)); localStorage.setItem('journey-hum', sa); }, get sample() { return sample; }, get declined() { return declined; }, get heard() { return heard; } };
 })();
