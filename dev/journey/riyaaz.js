@@ -39,9 +39,13 @@ const Riyaaz = (() => {
   // the two words that never leave the screen: whose turn it is
   const turn = (b, k, yours = 'Your turn') => { let t = el(b, '.turn1'); if (!t) { el(b, '.mid1').insertAdjacentHTML('afterbegin', '<div class="turn1" role="status"><span>Listen</span><span></span></div>'); t = el(b, '.turn1'); } const [p, q] = t.children; q.textContent = yours; p.className = k === 'listen' ? 'y' : ''; q.className = k === 'sing' ? 'y' : ''; t.style.visibility = k ? '' : 'hidden'; };
   // what happens and what to do, before every part. Goes on with a tap
-  const brief = (b, on, { step, h, what, todo, go = 'I am ready' }) => new Promise((ok) => {
-    el(b, '.brf')?.remove(); b.classList.add('brfon'); b.insertAdjacentHTML('beforeend', `<div class="brf"><p class="stp">${step}</p><h1>${h}</h1><section><h2>What happens</h2><p>${what}</p><h2>What you do</h2><ol>${todo.map((t) => `<li>${t}</li>`).join('')}</ol></section><button class="go">${go}</button></div>`);
-    el(b, '.brf .go').onclick = () => { el(b, '.brf').remove(); b.classList.remove('brfon'); Voice.wake().catch(() => {}); ok(on()); }; });
+  // after: how the exercise before went (Result.strip). why: how this one helps the singing (KJ, 2027-01-01: "after every exercise show them how they performed and then tell them do the next ... what we will do and why and how it will help them in their singing")
+  const brief = (b, on, { step, h, what, todo, why, after = '', go = 'I am ready' }) => new Promise((ok) => {
+    // with a why there are two short pages, so that nothing hides below the button: first how it went and what comes next, then what to do
+    const top = (x) => `<p class="stp">${x}</p><h1>${h}</h1>`, list = `<h2>What you do</h2><ol>${todo.map((t) => `<li>${t}</li>`).join('')}</ol>`, page = (html, label, then) => { el(b, '.brf')?.remove(); b.classList.add('brfon'); b.insertAdjacentHTML('beforeend', `<div class="brf">${html}<button class="go">${label}</button></div>`); scrollTo(0, 0); el(b, '.brf .go').onclick = then; };
+    const ready = () => { el(b, '.brf').remove(); b.classList.remove('brfon'); Voice.wake().catch(() => {}); ok(on()); };
+    if (!why) return page(`${top(step)}<section><h2>What happens</h2><p>${what}</p>${list}</section>`, go, ready);
+    page(`${after}${top(after ? 'Next: ' + step[0].toLowerCase() + step.slice(1) : step)}<section><h2>What we do</h2><p>${what}</p><h2>How it helps your singing</h2><p>${why}</p></section>`, 'Show me how', () => page(`${top(step)}<section>${list}</section>`, go, ready)); });
   const playLine = async (box, on, L, bt) => { const G = box.querySelectorAll('g'); for (const [i, n] of L.entries()) { if (!on()) return false; G.forEach((g, j) => g.classList.toggle('now', i === j)); G[i].classList.add('was'); const end = i === L.length - 1, sec = n.b * bt; Voice.play(Hook.sa + n.s, sec + (end ? 1 : .45), end ? Math.max(1.2, sec * .5) : .5); await pause(sec); } await pause(.8); G.forEach((g) => g.classList.remove('now', 'was')); return on(); };
   // one line: first the harmonium alone, then the same line with the voice
   const both = async (b, on, x, bt, sing, box = el(b, '.show1'), twice = 1) => { const L = typeof x === 'string' ? read(x) : x, s = el(b, '.s1'); box.innerHTML = row(L);
