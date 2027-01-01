@@ -1,0 +1,87 @@
+// The riyaaz section and the player every exercise shares (KJ, 2027-01-01: "their should be a section of riyaaz - where their are riyaaz for avaroh aarho. and all riyaaz which people do"; before day 2 at least 10 to 20 minutes).
+// Real: harmonium, tanpura, time kept on the phone. Every screen says what is happening and what to do. Patterns and raags are the app's own (app/course.js). Nothing is measured here yet.
+const Riyaaz = (() => {
+  const pause = (s) => new Promise((r) => setTimeout(r, s * 1000)), el = (b, q) => b.querySelector(q), GOAL = 600, QUICK = /quick/.test(location.search);
+  const time = { get s() { return +localStorage.getItem('journey-riyaaz') || 0; }, set s(v) { localStorage.setItem('journey-riyaaz', Math.round(v)); } }, mins = () => Math.floor(time.s / 60), left = () => Math.max(0, Math.ceil((GOAL - time.s) / 60));
+  const UP = "S R G M P D N S':2", DN = "S' N D P M G R S:2";
+  // id, name, day it is learned, what it is for, what happens, what to do, lines, seconds for a beat
+  const LIST = [
+    ['Begin with these', [
+      ['sa', 'Long Sa', 1, 'Makes your voice steady', 'The harmonium holds your Sa, one long note at a time.', 'Sing aa on the same note. Stay until it fades.', ['S:6'], 1],
+      ['up', 'Aaroh', 1, 'The seven notes, going up', 'The harmonium climbs from your Sa to the high Sa.', 'Sing the names as they light up: Sa Re Ga Ma Pa Dha Ni Sa.', [UP], .95],
+      ['dn', 'Avaroh', 1, 'The seven notes, coming down', 'The harmonium comes down from the high Sa to your Sa.', 'Sing the names as they light up: Sa Ni Dha Pa Ma Ga Re Sa.', [DN], .95],
+      ['both', 'Aaroh and avaroh', 1, 'Up and down, one after the other', 'First the way up, then the way down.', 'Sing the names as they light up. Up, and home again.', [UP, DN], .85]]],
+    ['Your ear', [
+      ['updown', 'Up or down?', 7, 'Hear which way the notes move', 'You hear two notes, one after the other.', 'Tap Up if the second note is higher. Tap Down if it is lower.'],
+      ['name', 'Which note is it?', 8, 'Know a note by its sound', 'You hear your Sa, and then one more note.', 'Tap the name of the second note.']]],
+    ['Your voice', [
+      ['low', 'Low notes, kharaj', 7, 'Gives your voice depth', 'The harmonium goes two steps below your Sa and comes back.', 'Sing softly. Stop going down where it feels tight.', ['S:3 N.:3 S:3', 'S:3 N.:3 D.:4', 'D.:3 N.:3 S:4'], 1],
+      ['aa', 'Aakaar', 7, 'The notes on an open aa', 'The harmonium plays aaroh and avaroh.', 'Sing every note on aa. Only think the names.', [UP, DN], .85]]],
+    ['Alankars, patterns of notes', [
+      ['twos', 'Sa Sa, Re Re', 8, 'Each note twice', 'A small pattern climbs, and comes down again.', 'Sing each name twice, the second one as clear as the first.', ['S S R R G G M M', "P P D D N N S' S'", "S' S' N N D D P P", 'M M G G R R S S'], .7],
+      ['threes', 'Sa Re Ga, Re Ga Ma', 9, 'Three notes, one step higher each time', 'Three notes climb. Then again, from one note higher.', 'Sing the names. Begin each group clearly.', ['S R G R G M', 'G M P M P D', "P D N D N S'", "S' N D N D P", 'D P M P M G', 'M G R G R S'], .7],
+      ['fours', 'Sa Re Ga Ma, Re Ga Ma Pa', 15, 'Four notes at a time', 'Four notes climb. Then again, from one note higher.', 'Sing the names, as evenly as you can.', ['S R G M R G M P', 'G M P D M P D N', "P D N S' S':4", "S' N D P N D P M", 'D P M G P M G R', 'M G R S S:4'], .65],
+      ['skips', 'Sa Ga, Re Ma', 22, 'Skip one note', 'The harmonium jumps over a note each time.', 'Aim for the note before you sing it.', ['S G R M G P M D', "P N D S' S':4", "S' D N P D M P G", 'M R G S S:4'], .7],
+      ['climb', 'Sa Re Sa Re Ga', 29, 'Two steps and a climb', 'Two notes swing, then the third one opens.', 'Swing lightly, and rest on the long note.', ['S R S R G:4', 'R G R G M:4', 'G M G M P:4', 'M P M P D:4', 'P D P D N:4', "D N D N S':4"], .65],
+      ['grow', 'Grow and come home', 36, 'One note more each time', 'The line grows by one note, and always comes home to Sa.', 'Sing the names, and land softly on Sa.', ['S R S:2', 'S R G R S:4', 'S R G M G R S:2', 'S R G M P M G R', 'S:4'], .65]]],
+    ['Raags', [
+      ['bhupali', 'Bhupali', 11, 'Its own aaroh and avaroh', 'The harmonium walks through the five notes of Bhupali.', 'Sing the names as they light up.', ["S R G P D S':2", "S' D P G R S:2", 'P G D P G R S:2'], .8],
+      ['yaman', 'Yaman', 25, 'Its own aaroh and avaroh', 'The harmonium walks through the notes of Yaman.', 'Sing the names as they light up.', ["N. R G M# D N S':2", "S' N D P M# G R S:2"], .8],
+      ['kafi', 'Kafi', 39, 'Its own aaroh and avaroh', 'The harmonium walks through the notes of Kafi.', 'Sing the names as they light up.', ["S R g M P D n S':2", "S' n D P M g R S:2"], .8],
+      ['taan', 'Taans', 53, 'Quick runs, light and even', 'The harmonium plays quick runs in Bhupali.', 'Sing on aa, light, never loud.', ['S R G P D P G R', 'S R G R S R G P', "S' D P G D P G R", 'P G R S G R S:2'], .42]]]];
+  const ALL = LIST.flatMap((g) => g[1]), of = (id) => ALL.find((x) => x[0] === id), SIT = { 10: [['sa', 2], ['up', 2], ['dn', 2], ['both', 3], ['sa', 1]], 20: [['sa', 3], ['up', 4], ['dn', 4], ['both', 7], ['sa', 2]] };
+
+  // ---- what every exercise is made of
+  const SEMI = { S: 0, R: 2, g: 3, G: 4, M: 5, P: 7, D: 9, n: 10, N: 11 }, NAME = { S: 'Sa', R: 'Re', g: 'Ga', G: 'Ga', M: 'Ma', P: 'Pa', D: 'Dha', n: 'Ni', N: 'Ni' };
+  const read = (x) => x.split(' ').map((w) => { const [, k, sharp, oct, b] = w.match(/^(\w)(#?)(['.]?)(?::(\d+))?$/); return { s: SEMI[k] + (sharp ? 1 : 0) + (oct === "'" ? 12 : oct ? -12 : 0), n: NAME[k], b: +b || 1 }; });
+  const row = (L) => { const lo = Math.min(...L.map((n) => n.s)), hi = Math.max(...L.map((n) => n.s)), y = (s) => (hi === lo ? 80 : 142 - (s - lo) / Math.max(7, hi - lo) * 112), x = (i) => (L.length === 1 ? 170 : 24 + i / (L.length - 1) * 292), big = L.length === 1;
+    return `<svg class="row1" viewBox="0 0 340 192" role="img" aria-label="${L.map((n) => n.n).join(' ')}"><path d="${L.map((n, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(n.s).toFixed(1)}`).join('')}"/>${L.map((n, i) => `<g><circle cx="${x(i).toFixed(1)}" cy="${y(n.s).toFixed(1)}" r="${big ? 46 : 13}"/><text x="${x(i).toFixed(1)}" y="${(y(n.s) + (big ? 78 : 35)).toFixed(1)}" text-anchor="middle">${n.n}</text></g>`).join('')}</svg>`; };
+  // the two words that never leave the screen: whose turn it is
+  const turn = (b, k, yours = 'Your turn') => { let t = el(b, '.turn1'); if (!t) { el(b, '.mid1').insertAdjacentHTML('afterbegin', '<div class="turn1" role="status"><span>Listen</span><span></span></div>'); t = el(b, '.turn1'); } const [p, q] = t.children; q.textContent = yours; p.className = k === 'listen' ? 'y' : ''; q.className = k === 'sing' ? 'y' : ''; t.style.visibility = k ? '' : 'hidden'; };
+  // what happens and what to do, before every part. Goes on with a tap
+  const brief = (b, on, { step, h, what, todo, go = 'I am ready' }) => new Promise((ok) => {
+    el(b, '.brf')?.remove(); b.classList.add('brfon'); b.insertAdjacentHTML('beforeend', `<div class="brf"><p class="stp">${step}</p><h1>${h}</h1><section><h2>What happens</h2><p>${what}</p><h2>What you do</h2><ol>${todo.map((t) => `<li>${t}</li>`).join('')}</ol></section><button class="go">${go}</button></div>`);
+    el(b, '.brf .go').onclick = () => { el(b, '.brf').remove(); b.classList.remove('brfon'); Voice.wake().catch(() => {}); ok(on()); }; });
+  const playLine = async (box, on, L, bt) => { const G = box.querySelectorAll('g'); for (const [i, n] of L.entries()) { if (!on()) return false; G.forEach((g, j) => g.classList.toggle('now', i === j)); G[i].classList.add('was'); const end = i === L.length - 1, sec = n.b * bt; Voice.play(Hook.sa + n.s, sec + (end ? 1 : .45), end ? Math.max(1.2, sec * .5) : .5); await pause(sec); } await pause(.8); G.forEach((g) => g.classList.remove('now', 'was')); return on(); };
+  // one line: first the harmonium alone, then the same line with the voice
+  const both = async (b, on, x, bt, sing, box = el(b, '.show1'), twice = 1) => { const L = read(x), s = el(b, '.s1'); box.innerHTML = row(L);
+    turn(b, 'listen', 'Sing with it'); s.innerHTML = 'Only listen. Do not sing yet.'; await pause(.6); if (!await playLine(box, on, L, bt)) return false;
+    for (let i = 0; i < twice; i++) { turn(b, 'sing', 'Sing with it'); s.innerHTML = sing; await pause(.9); if (!await playLine(box, on, L, bt)) return false; } return true; };
+
+  const ring = () => `<svg class="rg1" viewBox="0 0 120 120" role="img" aria-label="${mins()} of 10 minutes"><circle cx="60" cy="60" r="52"/><circle class="f" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="${Math.min(100, time.s / GOAL * 100)} 200" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle">${mins()}</text><text class="u" x="60" y="86" text-anchor="middle">${mins() < 10 ? 'of 10 min' : 'minutes'}</text></svg>`;
+  const html = () => `<div data-s="15" class="sc ry"></div><div data-s="16" class="sc d1" id="d-play"></div>`;
+  const page = (b) => { const need = left(), day = 2; b.innerHTML = `<div class="top1"><button data-go="14">Back</button><b>Riyaaz</b><i></i></div><div class="st15">${ring()}<div><h1>${need ? 'Before day 2' : 'Ready for day 2'}</h1><p>${need ? `Practise ${need === 10 ? 'at least 10' : `${need} more`} minute${need === 1 ? '' : 's'}. In one go, or in parts.` : 'Your riyaaz is done. More is always welcome.'}</p></div></div>
+    <section class="sit"><h2>Guided riyaaz</h2><p>Tap a length. Sadhana leads you through Long Sa, aaroh and avaroh, one after the other.</p><div class="two big2"><button data-go="16.10">10 minutes</button><button data-go="16.20">20 minutes</button></div></section><p class="or">Or choose one exercise</p>
+    ${LIST.map(([t, l]) => `<h2>${t}</h2><ul>${l.map((x) => `<li><button data-go="16.${100 + ALL.indexOf(x)}" class="${x[2] > day ? 'off1' : ''}"><span><b>${x[1]}</b><small>${x[3]}</small></span><em>${x[2] > day ? `Opens on day ${x[2]}` : '3 min'}</em></button></li>`).join('')}</ul>`).join('')}`; };
+  const shell = (b, h) => { b.innerHTML = `<div class="top1"><button data-go="15">Stop</button><span class="lf1"></span><button class="slow1" aria-pressed="false">Slower</button></div><h1>${h}</h1><div class="mid1"><div class="show1"></div><p class="ok w1" role="status"></p><p class="s1"></p></div><div class="low"></div>`; };
+  const end = (b, next) => { const need = left(); el(b, '.top1').style.visibility = 'hidden'; el(b, 'h1').textContent = 'Well done.'; turn(b); el(b, '.show1').innerHTML = ring(); el(b, '.w1').textContent = ''; el(b, '.s1').innerHTML = need ? `<b>${need} more minute${need === 1 ? '' : 's'}</b>, and you are ready for day 2. Do them now, or later today.` : '<b>You are ready for day 2.</b> Rest your voice now, and drink some water.'; el(b, '.low').innerHTML = `${need && next ? `<a class="go" href="#16.${100 + ALL.indexOf(next)}">Next: ${next[1]}</a><button class="later" data-go="15">All riyaaz</button>` : `<a class="go" href="#${need ? 15 : 14}">Go on</a>`}`; };
+
+  const PAIRS = [[0, 7], [7, 0], [0, 5], [4, 0], [7, 4], [0, 4], [2, 0], [0, 2]];
+  const ears = async (b, on, kind) => { // a wrong answer shows the truth and plays it once more; then it goes on
+    const up = kind === 'updown', Q = (up ? PAIRS : [7, 0, 4, 7, 4, 0, 7, 4].map((s) => [0, s])).slice(0, QUICK ? 2 : 8), opts = up ? [['Up', 1], ['Down', 0]] : [['Sa', 0], ['Ga', 4], ['Pa', 7]]; let answer; el(b, '.slow1').style.visibility = 'hidden';
+    el(b, '.show1').innerHTML = '<div class="pair"><i></i><i></i></div>'; el(b, '.low').innerHTML = `<div class="two big2${up ? '' : ' three'}">${opts.map(([t, v]) => `<button data-v="${v}">${t}</button>`).join('')}</div><button class="later ag1">Hear it again</button>`; const B = b.querySelectorAll('[data-v]'), [p, q] = b.querySelectorAll('.pair i'); B.forEach((x) => { x.onclick = () => answer?.(+x.dataset.v); }); el(b, '.ag1').onclick = () => answer?.('again');
+    for (const [n, [x, y]] of Q.entries()) for (let miss = 0; ;) {
+      B.forEach((e) => { e.disabled = true; }); p.style.cssText = q.style.cssText = ''; el(b, '.lf1').textContent = `${n + 1} of ${Q.length}`; turn(b, 'listen', 'Tap the answer'); el(b, '.w1').textContent = ''; el(b, '.s1').textContent = 'Only listen. Two notes are coming.'; await pause(.6);
+      for (const [e, s] of [[p, x], [q, y]]) { if (!on()) return false; e.className = 'now'; Voice.play(Hook.sa + s, 1.9, .9); await pause(1.3); e.className = 'was'; } B.forEach((e) => { e.disabled = false; }); turn(b, 'sing', 'Tap the answer'); el(b, '.s1').textContent = up ? 'Was the second note higher or lower than the first?' : 'The first note was Sa. Which one was the second?';
+      const a = await new Promise((ok) => { answer = ok; }); if (!on()) return false; answer = null; if (a === 'again') continue; const t = up ? +(y > x) : y, ok = a === t, say = up ? (t ? 'It went up' : 'It came down') : `It was ${opts.find((o) => o[1] === t)[0]}`, h = (v) => `transform:translateY(${v * -9}px)`; p.style.cssText = h(x - 3.5); q.style.cssText = h(y - 3.5); B.forEach((e) => { e.disabled = true; });
+      el(b, '.w1').textContent = `${ok ? 'Yes. ' : ''}${say}`; el(b, '.s1').textContent = ok || miss ? '' : 'Listen once more, and watch the two circles.'; await pause(2); if (!on()) return false; if (ok || ++miss > 1) break; } return true; };
+
+  const play = async (b, on, k) => {
+    const sit = SIT[k], one = ALL[k - 100] || ALL[0], parts = (sit || [[one[0], 3]]).map(([id, m]) => [of(id), QUICK ? .2 : m]), ear = !one[6] && !sit, far = !sit && one[2] > 2; shell(b, sit ? `${k} minutes` : one[1]); let slow = 1; const sl = el(b, '.slow1'); sl.onclick = () => { slow = slow === 1 ? 1.4 : 1; sl.setAttribute('aria-pressed', slow > 1); };
+    if (far) { el(b, '.top1').classList.add('only1'); const go = await brief(b, on, { step: `Opens on day ${one[2]}`, h: one[1], what: one[4], todo: [`You learn this on day ${one[2]}. Until then, practise aaroh and avaroh.`], go: 'Prototype: try it now' }); if (!go) return; el(b, '.top1').classList.remove('only1'); }
+    if (!await brief(b, on, sit ? { step: `Guided riyaaz, ${k} minutes`, h: 'Sit easily. Then begin.', what: `Five short parts: Long Sa, aaroh, avaroh, both together, and Sa again. The tanpura plays all the time.`, todo: ['When you see <b>Listen</b>, only listen.', 'When you see <b>Sing with it</b>, sing the same notes with the harmonium.', 'If a note is too high, stay quiet, and join in again below.'] }
+      : { step: `Riyaaz, ${ear ? '2' : '3'} minutes`, h: one[1], what: one[4], todo: ear ? ['Listen to both notes.', one[5]] : ['When you see <b>Listen</b>, only listen.', `When you see <b>Sing with it</b>: ${one[5]}`, 'If it is too quick, tap Slower.'] })) return;
+    await Voice.load(); if (!on()) return; let then = performance.now(); const count = () => { const n = performance.now(); time.s += (n - then) / 1000; then = n; }, tick = setInterval(() => { if (!on()) return clearInterval(tick); if (document.hidden) then = performance.now(); else count(); }, 1000);
+    try {
+      if (ear) { if (!await ears(b, on, one[0])) return; } else {
+        await Voice.drone(Hook.sa); await pause(1.5); const whole = parts.reduce((a, p) => a + p[1] * 60, 0), t0 = performance.now(), lf = setInterval(() => { if (!on() || !el(b, '.lf1')) return clearInterval(lf); const r = Math.max(0, whole - (performance.now() - t0) / 1000); el(b, '.lf1').textContent = r ? `${Math.floor(r / 60)}:${String(Math.floor(r % 60)).padStart(2, '0')} left` : 'Last line'; }, 500); let stop = 0;
+        for (const [n, [x, m]] of parts.entries()) { stop += m * 60; if (sit) { el(b, 'h1').textContent = x[1]; el(b, '.show1').innerHTML = row(read(x[6][0])); turn(b); el(b, '.w1').textContent = `Part ${n + 1} of ${parts.length}`; el(b, '.s1').textContent = x[4]; await pause(4); if (!on()) return; el(b, '.w1').textContent = ''; }
+          for (let i = 0; (performance.now() - t0) / 1000 < stop - 6 || !i; i++) if (!await both(b, on, x[6][i % x[6].length], x[7] * slow, x[5])) return; }
+        clearInterval(lf);
+      }
+      count(); clearInterval(tick); Voice.drone(null); const i = ALL.indexOf(one); end(b, sit ? null : ALL[i + 1]?.[2] < 3 ? ALL[i + 1] : null);
+    } finally { clearInterval(tick); }
+  };
+  const go = (n, b, on, k) => (n === 15 ? page(b) : play(b, on, k).catch(() => {}));
+  return { html, go, ring, left, turn, brief, both, UP, DN, clear: () => { time.s = 0; } };
+})();
