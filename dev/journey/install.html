@@ -35,16 +35,16 @@ h1{font-size:clamp(36px,11vw,46px);line-height:1.08;letter-spacing:-.035em;font-
 <div data-s="1" class="sc"><h1 id="q">Hum any note.</h1><div class="big"><svg viewBox="0 0 240 240"><defs><radialGradient id="g" cx="38%" cy="28%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffdcb0"/><stop offset="1" stop-color="#f7b27c"/></radialGradient></defs><circle cx="120" cy="120" r="92" fill="none" stroke="#ffffff30" stroke-width="9"/><circle class="fl" cx="120" cy="120" r="92" fill="none" stroke="#8be3c4" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200" transform="rotate(-90 120 120)"/><circle class="ball" cx="120" cy="120" r="60" fill="url(#g)"/></svg></div><p class="ok" id="say">&nbsp;</p><div class="low"><p id="note">Whatever feels easy. There is no wrong note.</p></div></div>
 <div data-s="2" data-hook class="sc"></div>
 <div data-s="3" data-hook="" class="sc"><div class="dim"><div class="dlg"><b>Install app</b><div><img src="../icon.png" alt=""><span><b style="font-size:18px">Sadhana</b><small>sadhanaapp.in</small></span></div><div class="r"><button data-go="2">Cancel</button><button class="y" data-go="4">Install</button></div></div></div></div>
-<div data-s="4" class="sc"><div><h1>Your quiet place is here.</h1><p style="margin-top:12px">Sadhana is on your phone now.</p></div><div class="grid"><i></i><i></i><i></i><i></i><i></i><button data-go="0"><img src="../icon.png" alt="">Sadhana</button><i></i><i></i></div><p>Prototype: installing is only played here.</p></div>
-<div data-s="5" class="sc off"><h1>Day 1 begins.</h1><p>They go on learning right here, in the browser.</p><p>The prototype of this step ends here.</p></div>
+<div data-s="4" class="sc"><div><h1>Your quiet place is here.</h1><p style="margin-top:12px">Sadhana is on your phone now.</p></div><div class="grid"><i></i><i></i><i></i><i></i><i></i><button data-go="in"><img src="../icon.png" alt="">Sadhana</button><i></i><i></i></div><p>Tap Sadhana to open it.</p></div>
 </main><script src="../app/pitch.js"></script><script src="voice.js"></script><script src="hook.js"></script><script>
 // The hum and the melody are real (hook.js), installing is played. Each screen has its own address (#0 to #4), so the phone's Back works
-let run = 0; const all = [...document.querySelectorAll('[data-s]')], $ = (i) => document.getElementById(i), off = 5;
+let run = 0; const all = [...document.querySelectorAll('[data-s]')], $ = (i) => document.getElementById(i), off = 4;
 Hook.draw(all[3], 2, '', true);
 const show = async () => {
   const [n, k] = (location.hash.slice(1) || '0').split('.').map((x, i) => Math.min(i ? 2 : off, +x || 0)), me = ++run, on = () => me === run; all.forEach((e, i) => e.classList.toggle('on', i === n)); scrollTo(0, 0); if (n !== 1) Voice.shut();
   if (n === 2) { Hook.draw(all[n], k || 0, (k || 0) < 2 ? `2.${(k || 0) + 1}` : 3); Hook.tell(all[n], k || 0, on); } // #2, #2.1, #2.2: the three moments
   if (n === 1) { await Hook.listen(); if (on() && await Hook.hum(on, $('q'), $('say'), document.querySelector('.fl'), $('note'))) location.hash = '#2'; }
 };
-document.addEventListener('click', (e) => { if (e.target.closest('.again')) return Hook.tell(all[2], +location.hash.split('.')[1] || 0, ((me) => () => me === run)(run)); const b = e.target.closest('[data-go]'); if (b) location.hash = '#' + (b.dataset.go === 'off' ? off : b.dataset.go); }); addEventListener('hashchange', show); show();
+// the icon, and going on without installing, lead to first.html, step 4
+document.addEventListener('click', (e) => { if (e.target.closest('.again')) return Hook.tell(all[2], +location.hash.split('.')[1] || 0, ((me) => () => me === run)(run)); const b = e.target.closest('[data-go]'); if (b && /off|in/.test(b.dataset.go)) location.href = 'first.html'; else if (b) location.hash = '#' + b.dataset.go; }); addEventListener('hashchange', show); show();
 </script></body></html>
