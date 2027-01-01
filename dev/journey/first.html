@@ -7,13 +7,13 @@
 <div data-s="3" data-hook class="sc"></div>
 <div data-s="4" class="sc off"></div>
 <div data-s="5" class="sc off"><h1>This opens as it does today.</h1><p>Not part of this step.</p><div class="low"><a class="later" href="javascript:history.back()">Back</a></div></div>
-</main><script src="../app/pitch.js"></script><script src="voice.js"></script><script src="hook.js"></script><script src="day1.js"></script><script src="riyaaz.js"></script><script src="save.js"></script><script>
+</main><script src="../app/pitch.js"></script><script src="voice.js"></script><script src="hook.js"></script><script src="day1.js"></script><script src="result.js"></script><script src="riyaaz.js"></script><script src="save.js"></script><script>
 // #0: has hummed (install.html and iphone.html lead here), #1: has not. #6 to #10 day 1 (day1.js), #11 to #13 the account and #14 what comes before day 2 (save.js), #15 the riyaaz section, #16.10 and #16.20 guided, #16.100 and on one exercise (riyaaz.js). #2 hum and #3 to #3.3 story are the agreed screens (hook.js)
 document.querySelector('main').insertAdjacentHTML('beforeend', Day1.html() + Save.html() + Riyaaz.html()); Save.wire();
 let run = 0; const all = [...document.querySelectorAll('[data-s]')], $ = (i) => document.getElementById(i);
 const show = async () => {
   Voice.hush();
-  const [n, k = 0] = (location.hash.slice(1) || '0').split('.').map((x, i, l) => Math.min(i ? (l[0] === '16' ? 199 : 3) : 16, +x || 0)), me = ++run, on = () => me === run; all.forEach((e, i) => e.classList.toggle('on', i === n)); scrollTo(0, 0); if (![2, 6, 7, 9].includes(n)) Voice.shut(); Voice.drone(null); all[n].classList.remove('brfon'); all[n].querySelector('.brf')?.remove(); if (n > 14) Riyaaz.go(n, all[n], on, k); else if (n > 10) Save.go(n, all[n]); else Day1.go(n, all[n], on, k);
+  const [n, k = 0] = (location.hash.slice(1) || '0').split('.').map((x, i, l) => Math.min(i ? (l[0] === '16' ? 199 : l[0] === '10' ? 5 : 3) : 16, +x || 0)), me = ++run, on = () => me === run; all.forEach((e, i) => e.classList.toggle('on', i === n)); scrollTo(0, 0); if (![2, 6, 7, 9].includes(n)) Voice.shut(); Voice.drone(null); all[n].classList.remove('brfon'); all[n].querySelector('.brf')?.remove(); if (n > 14) Riyaaz.go(n, all[n], on, k); else if (n > 10) Save.go(n, all[n]); else Day1.go(n, all[n], on, k);
   if (!n) $('sun').innerHTML = Hook.pic() + `<small>${Hook.heard ? 'Your Sa. Tap to hear it' : 'A sample Sa. Tap to hear it'}</small>`;
   if (n === 3) { Hook.draw(all[3], k, k < Hook.LAST ? `3.${k + 1}` : 0, false, k < Hook.LAST ? {} : { low: () => '', go: 'Start learning' }); Hook.tell(all[3], k, on); }
   if (n === 2) { if (await Hook.listen(all[n], on) && await Hook.hum(on, $('q'), $('say'), document.querySelector('.fl'), $('note'))) location.hash = '#3'; }
