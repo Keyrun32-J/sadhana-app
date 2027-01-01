@@ -67,5 +67,5 @@ const Hook = (() => {
     sa = Math.max(-10, Math.min(19, Math.round(home))); heard = !sample; localStorage.setItem('journey-hum', sa); Voice.shut(); await pause(.8); return on();
   };
   const home = async () => { await Voice.load(); Voice.hush(); await Voice.play(sa, 6, 3); };
-  return { LAST, sparks, home, pic: () => SCENES[0].pic(), draw, tell, listen, hum, get sa() { return sa; }, set sa(v) { sa = Math.max(-10, Math.min(19, v)); localStorage.setItem('journey-hum', sa); }, get sample() { return sample; }, get declined() { return declined; }, get key() { return key(); }, get heard() { return heard; } };
+  return { again: () => { declined = false; }, LAST, sparks, home, pic: () => SCENES[0].pic(), draw, tell, listen, hum, get sa() { return sa; }, set sa(v) { sa = Math.max(-10, Math.min(19, v)); localStorage.setItem('journey-hum', sa); }, get sample() { return sample; }, get declined() { return declined; }, get key() { return key(); }, get heard() { return heard; } };
 })();

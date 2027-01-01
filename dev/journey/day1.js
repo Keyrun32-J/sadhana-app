@@ -33,7 +33,7 @@ const Day1 = (() => {
     ['Hold it longer', 5, { step: 'Step 1 of 3, second part', h: 'Hold it longer', what: 'The same note, three times. The circle now takes five seconds to close.', todo: ['Listen first.', 'Hum the same note, softly and evenly.', 'If you need air, stop. The circle waits for you.'] }],
     ['Hum from memory', 4, { step: 'Step 1 of 3, third part', h: 'Hum from memory', what: 'After the harmonium there is a short silence. Three times.', todo: ['Listen to the note.', 'When you see <b>Wait</b>, stay quiet and remember it.', 'When you see <b>Now hum</b>, hum it back.'] }]];
   const hum = async (b, on, k) => { if (k !== 3) { trace = []; held = 0; hums = []; } // a new Sa begins a new measurement
-    if (!k && !Result.locked()) Riyaaz.clear(); const once = k === 1 || k === 2;
+    if (!k && !Result.locked()) Riyaaz.clear(); if (!k) Hook.again(); /* a No last time: ask once more */ const once = k === 1 || k === 2;
     for (const g of k === 3 ? [1, 2] : [0]) { const [h, need, say] = GROUPS[g], times = once || QUICK ? 1 : 3; el(b, 'h1').textContent = once ? 'Try your new Sa' : h; if (!once && !await Riyaaz.brief(b, on, say)) return; if (!await voice(b, on)) return;
       for (let i = 0; i < times && on(); i++) { if (times > 1) el(b, 'h1').textContent = `${h}, ${i + 1} of 3`; await turn(b, on, need, g === 2); } } if (on()) location.hash = k === 3 ? '#8' : '#7'; };
   // step 2, instead of "up or down", which waits until they know aaroh and avaroh (KJ, 2027-01-01)
