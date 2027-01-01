@@ -44,7 +44,16 @@ const Hook = (() => {
     try { await Promise.race([Voice.load(), pause(3).then(() => { throw 0; })]); await pause(k ? 1.3 : .6); if (!ok()) return; c.show?.(box, ok); box.querySelector('.hk').classList.add('sung'); const line = c.tune.map((n, i) => [i, ...n]); if (c.back) line.push(...[...line].reverse().map(([i, s], j) => [i, s, j === 6 ? 3 : 1])); for (const [n, [i, s, l]] of line.entries()) { if (!ok()) return; if (dots[i] && k) dots.forEach((d, j) => d.classList.toggle('now', i === j)); dots[i]?.classList.add('lit'); if (n === line.length - 1) { Voice.play(sa + s, c.ring, c.ring * .45); await pause(c.turn); } else { Voice.play(sa + s, l * c.beat + .45, .5); await pause(l * c.beat); } } } catch (e) { /* no sound: the words still tell it */ }
     if (!ok()) return; dots.forEach((d) => { d.classList.remove('now'); d.classList.add('lit'); }); t.innerHTML = c.after(); await pause(c.ring - c.turn - 1); if (ok()) again.style.visibility = '';
   };
-  const listen = async () => { await Voice.wake().catch(() => {}); try { await Voice.open(); sample = false; } catch (e) { sample = true; } Voice.load().catch(() => {}); };
+  // While the phone asks for the microphone, the page behind says why. No extra screen and no extra tap. After a No: how to allow it, or go on by listening
+  const listen = async (box, on) => {
+    const h = box.querySelector('h1'), low = box.querySelector('.low'), was = h.textContent, late = setTimeout(() => { if (on()) { h.textContent = 'Tap Allow, so Sadhana can hear you.'; box.classList.add('ask'); note('It listens only while you sing. Your voice stays on your phone.'); } }, 350), note = (t) => { box.querySelector('.asked')?.remove(); if (t) h.insertAdjacentHTML('afterend', `<p class="asked">${t}</p>`); };
+    for (;;) {
+      await Promise.race([Voice.wake().catch(() => {}), pause(1)]); try { await Voice.open(); sample = false; } catch (e) { sample = true; } clearTimeout(late); if (!on()) return false; if (!sample) break;
+      h.textContent = 'Sadhana cannot hear you yet.'; box.classList.add('ask'); note('Allow the microphone for this page in your browser, and try again. Your voice stays on your phone.'); const old = [...low.childNodes]; low.innerHTML = '<button class="go" data-m="1">Try again</button><button class="later" data-m="0">Just listen for now</button>';
+      const again = await new Promise((ok) => low.querySelectorAll('[data-m]').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); ok(+b.dataset.m); }; })); low.replaceChildren(...old); if (!again) break;
+    }
+    box.classList.remove('ask'); note(''); h.textContent = was; Voice.load().catch(() => {}); return on();
+  };
   // any steady note counts. The circle fills only while the voice stays near it, three seconds in all
   const hum = async (on, q, say, fill, note) => {
     q.textContent = 'Hum any note.'; say.textContent = 'Hum: mmm'; fill.setAttribute('stroke-dasharray', '0 200'); note.textContent = sample ? 'Sample voice: the microphone is not on.' : 'Whatever feels easy. There is no wrong note.'; const l = []; let held = 0, home = null, then = performance.now(), t0 = then, quiet = then;
@@ -58,5 +67,5 @@ const Hook = (() => {
     sa = Math.max(-10, Math.min(19, Math.round(home))); heard = !sample; sessionStorage.setItem('hum', sa); Voice.shut(); await pause(.8); return on();
   };
   const home = async () => { await Voice.load(); Voice.hush(); await Voice.play(sa, 6, 3); };
-  return { LAST, sparks, home, pic: () => SCENES[0].pic(), draw, tell, listen, hum, get sa() { return sa; }, get heard() { return heard; } };
+  return { LAST, sparks, home, pic: () => SCENES[0].pic(), draw, tell, listen, hum, get sa() { return sa; }, set sa(v) { sa = Math.max(-10, Math.min(19, v)); sessionStorage.setItem('hum', sa); }, get sample() { return sample; }, get heard() { return heard; } };
 })();

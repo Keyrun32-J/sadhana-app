@@ -18,6 +18,13 @@ const Voice = (() => {
   };
   // when somebody moves on in the middle of a note
   const hush = (sec = .7) => { for (const { out } of ringing) { const t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(0, t, sec / 4); } ringing = []; };
+  // the app's own tanpura, tuned to the Sa; null lets it fade away
+  let low = null; const TAN = [['low', -1, 27.41657596371882], ['high', 8, 27.695510204081632]], buf_ = {};
+  const drone = async (sa) => {
+    if (low?.g) { const { g, n } = low, t = ac.currentTime; low = null; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .5); n.stop(t + 3); } if (sa === null) { low = null; return; }
+    const [f, at, lap] = TAN[sa > 3 ? 1 : 0], me = low = {}; await wake(); buf_[f] ??= await ac.decodeAudioData(await (await fetch(`../app/tanpura-${f}.mp3`)).arrayBuffer()); if (low !== me) return;
+    const n = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime; n.buffer = buf_[f]; n.loop = true; n.loopStart = .6; n.loopEnd = .6 + lap; n.playbackRate.value = 2 ** ((sa - at) / 12); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + 2); n.connect(g).connect(ac.destination); n.start(t, .6); Object.assign(me, { n, g });
+  };
   // the same settings as in the app: with echo cancelling an Android phone treats the sound as a phone call
   const open = async () => {
     await wake(); if (mic) return; const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
@@ -26,5 +33,5 @@ const Voice = (() => {
   const shut = () => { mic?.getTracks().forEach((t) => t.stop()); mic = null; };
   let last = 0;
   const hear = () => { if (!mic) return null; an.getFloatTimeDomainData(buf); const f = pitch(half(buf), ac.sampleRate / 2, last); last = f || 0; return f && loud > .002 ? 12 * Math.log2(f / D3) : null; };
-  return { wake, load, play, hush, open, shut, hear, get on() { return !!mic; } };
+  return { wake, load, play, hush, drone, open, shut, hear, get on() { return !!mic; } };
 })();
