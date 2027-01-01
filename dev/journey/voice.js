@@ -31,7 +31,12 @@ const Voice = (() => {
     mic = st; an = ac.createAnalyser(); an.fftSize = 4096; buf = new Float32Array(4096); ac.createMediaStreamSource(st).connect(an);
   };
   const shut = () => { mic?.getTracks().forEach((t) => t.stop()); mic = null; };
+  // tabla, the app's own strokes, three seconds apart (see app/practice.js). b: the strokes of the beats, bt: seconds for a beat
+  let drum; const AT = { na: 0, tin: 1, tun: 3, ghe: 5, ge: 7, ke: 8 }, BOLS = { Dha: ['na', 'ghe'], Dhin: ['tin', 'ghe'], Tin: ['tin'], Na: ['na'], Ta: ['na'], Tu: ['tun'], Ge: ['ge'], Ka: ['ke'], DhaGe: ['na', 'ge'], TiRaKiTa: ['ke'] };
+  const tabla = async (b, bt, v = .5) => { await wake(); drum ??= await ac.decodeAudioData(await (await fetch('../app/strokes.mp3')).arrayBuffer()); const t = ac.currentTime + .06, out = ac.createGain(), me = { out }; out.connect(ac.destination); ringing.push(me); b.forEach((x, i) => BOLS[x].forEach((k) => { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = drum; g.gain.value = v * (k === 'tun' ? .4 : 1); s.connect(g).connect(out); s.start(t + i * bt, AT[k] * 3 + .1, 2.6); })); setTimeout(() => { ringing = ringing.filter((x) => x !== me); }, (b.length * bt + 3) * 1000); };
+  // the learner's own voice, kept on the phone only
+  const record = () => { const r = new MediaRecorder(mic), parts = []; r.ondataavailable = (e) => parts.push(e.data); r.start(); return () => new Promise((ok) => { r.onstop = () => ok(new Blob(parts, { type: r.mimeType })); r.stop(); }); };
   let last = 0;
   const hear = () => { if (!mic) return null; an.getFloatTimeDomainData(buf); const f = pitch(half(buf), ac.sampleRate / 2, last); last = f || 0; return f && loud > .002 ? 12 * Math.log2(f / D3) : null; };
-  return { wake, load, play, hush, drone, open, shut, hear, get on() { return !!mic; } };
+  return { wake, load, tabla, record, play, hush, drone, open, shut, hear, get on() { return !!mic; } };
 })();

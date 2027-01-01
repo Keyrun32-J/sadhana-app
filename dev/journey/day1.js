@@ -13,15 +13,16 @@ const Day1 = (() => {
   let trace = [], held = 0; const near = (s) => ((s - Hook.sa + 6) % 12 + 12) % 12 - 6, el = (b, q) => b.querySelector(q), word = (b, t, ok = true) => { const e = el(b, '.w1'); if (e.textContent !== t) e.textContent = t; e.style.setProperty('color', ok ? '#8be3c4' : '#fff', 'important'); };
   const QUICK = /quick/.test(location.search), voice = async (b, on) => (Voice.on || Hook.declined ? true : Hook.listen(b, on));
   // One turn: the harmonium first, then the voice, `need` seconds on the note. The circle waits and never goes back. Long without green: the note comes once more. Twice: on we go, kindly
-  const turn = async (b, on, need, memory) => {
+  // o: other words, for singing instead of humming (home.js)
+  const turn = async (b, on, need, memory, { say = 'Lips closed: mmm. Hum the same note until the green circle closes.', yours = 'Now hum', verb = 'Hum' } = {}) => {
     const f = el(b, '.full1'), ball = el(b, '.ball1'); f.setAttribute('stroke-dasharray', '0 200'); await Voice.load(); let got = 0, soft = null;
     for (let tries = 0; tries < 3; tries++) {
-      Riyaaz.turn(b, 'listen', 'Now hum'); el(b, '.s1').textContent = 'Only listen. Do not hum yet.'; word(b, tries ? 'Once more' : '\u00a0', false); ball.classList.add('lit1'); await Voice.play(Hook.sa, 3.4, 1.6); if (!on()) return; ball.classList.remove('lit1');
-      if (memory && !tries) { Riyaaz.turn(b, '', 'Now hum'); el(b, '.s1').textContent = 'Stay quiet, and remember the note.'; word(b, 'Wait', false); ball.classList.add('dark1'); await pause(2.5); if (!on()) return; ball.classList.remove('dark1'); }
-      let then = performance.now(), quiet = then; const t0 = then; soft = null; Riyaaz.turn(b, 'sing', 'Now hum'); el(b, '.s1').textContent = 'Lips closed: mmm. Hum the same note until the green circle closes.'; word(b, '\u00a0', false);
+      Riyaaz.turn(b, 'listen', yours); el(b, '.s1').textContent = `Only listen. Do not ${verb.toLowerCase()} yet.`; word(b, tries ? 'Once more' : '\u00a0', false); ball.classList.add('lit1'); await Voice.play(Hook.sa, 3.4, 1.6); if (!on()) return; ball.classList.remove('lit1');
+      if (memory && !tries) { Riyaaz.turn(b, '', yours); el(b, '.s1').textContent = 'Stay quiet, and remember the note.'; word(b, 'Wait', false); ball.classList.add('dark1'); await pause(2.5); if (!on()) return; ball.classList.remove('dark1'); }
+      let then = performance.now(), quiet = then; const t0 = then; soft = null; Riyaaz.turn(b, 'sing', yours); el(b, '.s1').textContent = say; word(b, '\u00a0', false);
       while (got < need) { await pause(.033); if (!on()) return; const now = performance.now(), dt = Math.min(.1, (now - then) / 1000), s = Hook.sample ? (now - t0 < 900 ? null : Hook.sa + .12 * Math.sin(now / 95) - 1.8 * Math.exp(-(now - t0 - 900) / 500)) : Voice.hear(); then = now;
-        if (now - t0 > 14000 + need * 1000) break; if (s === null) { soft = null; if (now - quiet > 6000) word(b, 'I cannot hear you. Come closer', false); else if (now - quiet > 700) word(b, got ? 'Hum again, to close the circle' : 'Hum now', false); continue; }
-        quiet = now; const d = near(s); soft = soft === null ? d : soft + (d - soft) * .3; const ok = Math.abs(soft) < .6; if (ok) { got += dt; held += dt; } if (trace.length < 4000) trace.push([soft, ok]); word(b, ok ? 'Yes. Stay there' : soft > 0 ? 'Hum a little lower' : 'Hum a little higher', ok); f.setAttribute('stroke-dasharray', `${Math.min(100, got / need * 100)} 200`); }
+        if (now - t0 > 14000 + need * 1000) break; if (s === null) { soft = null; if (now - quiet > 6000) word(b, 'I cannot hear you. Come closer', false); else if (now - quiet > 700) word(b, got ? `${verb} again, to close the circle` : `${verb} now`, false); continue; }
+        quiet = now; const d = near(s); soft = soft === null ? d : soft + (d - soft) * .3; const ok = Math.abs(soft) < .6; if (ok) { got += dt; held += dt; } if (trace.length < 4000) trace.push([soft, ok]); word(b, ok ? 'Yes. Stay there' : `${verb} a little ${soft > 0 ? 'lower' : 'higher'}`, ok); f.setAttribute('stroke-dasharray', `${Math.min(100, got / need * 100)} 200`); }
       if (got >= need) { word(b, ['Beautiful', 'Yes, that is it', 'Lovely'][turns++ % 3]); await pause(1.6); return; }
     }
     word(b, 'Good try. This note will wait for you', false); await pause(2.4); };
@@ -48,5 +49,5 @@ const Day1 = (() => {
     word(b, real ? `${Math.max(1, Math.round(held))} seconds on your note` : 'On your note'); el(b, '.s1').innerHTML = `${real ? 'This line is your voice today.' : 'This line is a sample voice.'} Green is where it met your Sa.<br><br><b>Before day 2:</b> practise 10 to 20 minutes. This practice is called <b>riyaaz</b>, and Sadhana leads you through it.`; };
   const go = (n, b, on, k) => { Voice.drone(null); return [hum, null, climb, stay, done][n - 6]?.(b, on, k); };
   document.addEventListener('click', (e) => { const x = e.target.closest('[data-ease]'), h = e.target.closest('.hurt'); if (x) { const d = +x.dataset.ease; if (d) Hook.sa += d; location.hash = d ? (location.hash === '#6.1' ? '#6.2' : '#6.1') : '#6.3'; } if (h) { const s = h.closest('.sc').querySelector('.s1'); s.innerHTML = '<b>Then rest now.</b> Singing should never hurt. Drink some water, and come back tomorrow, softer.'; } });
-  return { html, go, get held() { return held; } };
+  return { html, go, turn, ball: BALL, get held() { return held; } };
 })();
