@@ -66,10 +66,17 @@ const busy = async (b, f) => { const t = b?.textContent; if (b) { b.disabled = t
 const err = '<p id="err" class="err" role="alert"></p>', closeB = (t = 'Close') => `<button class="wide" data-do="close">${t}</button>`, backB = '<button class="wide" data-do="back">Back</button>', testNote = (t) => (LIVE ? '' : `<p class="testn">${t}</p>`);
 
 // ---- progress that follows the learner to a new phone. Whoever has sung more days is the base; no finished day is ever lost
+// what the new journey keeps (voice.js): the better result of a day, the week with more singing in it, the longer riyaaz. Numbers of one phone are never added to those of another: they may be the same singing
+const newer_ = (out, x, y) => {
+  if (x.days || y.days) { out.days = { ...y.days }; for (const [d, v] of Object.entries(x.days || {})) { const w = out.days[d]; out.days[d] = !w ? v : { ...(v.rows || !w.rows ? v : w), best: Math.max(v.best || 0, w.best || 0), tries: Math.max(v.tries || 0, w.tries || 0), ...((v.free || w.free) && { free: true }) }; } }
+  if (x.nw || y.nw) { out.nw = { ...y.nw }; for (const [m, N] of Object.entries(x.nw || {})) { const W = (out.nw[m] = { ...out.nw[m] }); for (const [k, v] of Object.entries(N)) if (!(W[k]?.[1] > v[1])) W[k] = v; } }
+  if (x.rz || y.rz) { out.rz = { ...y.rz }; for (const [d, v] of Object.entries(x.rz || {})) out.rz[d] = Math.max(out.rz[d] || 0, v); }
+  if (x.r1 || y.r1) out.r1 = (x.r1?.length || 0) >= (y.r1?.length || 0) ? x.r1 : y.r1;
+};
 const joinStates = (a, b) => {
   if (!b) return a; const n = (s) => Object.keys(s.done || {}).length, [x, y] = n(a) !== n(b) ? (n(a) > n(b) ? [a, b] : [b, a]) : a.at >= b.at ? [a, b] : [b, a], out = { ...y, ...x, done: { ...y.done, ...x.done }, hist: { ...y.hist }, log: { ...y.log }, diary: { ...y.diary, ...x.diary }, sess: [...new Map([...(y.sess || []), ...(x.sess || [])].map((q) => [q.t, q])).values()].sort((p, q) => p.t - q.t).slice(-150), mic: S.mic };
   for (const [k, d] of Object.entries(x.hist || {})) if (!((out.hist[k]?.p?.[1] || 0) > (d.p?.[1] || 0))) out.hist[k] = d; for (const [k, m] of Object.entries(x.log || {})) out.log[k] = Math.max(out.log[k] || 0, m);
-  for (const k of ['sur', 'won']) if (x[k] || y[k]) { out[k] = { ...y[k] }; for (const [d, v] of Object.entries(x[k] || {})) { const w = out[k][d]; out[k][d] = !w ? v : k === 'won' ? Math.min(v, w) : [Math.max(v[0], w[0]), Math.max(v[1], w[1])]; } } out.marks = [...(x.marks || []), ...(y.marks || [])].filter((m, i, l) => l.findIndex((z) => z.t === m.t) === i).sort((p, q) => p.t - q.t); return JSON.parse(JSON.stringify(out));
+  for (const k of ['sur', 'won']) if (x[k] || y[k]) { out[k] = { ...y[k] }; for (const [d, v] of Object.entries(x[k] || {})) { const w = out[k][d]; out[k][d] = !w ? v : k === 'won' ? Math.min(v, w) : [Math.max(v[0], w[0]), Math.max(v[1], w[1])]; } } newer_(out, x, y); out.marks = [...(x.marks || []), ...(y.marks || [])].filter((m, i, l) => l.findIndex((z) => z.t === m.t) === i).sort((p, q) => p.t - q.t); return JSON.parse(JSON.stringify(out));
 };
 const take = (u) => { // what the server knows, joined with what the phone knows
   if (u.joined) Plan.joined = Math.min(Plan.joined || u.joined, u.joined); if (LIVE || u.sub) Plan.sub = u.sub || null; savePlan(); if (u.state && !les) S = joinStates(S, renew(u.state));
@@ -108,12 +115,14 @@ const signUp = (isNew = true, after) => {
     submit: (f) => { const email = f.email.value.trim().toLowerCase(), name = f.name && isNew ? f.elements.name.value.trim() : ''; if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('err').textContent = 'Please type your full email address.'; return f.email.focus(); } if (isNew && !$('tick').checked) { $('err').textContent = 'Please tick the box to agree. We cannot make an account without it.'; return $('tick').focus(); } busy($('fs'), async () => { const code = await Server.send(email, name, isNew); if ($('sheet').open) askCode(email, name, isNew, code, after); }); },
   });
 };
+// the code is right: who it is, and the progress of the account joined with what is on this phone. had: there was progress in the account already
+const signedIn = async (email, code) => { const u = await Server.verify(email, code.replace(/\D/g, '')), { state, sub, joined, ...me } = u; Me.now = me; store('sadhana-account', me); const mine_ = Plan.sub; take(u); if (!u.sub && mine_) await setSub(mine_); save(); await pushNow().catch(() => {}); return { me, had: !!state }; };
 const askCode = (email, name, isNew, code, after) => {
   let again = Date.now(); showSheet(`<h2 id="sh" tabindex="-1">Type the code</h2><p class="read">${LIVE ? `We sent a code to ${html(email)}. It can take a minute. Look in spam too.` : `For ${html(email)}.`}</p>${testNote(`Test version: no email is sent. Your code is <b>${code}</b>`)}
     <form novalidate><label class="fld"><span>Code</span><input name="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>${err}<button class="go" type="submit" id="fs">Go on</button></form><button class="text full" data-do="more">Send a new code</button><button class="text full" data-do="mail">Change the email</button>${closeB('Not now')}`, {
     mail: () => signUp(isNew, after), more: (b) => { if (LIVE && Date.now() - again < 60000) { $('err').textContent = 'Please wait a minute before asking again.'; return; } busy(b, async () => askCode(email, name, isNew, await Server.send(email, name, isNew), after)); },
     submit: (f) => busy($('fs'), async () => {
-      const u = await Server.verify(email, f.code.value.replace(/\D/g, '')), { state, sub, joined, ...me } = u, had = !!state; Me.now = me; store('sadhana-account', me); const mine_ = Plan.sub; take(u); if (!u.sub && mine_) await setSub(mine_); save(); await pushNow().catch(() => {}); if (Agree.at) keepConsent(isNew ? { account: true } : {}); forgetUse().catch(() => {}); const next = () => (after ? after() : closeSheet()); home();
+      const { me, had } = await signedIn(email, f.code.value); if (Agree.at) keepConsent(isNew ? { account: true } : {}); forgetUse().catch(() => {}); const next = () => (after ? after() : closeSheet()); home();
       showSheet(`<h2 id="sh" tabindex="-1">${had ? 'Welcome back' : 'Your account is ready'}${me.name ? ', ' + html(me.name) : ''}</h2><p class="read">${had ? `Your progress is here: ${Object.keys(S.done).length} days of the course.` : 'From now on your progress is saved to your account.'}</p><button class="go" id="fs" data-do="on">${after ? 'Go on' : 'Done'}</button>`, { on: next });
     }),
   });

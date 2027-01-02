@@ -37,6 +37,7 @@ const firstHello = () => {
     ${join ? `<button class="wide" id="hu"><b>Create free account</b><small>${needJoin() ? 'Opens all lessons, songs and the warm up' : 'Keeps your progress safe'}</small></button>` : ''}<div class="two">${join ? '<button class="text" id="hs">Sign in</button>' : ''}<button class="text" id="hl">Explore the app</button></div></div></div>`;
 };
 const hello = () => {
+  if (!window.__lesson) return App.home(); // the first screen and Home are in way.js now
   const old = S.last || S.open || Object.keys(S.done).length, at = S.open ? S.day : clamp(S.next || 1, 1, LAST), all = S.done[LAST] && !S.next, h = $('hi'), hour = new Date().getHours(), name = Me.now?.name ? ', ' + html(Me.now.name.split(' ')[0]) : '', note = noticeHtml(1), save_ = noticeHtml('ask'), open_ = mayJoin() && !Me.now && !needJoin(), pair = !note.includes('id="hl"'), ask = Me.now || !mayJoin() || note.includes('id="hs"'); // pair: Create account and Explore the app stand below, unless the ask to sign up already has them
   if (!old) { const t = firstHello(); if (h.shows !== t || !h.querySelector('.first')) h.innerHTML = h.shows = t; } // the same again: the pictures are not started over when the server answers
   else h.innerHTML = `<div class="hi">${langAsk ? langRow() : ''}<p class="mark">Sadhana</p><div class="wel">${strings('play')}<h1 id="hq" tabindex="-1">Namaste${name}.<br>Welcome back.</h1><p>${hour < 12 ? 'A good morning to sing.' : hour < 17 ? 'A good afternoon to sing.' : 'A good evening to sing.'} What would you like to do?</p></div>${note}${surCard()}
@@ -52,8 +53,8 @@ let leftAt = 0; document.addEventListener('visibilitychange', () => { if (docume
 // the phone's own Back button closes what is open, instead of leaving the app. One extra step in the browser's history stands for "something is open".
 // The Android app has its own way (phoneBack in native.js)
 {
-  let step_ = false, mine_ = false; const deep = () => !!les || !!pointing || $('sheet').open || tab !== 'today';
-  const keep = () => { if (typeof phoneBack !== 'undefined') return; try { if (deep() && !step_) { history.pushState({ open: 1 }, ''); step_ = true; } else if (!deep() && step_) { step_ = false; mine_ = true; history.back(); } } catch (e) {} };
-  addEventListener('popstate', () => { if (mine_) { mine_ = false; return keep(); } if (!step_) return; step_ = false; if (pointing) unpoint(); else if ($('sheet').open) $('sheet').close(); else if (les) close(); else if (tab !== 'today') go2('today'); keep(); });
+  let step_ = false, mine_ = false, at_ = ''; /* at_: where it was opened. Every page has its own address, and going back from a new one would undo the way there */ const deep = () => !!les || !!pointing || $('sheet').open;
+  const keep = () => { if (typeof phoneBack !== 'undefined') return; try { if (deep() && !step_) { history.pushState({ open: 1 }, ''); step_ = true; at_ = location.href; } else if (!deep() && step_) { step_ = false; if (location.href === at_) { mine_ = true; history.back(); } } } catch (e) {} };
+  addEventListener('popstate', () => { if (mine_) { mine_ = false; return keep(); } if (!step_) return; step_ = false; if (pointing) unpoint(); else if ($('sheet').open) $('sheet').close(); else if (les) close(); keep(); });
   const o = new MutationObserver(keep); o.observe($('les'), { attributeFilter: ['hidden'] }); o.observe($('sheet'), { attributeFilter: ['open'] }); o.observe(document.documentElement, { attributeFilter: ['data-tab'] });
 }

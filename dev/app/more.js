@@ -112,7 +112,7 @@ const jamKeys = () => {
 };
 const jamFace = () => {
   const n = jamN(), t = TAAL[jam.k]; if (!$('jb')) return; $('jb').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${t ? (t.clap.includes(i) ? 'bc' : waves(t).includes(i) ? 'bw' : '') : i ? '' : 'bc'}">${i + 1}</i>`).join(''); $('jb').style.setProperty('--n', n > 8 ? Math.ceil(n / 2) : n); jam.shown = null;
-  $('jp').innerHTML = `${icon(jam.on ? 'pause' : 'play')}<span>${jam.on ? 'Stop' : 'Start'}</span>`; if (!jam.on) $('jw').textContent = t ? `${n} beats` : 'Click'; $('jt').setAttribute('aria-pressed', jam.tan); $('jt').textContent = jam.tan ? 'Stop the tanpura' : 'Play the tanpura'; $('jn').textContent = jam.bpm;
+  $('jp').innerHTML = `${icon(jam.on ? 'pause' : 'play')}<span>${jam.on ? 'Stop' : 'Start'}</span>`; if (!jam.on) $('jw').textContent = t ? `${n} beats` : 'Click'; $('jt').setAttribute('aria-pressed', jam.tan); $('jt').textContent = jam.tan ? 'Stop the tanpura' : 'Play the tanpura'; $('jbpm').textContent = jam.bpm;
   document.querySelectorAll('[data-jk]').forEach((e) => e.setAttribute('aria-pressed', e.dataset.jk === jam.k)); document.querySelectorAll('[data-jo]').forEach((e) => { e.setAttribute('aria-pressed', +e.dataset.jo === jam.oct); e.disabled = +e.dataset.jo < 0 ? S.sa < -2 : +e.dataset.jo > 0 ? S.sa > 2 : false; });
 };
 const playPage = () => {
@@ -120,8 +120,8 @@ const playPage = () => {
   $('home').innerHTML = `${head('Instruments', 'more')}<section class="jam"><h2>Harmonium</h2>${jamKeys()}<div class="len segs" role="group" aria-label="Octave">${[[-1, 'Low'], [0, 'Middle'], [1, 'High']].map(([o, t]) => `<button data-jo="${o}">${t}</button>`).join('')}</div></section>
     <section class="jam"><h2>Tanpura</h2><button class="wide" id="jt"></button></section>
     <section class="jam"><h2>Tabla and metronome</h2><div class="scroll tabs" role="group" aria-label="Beat cycle">${[...Object.keys(TAAL), 'click'].map((k) => `<button data-jk="${k}">${k === 'click' ? 'Metronome' : k}</button>`).join('')}</div><p id="jw"></p><div id="jb" aria-hidden="true"></div>
-    <div class="spd"><button data-js="-4" aria-label="Slower">−</button><label><b id="jn"></b> beats a minute<input type="range" id="jr" min="30" max="300" step="1" value="${jam.bpm}" aria-label="Speed, beats a minute"></label><button data-js="4" aria-label="Faster">+</button></div><button class="go" id="jp"></button></section>`;
-  jamFace(); warm().catch(() => {}); const speed = (v) => { jam.bpm = clamp(Math.round(v), 30, 300); $('jr').value = jam.bpm; $('jn').textContent = jam.bpm; };
+    <div class="spd"><button data-js="-4" aria-label="Slower">−</button><label><b id="jbpm"></b> beats a minute<input type="range" id="jr" min="30" max="300" step="1" value="${jam.bpm}" aria-label="Speed, beats a minute"></label><button data-js="4" aria-label="Faster">+</button></div><button class="go" id="jp"></button></section>`;
+  jamFace(); warm().catch(() => {}); const speed = (v) => { jam.bpm = clamp(Math.round(v), 30, 300); $('jr').value = jam.bpm; $('jbpm').textContent = jam.bpm; };
   $('jr').oninput = () => speed(+$('jr').value);
   const jk = $('jk'); jk.onpointerdown = async (e) => { const g = e.target.closest('[data-s]'); if (!g) return; e.preventDefault(); const id = e.pointerId; letGo(id); const l = { s: [], g }; jam.held.set(id, l); g.classList.add('t'); if (!eb || ec.state !== 'running') await warm().catch(() => {}); if (jam.held.get(id) === l && eb) sustain(+g.dataset.s + 12 * jam.oct, 0, 30, .8, .03, .3, l.s); };
   jk.onpointermove = (e) => { const l = jam.held.get(e.pointerId); if (!l) return; const g = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#jk [data-s]'); if (g && g !== l.g) { quiet(l.s, .05); l.g.classList.remove('t'); l.g = g; g.classList.add('t'); l.s = []; if (eb) sustain(+g.dataset.s + 12 * jam.oct, 0, 30, .8, .05, .3, l.s); } };

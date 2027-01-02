@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="light">
+<html lang="en" data-mode="dark">
 <head>
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
-<script>{ let m; try { m = localStorage.getItem('sadhana-mode'); } catch (e) {} const r = document.documentElement; r.dataset.mode = m === 'light' || m === 'dark' ? m : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; r.classList.add('js'); }</script>
+<script>document.documentElement.classList.add('js')</script>
 <title>Sadhana: learn Hindustani singing</title>
 <meta name="description" content="An 11-week beginner course in Hindustani singing, ten minutes a day. Sing into your phone and see every note you hit. Free on iPhone and Android.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#a9d6fb">
+<meta name="theme-color" content="#111b40">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sadhana">
 <meta property="og:url" content="https://sadhanaapp.in/">
@@ -19,51 +19,30 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
-<link rel="stylesheet" href="site.css?v=3508567067">
+<link rel="stylesheet" href="site.css?v=3508567067"><link rel="stylesheet" href="start.css?v=1976553891">
 </head>
 <body>
-<header class="g">
-  <a class="mark" href="#top"><img src="symbol.svg" alt="" width="34" height="34">Sadhana</a>
-  <nav aria-label="Page"><a href="#how">How it works</a><a href="#course">The course</a><a href="#contact">Contact</a></nav>
-  <button class="rnd" id="mode" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
-  <a class="go" href="#install">Get the app</a>
-</header>
-
 <main id="top">
-<section class="hero">
-  <div class="still"><img src="symbol.svg" alt=""></div><canvas id="bloom" aria-hidden="true"></canvas>
-  <div class="say"><h1>Learn to sing Hindustani music, ten minutes a day</h1><p>Sing into your phone. Sadhana listens, and shows you every note you hit.</p></div>
-  <div class="sa" aria-hidden="true">Sa</div>
-  <div class="do"><a class="go" data-get href="../Sadhana.apk">Download for Android</a><p><b>Free on iPhone and Android.</b> <a href="#install">How to install</a></p></div>
-</section>
-
-<section id="how" class="how">
-  <div class="step"><div><h2>It finds your own Sa</h2><p>Sa is the note you sing without trying. You hum, the app hears where your voice rests, and sets every lesson to it.</p></div>
-    <div class="duo"><figure><div class="phone ios"><img class="light" loading="lazy" src="sa-ios-light.jpg" width="624" height="1350" alt="Sadhana on an iPhone: the screen Find your Sa"><img class="dark" loading="lazy" src="sa-ios-dark.jpg" width="624" height="1350" alt="Sadhana on an iPhone: the screen Find your Sa"></div><figcaption>iPhone</figcaption></figure><figure><div class="phone android"><img class="light" loading="lazy" src="sa-android-light.jpg" width="624" height="1350" alt="Sadhana on an Android phone: the screen Find your Sa"><img class="dark" loading="lazy" src="sa-android-dark.jpg" width="624" height="1350" alt="Sadhana on an Android phone: the screen Find your Sa"></div><figcaption>Android</figcaption></figure></div></div>
-  <div class="step"><div><h2>Your voice draws a line</h2><p>Hear the harmonium, then sing with it. The line turns green when you are on the note.</p></div>
-    <div class="duo"><figure><div class="phone ios"><img class="light" loading="lazy" src="sing-ios-light.jpg" width="624" height="1350" alt="Sadhana on an iPhone: a lesson. A sung line climbs from Sa to Re and comes back, drawn in green where it is in tune, over a harmonium keyboard"><img class="dark" loading="lazy" src="sing-ios-dark.jpg" width="624" height="1350" alt="Sadhana on an iPhone: a lesson. A sung line climbs from Sa to Re and comes back, drawn in green where it is in tune, over a harmonium keyboard"></div><figcaption>iPhone</figcaption></figure><figure><div class="phone android"><img class="light" loading="lazy" src="sing-android-light.jpg" width="624" height="1350" alt="Sadhana on an Android phone: a lesson. A sung line climbs from Sa to Re and comes back, drawn in green where it is in tune, over a harmonium keyboard"><img class="dark" loading="lazy" src="sing-android-dark.jpg" width="624" height="1350" alt="Sadhana on an Android phone: a lesson. A sung line climbs from Sa to Re and comes back, drawn in green where it is in tune, over a harmonium keyboard"></div><figcaption>Android</figcaption></figure></div></div>
-  <div class="step"><div><h2>You hear yourself get better</h2><p>Each practice is measured, so you can compare this week with your first. The numbers in this picture are samples.</p></div>
-    <div class="duo"><figure><div class="phone ios"><img class="light" loading="lazy" src="progress-ios-light.jpg" width="624" height="1350" alt="Sadhana on an iPhone: the Progress screen with sample numbers"><img class="dark" loading="lazy" src="progress-ios-dark.jpg" width="624" height="1350" alt="Sadhana on an iPhone: the Progress screen with sample numbers"></div><figcaption>iPhone</figcaption></figure><figure><div class="phone android"><img class="light" loading="lazy" src="progress-android-light.jpg" width="624" height="1350" alt="Sadhana on an Android phone: the Progress screen with sample numbers"><img class="dark" loading="lazy" src="progress-android-dark.jpg" width="624" height="1350" alt="Sadhana on an Android phone: the Progress screen with sample numbers"></div><figcaption>Android</figcaption></figure></div></div>
-</section>
+<section class="top"><p class="brand"><img src="symbol.svg" alt="" width="28" height="28">Sadhana</p><h1>There’s music in your mind.</h1><p>Learn to sing it, in ten quiet minutes a day. Your phone listens, and gently shows you the way.</p>
+<div class="stage" aria-hidden="true"><i></i><i></i><i></i><div class="ph"><div><b style="color:#8be3c4">Yes. Stay there</b><svg viewBox="0 0 240 240"><defs><radialGradient id="g" cx="38%" cy="28%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffdcb0"/><stop offset="1" stop-color="#f7b27c"/></radialGradient></defs><circle cx="120" cy="120" r="92" fill="none" stroke="#ffffff30" stroke-width="9"/><circle cx="120" cy="120" r="92" fill="none" stroke="#8be3c4" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="68 200" transform="rotate(-90 120 120)"/><circle class="ball" cx="120" cy="120" r="60" fill="url(#g)"/></svg></div></div></div>
+<div class="cta"><a class="go" data-start href="app/?start">Start free</a><small>For complete beginners</small></div></section>
+<section class="ten"><h2>Your ten quiet minutes</h2><div><time>Minute 1</time><b>Sit down and settle</b><span>A tanpura begins to play, softly.</span></div><div><time>Minute 2</time><b>Hum one easy note</b><span>Any note. There is no wrong one.</span></div><div><time>Minutes 3 to 9</time><b>Follow the harmonium</b><span>Listen, sing it back, and see green when you are there.</span></div><div><time>Minute 10</time><b>Carry it with you</b><span>Ten minutes that were only yours.</span></div></section>
 
 <section id="course" class="course">
   <div><h2>One course, three parts</h2><p class="lead">Made for complete beginners. Ten minutes a day, and you can go as slowly as you like. Your first raag begins on day 11.</p></div>
   <div class="path">
-    <article class="g"><b>10 days</b><h3>Get ready</h3><p>Meet the notes and hold your Sa. Then aaroh, avroh and your first two alankars.</p></article>
+    <article class="g"><b>10 days</b><h3>Get ready</h3><p>Meet the notes and hold your Sa. Then aaroh, avaroh and your first two alankars.</p></article>
     <article class="g"><b>6 weeks</b><h3>Three raags</h3><p>Bhupali, Yaman and Kafi, two weeks each. First get to know the raag, then sing its sargam, its alaap and its song.</p></article>
     <article class="g"><b>3 weeks</b><h3>First performance</h3><p>Choose the raag you like best, and sing it for five minutes with tabla.</p></article>
   </div>
   <p class="real"><strong>Real instruments.</strong> You sing with recordings of a real harmonium, tanpura and tabla.</p>
 </section>
 
-<section class="modes" aria-label="Light and dark">
-  <div class="half" data-mode="light"><div><h2>Light for the morning</h2><p>Bright and clear for riyaaz at sunrise.</p></div><div class="duo"><figure><div class="phone ios"><img loading="lazy" src="today-ios-light.jpg" width="624" height="1350" alt="Sadhana on an iPhone: the Today screen"></div><figcaption>iPhone</figcaption></figure><figure><div class="phone android"><img loading="lazy" src="today-android-light.jpg" width="624" height="1350" alt="Sadhana on an Android phone: the Today screen"></div><figcaption>Android</figcaption></figure></div></div>
-  <div class="half d" data-mode="dark"><div><h2>Dark for the night</h2><p>Easy on your eyes when it is late.</p></div><div class="duo"><figure><div class="phone ios"><img loading="lazy" src="today-ios-dark.jpg" width="624" height="1350" alt="Sadhana on an iPhone: the Today screen"></div><figcaption>iPhone</figcaption></figure><figure><div class="phone android"><img loading="lazy" src="today-android-dark.jpg" width="624" height="1350" alt="Sadhana on an Android phone: the Today screen"></div><figcaption>Android</figcaption></figure></div></div>
-</section>
+<section class="end"><h2>Give your music a place.</h2><a class="go" data-start href="app/?start">Start free</a><small>Indian classical singing, one small step at a time.</small></section>
 
 <section id="install" class="install">
   <div>
-    <h2>Install it in three steps</h2>
+    <h2>Other ways to install</h2>
     <div class="seg" role="group" aria-label="Your phone"><button data-os="an" aria-pressed="true">Android</button><button data-os="ip" aria-pressed="false">iPhone</button></div>
     <p class="lead an">Sadhana is not in the Play Store yet, so your phone asks a few extra questions. That is normal for an app from a website.</p>
     <p class="lead ip" hidden>Sadhana is not in the App Store. You add it from Safari, and it takes less than a minute.</p>
@@ -88,7 +67,7 @@
     <details open><summary>Is it really free?</summary><p>Yes. The whole course is free right now, with no ads, and we do not ask for a card.</p></details>
     <details><summary>Does it work on iPhone?</summary><p>Yes. You add it to your Home Screen from Safari, and it opens from its own icon. It is the same course. Only the daily reminder works on Android alone.</p></details>
     <details><summary>Where does my voice go?</summary><p>Nowhere. Your singing is measured on your phone and is not sent to us. A recording is made only when you tap Record, and it stays on your phone. Read the <a href="privacy.html">privacy policy</a>.</p></details>
-    <details><summary>Do I need an account?</summary><p>Not for lesson 1, the tuner and the voice checks. The other lessons, the songs and the warm up open with a free account. You only need your email, and it also brings your progress to a new phone.</p></details>
+    <details><summary>Do I need an account?</summary><p>Not for the first seven days, riyaaz and the tuner. The other days and our own songs open with a free account. You only need your email, and it also brings your progress to a new phone.</p></details>
     <details><summary>Do I need a harmonium, or the internet?</summary><p>No. The app has a harmonium keyboard on the screen, and lessons work offline once it is installed.</p></details>
     <details><summary>How do I get updates?</summary><p>The app tells you when there is a newer version. Download it here and install it over the old one. Your progress stays, but please do not uninstall first, because that deletes it. On an iPhone, Sadhana updates by itself.</p></details>
   </div>
@@ -110,6 +89,6 @@
 <button id="bub" data-chat>Chat<i hidden></i></button>
 <dialog id="talk" aria-labelledby="tt"><div class="thead"><h2 id="tt" tabindex="-1">Chat with us</h2><button id="tx">Close</button></div><div id="tb"></div></dialog>
 <script>const CONFIG = { server: { url: 'https://tcgehsdhuhgomshfefrs.supabase.co', key: 'sb_publishable_NDvlEfMYOzlWI5BQB5slJg_86ctQaVw' } }; // public by design, see app/config.js</script>
-<script src="chat.js?v=3697134016"></script><script src="site.js?v=223595423"></script><script src="bloom.js?v=3367127809"></script><script src="glass.js?v=1811501109"></script>
+<script src="chat.js?v=3697134016"></script><script src="site.js?v=3345983543"></script>
 <a href="app/" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:9;writing-mode:vertical-rl;padding:14px 0;border-radius:0 6px 6px 0;background:#ffc27a;color:#2b1a08;font:700 11px/13px sans-serif;text-decoration:none">Open the test app</a></body>
 </html>

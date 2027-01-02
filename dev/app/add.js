@@ -1,6 +1,6 @@
-// On an iPhone, Sadhana is an app only from its icon on the Home Screen: full screen, and with its own progress. So a visitor in the browser is first shown how to put it there
-if (IPHONE && !HOMEAPP && !window.__quiet) {
-  const ua = navigator.userAgent, inside = /Instagram|FBAN|FBAV|FB_IAB|WhatsApp|LinkedInApp|Snapchat|Twitter|Line\//i.test(ua), dots = +(ua.match(/Version\/(\d+)/)?.[1] || 0) >= 26;
+// Inside Instagram and the like an iPhone gives no microphone, so there the way to Safari is shown first. How Sadhana gets onto the Home Screen comes after the first hum (#get in way.js)
+if (IPHONE && !HOMEAPP && !window.__quiet && /Instagram|FBAN|FBAV|FB_IAB|WhatsApp|LinkedInApp|Snapchat|Twitter|Line\//i.test(navigator.userAgent)) {
+  const ua = navigator.userAgent, inside = true, dots = +(ua.match(/Version\/(\d+)/)?.[1] || 0) >= 26;
   const sign = (p) => `<i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg></i>`;
   const DOTS = sign('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/>'), SHARE = sign('<path d="M12 15V3M8 6.500 12 3l4 3.500M8 10H6v11h12V10h-2"/>'), PLUS = sign('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/>'), TICK = sign('<path d="M5 12.500l4.600 4.600L19 7.500"/>');
   const li = (s, t, d = '') => `<li>${s}<span>${t}${d ? `<small>${d}</small>` : ''}</span></li>`, d = document.createElement('dialog'); d.id = 'add'; d.setAttribute('aria-labelledby', 'ah');

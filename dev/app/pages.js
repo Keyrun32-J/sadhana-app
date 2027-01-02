@@ -3,7 +3,9 @@ const TABS_ = ['today', 'course', 'practice', 'tuner', 'progress', 'songs', 'mor
 let tab = TABS_.includes(S.tab) ? S.tab : 'today';
 const TABS = { today: 'Today', course: 'Course', practice: 'Riyaaz', tuner: 'Tuner', progress: 'Progress' }; // Songs opens from Today and Riyaaz
 let songsFrom = 'practice'; // the page from which Songs was opened, for its Back button
-const go2 = (t) => { tuneOff(); if (tab === 'play') jamOff(); if (t === 'songs' && tab !== 'songs') songsFrom = tab; tab = S.tab = t; stage = group = null; save(); home(); scrollTo(0, 0); $('hh').focus({ preventScroll: true }); };
+// the pages of the new journey have an address of their own (way.js). What is left here: warm up, more practice, play along, and the detailed progress
+const ADDR = { today: 'today', course: 'course', practice: 'riyaaz', tuner: 'tuner', progress: 'progress', songs: 'songs', more: 'old.more', play: 'old.play' };
+const go2 = (t) => { if (!window.__lesson) { const h = `#${ADDR[t] || 'today'}`; if (location.hash === h) App.show(); else location.hash = h; return; } tuneOff(); if (tab === 'play') jamOff(); if (t === 'songs' && tab !== 'songs') songsFrom = tab; tab = S.tab = t; stage = group = null; save(); home(); scrollTo(0, 0); $('hh').focus({ preventScroll: true }); };
 const stageOf = (n) => STAGES.findIndex((s) => n <= s.b);
 const CREDIT = '<p class="soft credit">Real instruments: harmonium recorded by donyaquick (Freesound 330410, CC BY 3.0); tanpura recorded by sankalp at Dhrupad Sansar, IIT Bombay, and at Tapan Music Center, Barcelona (Freesound 155272 and 153263, CC BY 4.0); tabla by dio_333 (Freesound, CC0, through Sonic Pi). All edited.</p>';
 // the last seven days. Days without singing are simply empty: nothing is lost
@@ -15,11 +17,11 @@ const saChip = () => `<button class="face" id="odd" aria-label="Tell us">${icon(
 // a page shows little at first: the rest of a list, or something that is not needed every day, stands folded under one line
 const folded = (t, inner, open) => `<details class="past" ${open ? 'open' : ''}><summary><span>${t}</span>${icon('down').replace('<svg', '<svg class="cv"')}</summary>${inner}</details>`;
 const tuck = (L, n, t, cls, tag) => { const list = (x) => `<${tag} class="${cls}">${x.join('')}</${tag}>`; return list(L.slice(0, n)) + (L.length > n ? folded(t, list(L.slice(n))) : ''); };
-const head = (t, from) => `<div class="top">${from ? `<button class="bk1" data-t="${from}" aria-label="Back">${icon('left')}</button>` : ''}<h1 id="hh" tabindex="-1">${t}</h1><span class="tools">${saChip()}</span></div>`;
+const head = (t, from = { practice: 'practice', progress: 'progress' }[tab]) => `<div class="top">${from ? `<button class="bk1" data-t="${from}" aria-label="Back">${icon('left')}</button>` : ''}<h1 id="hh" tabindex="-1">${t}</h1><span class="tools">${saChip()}</span></div>`;
 const settings = (say) => {
-  $('sheet').innerHTML = `<h2 id="sh" tabindex="-1">Settings</h2><p class="soft small">Sadhana, version 3</p><div class="set lng"><b>Language</b>${langRow()}</div><div class="set lng"><b>Look</b>${modeRow()}</div><div class="set"><span><b>Your Sa is ${saName(S.sa)}</b><span class="soft small">Your home note</span></span><button id="ch">Change</button></div>${[['h', 'Harmonium'], ['t', 'Tanpura'], ['d', 'Tabla']].map(([k, n]) => `<label class="set lev"><b>${n}</b><input type="range" min="0" max="130" step="5" value="${vol(k) * 100}" data-v="${k}" aria-label="${n} loudness"></label>`).join('')}
+  $('sheet').innerHTML = `<h2 id="sh" tabindex="-1">Settings</h2><p class="soft small">Sadhana, version 3</p><div class="set lng"><b>Language</b>${langRow()}</div><div class="set"><span><b>Your Sa is ${saName(S.sa)}</b><span class="soft small">Your home note</span></span><button id="ch">Change</button></div>${[['h', 'Harmonium'], ['t', 'Tanpura'], ['d', 'Tabla']].map(([k, n]) => `<label class="set lev"><b>${n}</b><input type="range" min="0" max="130" step="5" value="${vol(k) * 100}" data-v="${k}" aria-label="${n} loudness"></label>`).join('')}
     <div class="set"><span><b>Microphone is ${S.mic ? 'on' : 'off'}</b><span class="soft small" id="mt">${say || (S.mic ? 'The app listens while you practise' : 'Lessons work without it')}</span></span><button id="mb">${S.mic ? 'Turn off' : 'Turn on'}</button></div>${earSet()}${folded('About the sounds', CREDIT)}<button class="wide" id="sx">Close</button>`;
-  $('ch').onclick = () => { $('sheet').close(); tuneOff(); jamOff(); changeSa(); }; $('sx').onclick = () => $('sheet').close();
+  $('ch').onclick = () => { $('sheet').close(); tuneOff(); jamOff(); if (window.__lesson) changeSa(); else location.hash = '#settings'; }; $('sx').onclick = () => $('sheet').close();
   $('mb').onclick = () => { S.mic = S.mic ? 0 : null; if (!S.mic) tuneOff(); save(); home(); settings(S.mic === null ? 'The app will ask when you start' : ''); };
   $('sheet').querySelectorAll('[data-v]').forEach((e) => { e.oninput = () => { (S.vol ??= {})[e.dataset.v] = e.value / 100; if (e.dataset.v === 't' && droning.length) droning[0][1].gain.setTargetAtTime(TAN * vol('t'), ec.currentTime, .05); }; e.onchange = () => save(); });
   if ($('hb')) $('hb').onclick = hearTest; if ($('eb')) $('eb').onclick = () => { S.ear = S.ear ? 0 : 1; save(); tuneOff(); micOff(); settings(say); };
@@ -79,6 +81,7 @@ const PAGE = {
   },
 };
 const home = () => {
+  if (App.on) return App.redraw();
   $('home').onclick = null; document.documentElement.dataset.tab = tab; PAGE[tab](); $('set').onclick = () => settings(); $('me').onclick = account; dock();
 };
 // the menu stays on the page, and its drop of light glides to the chosen button
@@ -110,4 +113,4 @@ const tuneFrame = (now, dt) => {
     if (now - t.said > .25) { t.said = now; const n = TWELVE[(t.k % 12 + 12) % 12], c = Math.round(t.c); $('tk').textContent = n[0].toUpperCase() + n.slice(1); $('tk').className = n.length > 3 ? 'long' : ''; $('tw').textContent = `You are singing ${NAMES[((t.k + S.sa) % 12 + 12) % 12]}`; $('tz').textContent = `${Math.round(D3 * 2 ** ((V + S.sa) / 12))} Hz`; $('ta').textContent = Math.abs(c) <= 10 ? 'In tune. Stay there.' : `${Math.abs(c)} cents ${c < 0 ? 'low. A little higher.' : 'high. A little lower.'}`; $('ta').className = Math.abs(c) <= 10 ? 'ok' : ''; } }
   Str.at(0, t.k === null ? .3 : .7); Str.sing(t.k === null ? null : t.c, Math.abs(t.c) <= 10); if (V !== null) keepAt(t.l, now, t.c, Math.abs(t.c) <= 10, t.k); dial(); drawLine(now, t.l, 'vt');
 };
-start(); home(); requestAnimationFrame(frame); if (!window.__quiet) hello(); setTimeout(() => load().catch(() => {}), 500); /* the sounds are ready before the first tap */ document.fonts?.ready.then(() => { if (!les && tab === 'tuner') dial(); });
+start(); if (window.__lesson) { home(); if (!window.__quiet) hello(); } else App.start(); requestAnimationFrame(frame); setTimeout(() => load().catch(() => {}), 500); /* the sounds are ready before the first tap */ document.fonts?.ready.then(() => { if (!les && tab === 'tuner') dial(); });

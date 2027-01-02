@@ -2,7 +2,7 @@
 // the lesson screen and the steps of stage 1. Lessons are in days.js and course.js, later steps in practice.js, the four pages in pages.js.
 const $ = (id) => document.getElementById(id);
 const SPEED = window.__speed || 1; // tests run the clock faster
-const D3 = 146.832, SA_MIN = -5, SA_MAX = 10; // Sa in semitones from D3: A2 to C4
+const D3 = 146.832, SA_MIN = -10, SA_MAX = 14; // Sa in semitones from D3: E2 to E4, so that every first hum can be somebody's Sa
 const NAMES = ['D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B', 'C', 'C#'];
 const saName = (s) => NAMES[(s + 12) % 12], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
@@ -421,10 +421,11 @@ const hurt = () => {
   $('foot').innerHTML = '<button class="go" id="next">Finish for today</button><button class="wide" id="bk">I am fine, go back</button>'; $('next').onclick = () => { if (P) return close(); S.done[S.day] ||= Date.now(); S.last = Date.now(); S.open = 0; S.step = S.turn = 0; S.next = S.extra[0] || S.next || S.day; save(); close(); };
   $('bk').onclick = async () => { if (S.mic) await micOn(); paint(); }; $('h').focus({ preventScroll: true });
 };
-const show = () => { les = 1; $('les').hidden = false; $('sheet').close(); $('home').inert = $('nav').inert = true; document.body.style.overflow = 'hidden'; navigator.wakeLock?.request('screen').then((l) => { lock = l; }).catch(() => {}); };
-const close = () => { run++; whyEnd(); $('deck').hidden = true; hearing = null; if (P) { S.turn = P.keep; if (P.was) S.now = P.was; P = null; } save(); les = line = ring = picture = view = tgt = null; hush(); micOff(); lock?.release().catch(() => {}); lock = null; $('les').hidden = true; $('home').inert = $('nav').inert = false; document.body.style.overflow = ''; home(); $('hh').focus({ preventScroll: true }); };
+const show = () => { les = 1; $('les').hidden = false; $('sheet').close(); $('home').inert = $('nav').inert = $('jn').inert = true; document.body.style.overflow = 'hidden'; navigator.wakeLock?.request('screen').then((l) => { lock = l; }).catch(() => {}); };
+const close = () => { run++; whyEnd(); $('deck').hidden = true; hearing = null; if (P) { S.turn = P.keep; if (P.was) S.now = P.was; P = null; } save(); les = line = ring = picture = view = tgt = null; hush(); micOff(); lock?.release().catch(() => {}); lock = null; $('les').hidden = true; $('home').inert = $('nav').inert = $('jn').inert = false; document.body.style.overflow = ''; home(); $('hh')?.focus({ preventScroll: true }); };
 // day n from its start, or from the place where it was left
 const begin = async (n, keep, short) => {
+  if (!window.__lesson) { if ($('sheet').open) $('sheet').close(); location.hash = mayDay(n) ? `#day.${n}` : `#join.${n}`; return; } // the days are in way.js now. What follows is the lesson before it, used by nothing but its own tests
   if (!mayDay(n)) return locked(() => { $('sheet').close(); begin(n, keep, short); }); const sec = SECTIONS.findIndex((x) => x.a === n); if (sec >= 0 && !keep && !S[SEEN[sec]] && !(sec && window.__read)) return why(0, () => begin(n, keep, short), sec); sitDown(`Lesson ${lessonOf(n) + 1}, day ${dayIn(n)}: ${DAYS[n - 1].t}`);
   if (!keep) { S.day = n; S.step = S.turn = 0; S.now = {}; S.short = short ? n : 0; } S.open = 1; save(); show(); warm().catch(() => {});
   if (S.mic === null) return askMic(); if (S.mic && !(await micOn())) { S.mic = 0; save(); return askMic(NOMIC); } paint();
