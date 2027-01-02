@@ -1,10 +1,26 @@
 // The first hum and the screens right after it. KJ, 2027-01-01: after humming is the moment "to get our user hooked".
 // The melody is played from the person's own note. Without a microphone a sample voice hums, and the page says so. The Sa is S.sa, in semitones from D3; S.hum: it was really heard.
+// What goes along from Safari to the icon on the Home Screen: ?sa= the home note, &one=1 day 1 is done, &l= the language (lang.js), and behind the # the result of day 1. What stands behind the # never goes to a server, so the numbers of a voice stay on the phone.
+const Carry = (() => {
+  const round = (r) => r && Object.fromEntries(Object.entries(r).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v * 100) / 100 : v]));
+  const pack = (o) => btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), open = (s) => JSON.parse(atob(s.replace(/-/g, '+').replace(/_/g, '/')));
+  // anybody can write an address, so only numbers in their range come in
+  const num = (v, a, z) => (Number.isFinite(v) ? clamp(v, a, z) : null), PARTS = ['close', 'steady', 'memory', 'off', 'reach', 'total'], result = (r) => { if (!r || typeof r !== 'object') return null; const o = Object.fromEntries(PARTS.map((k) => [k, num(r[k], k === 'off' ? -12 : 0, k === 'reach' ? 1e4 : 100)])); return o.close === null ? null : o; };
+  const clean = (c) => { const r = (Array.isArray(c.r) ? c.r : []).slice(-8).map(result).filter(Boolean), x = typeof c.x === 'string' && /^[A-Za-z]{0,400}$/.test(c.x) ? c.x : ''; return { d: num(c.d, 0, Date.now()), r, h: num(c.h, 0, 600) || 0, b: result(c.b), n: c.n === 1 && r.length ? 1 : c.n === 0 ? 0 : 2, x, g: Object.fromEntries(Object.entries(c.g || {}).filter(([k, v]) => /^[\d-]{6,10}$/.test(k) && num(v, 0, 86400) === v).slice(-31)) }; };
+  return {
+    // the line of the voice: one letter for each point, A to Z from 2.5 half steps too low to 2.5 too high, small where it did not match
+    address: () => { const w = J.get('last1'), d1 = J.get('r1') || [], line = (w?.trace || []).map(([x, ok]) => String.fromCharCode((ok ? 65 : 97) + clamp(Math.round((x + 2.5) * 5), 0, 25))).join(''), none = !w && !S.done[1];
+      return `./?sa=${S.sa}${S.done[1] ? '&one=1' : ''}&l=${LANG}#get${none ? '' : '.' + pack({ d: S.done[1] || 0, r: d1.map(round), h: Math.round(w?.held || 0), b: round(w?.before), n: w ? (w.r ? 1 : 0) : 2, x: line, g: S.log || {} })}`; },
+    take: () => { const day1 = (t) => { if (!S.done[1]) { J.pass(1); S.done[1] = t || S.done[1]; } };
+      try { const p = location.hash.split('.')[1]; if (p) { const c = clean(open(p)); if (c.r?.length) S.r1 = c.r; if (c.g) S.log = { ...c.g, ...S.log }; if (c.n < 2) store('sadhana-last1', { r: c.n ? c.r.at(-1) : null, held: c.h, hums: [], before: c.b || undefined, trace: [...c.x].map((q) => { const k = q.charCodeAt(0), ok = k < 97; return [(k - (ok ? 65 : 97)) / 5 - 2.5, ok]; }) }); if (c.d) day1(c.d); } } catch (e) { console.warn('day 1 did not come along', e); }
+      if (new URLSearchParams(location.search).has('one')) day1(); save(); },
+  };
+})();
 const Hook = (() => {
   // One small story in four moments (KJ, 2027-01-01: "give them more context ... your home note ... 7 notes ... how raag bhoopali will sound with your note"; later that day: fireworks that are "mature and smart", the vocal cords as an instrument, sargam before raags). Every moment waits for a tap
   const KEY = ['D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B', 'C', 'C♯'], SUR = { 0: 'Sa', 2: 'Re', 4: 'Ga', 5: 'Ma', 7: 'Pa', 9: 'Dha', 11: 'Ni' }, W = 340;
-  // on an iPhone the app on the Home Screen does not know what was done in Safari, so the Sa comes along in its address (?sa=3, App.put in way.js)
-  const kept = knowsSa() ? null : /^-?\d+$/.test(new URLSearchParams(location.search).get('sa') || '') ? +new URLSearchParams(location.search).get('sa') : null; if (kept !== null) { S.sa = clamp(Math.round(kept), SA_MIN, SA_MAX); S.hum = 1; }
+  // on an iPhone the app on the Home Screen does not know what was done in Safari, so it comes along in its address (Carry below, App.put in way.js)
+  const kept = knowsSa() ? null : /^-?\d+$/.test(new URLSearchParams(location.search).get('sa') || '') ? +new URLSearchParams(location.search).get('sa') : null; if (kept !== null) { S.sa = clamp(Math.round(kept), SA_MIN, SA_MAX); S.hum = 1; Carry.take(); }
   let pics = 0, tries = 0, heard = knowsSa(), declined = false; const pause = (s) => new Promise((r) => setTimeout(r, s * 1000)), key = () => KEY[((S.sa % 12) + 12) % 12], spoken = () => key().replace('♯', ' sharp');
   const curve = (pts) => pts.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [a, b] = pts[i - 1], m = (a + x) / 2; return `C${m} ${b} ${m} ${y} ${x} ${y}`; }).join('');
   // a row of notes as a picture: higher notes stand higher, each with its name
