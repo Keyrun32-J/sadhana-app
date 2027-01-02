@@ -9,17 +9,22 @@ const Notes = (() => {
   const dots = (n) => `<span class="tn1" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i < ten(n) ? 'y' : ''}"></i>`).join('')}</span>`;
 
   // ---- the third turn
-  let now = {}; const begin = () => { now = {}; }, can = (L, bt) => Voice.on && L.every((n) => n.b * bt >= .5), BREATH = 1.5, extra = (L, bt) => (can(L, bt) ? L.reduce((a, n) => a + n.b, 0) * bt + BREATH + .4 : 0);
+  let now = {}; const begin = () => { now = {}; back = 1; past = []; }, can = (L, bt) => Voice.on && L.every((n) => n.b * bt >= .5), BREATH = 1.5, extra = (L, bt) => (can(L, bt) ? L.reduce((a, n) => a + n.b, 0) * bt + BREATH + .4 : 0);
+  // riyaaz: the tanpura never stops, and comes back into the microphone. back = how much of it, measured while nobody has to sing: when the tanpura begins, and in the breath before every turn.
+  // The smallest counts, so a learner who sings on through a breath is still heard. echo: how loud the tanpura alone can be at this moment (the last half second, because sound needs its time)
+  let back = 1, past = []; const tan = () => { const t = performance.now(); past.push([t, Voice.tan()]); while (past[0][0] < t - 500) past.shift(); return Math.max(...past.map((x) => x[1])); }, echo = () => Math.max(.002, tan() * back * 1.5);
+  const still = async (on, sec) => { const t1 = performance.now() + sec * 1000, R = []; while (performance.now() < t1) { await pause(.033); if (!on()) return false; if (!Voice.on) continue; Voice.hear(); const t = tan(); if (t > .01 && t1 - performance.now() < 800) R.push(loud / t); } R.sort((x, y) => x - y); if (R.length > 5) back = Math.min(back, R[Math.floor(R.length * .8)]); return true; };
   // L: the notes, bt: seconds for a beat. Lights go along the same row of circles; one turns green when the voice met it
   // calm: seconds of silence before the turn is shown, to measure how quiet the room is, so that a learner who begins at once is heard from the first moment (closing check)
   // skip: L begins at this circle of the row. tell: what the line below says
-  const alone = async (b, on, L, bt, { skip = 0, tell, calm } = {}) => {
-    if (!can(L, bt)) return on(); const mine = () => { Riyaaz.turn(b, 'sing', 'Now alone'); el(b, '.s1').innerHTML = tell || 'The harmonium is quiet now. <b>Sing the same notes.</b>'; }; if (!calm) mine(); const G = [...el(b, '.show1').querySelectorAll('g')].slice(skip), hush = [];
+  const alone = async (b, on, L, bt, { skip = 0, tell, calm, lead = 0 } = {}) => {
+    if (!can(L, bt)) return on(); const mine = () => { Riyaaz.turn(b, 'sing', 'Now alone'); el(b, '.s1').innerHTML = tell || 'The harmonium is quiet now. <b>Sing the same notes.</b>'; }; if (!calm) mine(); else if (lead) el(b, '.s1').innerHTML = 'Breathe in. <b>Next, you sing it alone.</b>'; const G = [...el(b, '.show1').querySelectorAll('g')].slice(skip), hush = [];
     // the last moment before the turn: how loud the tanpura alone comes back into the microphone. Only what is clearly louder is a voice
-    const t1 = performance.now() + (calm || BREATH) * 1000; while (performance.now() < t1) { await pause(.033); if (!on()) return false; Voice.hear(); if (t1 - performance.now() < (calm ? 250 : 900)) hush.push(loud); } if (calm) mine(); hush.sort((x, y) => x - y); const gate = Math.min(calm ? .02 : .07, Math.max(.002, (hush[hush.length >> 1] || 0) * 1.7));
+    if (lead) { if (!await still(on, calm)) return false; } else { const t1 = performance.now() + (calm || BREATH) * 1000; while (performance.now() < t1) { await pause(.033); if (!on()) return false; Voice.hear(); if (t1 - performance.now() < (calm && !lead ? 250 : 900)) hush.push(loud); } } if (calm) mine(); hush.sort((x, y) => x - y);
+    if (lead) { await pause(lead); if (!on()) return false; } const gate = Math.min(calm ? .02 : .07, Math.max(.002, (hush[hush.length >> 1] || 0) * 1.7));
     let at = performance.now(), seen = at; for (const [i, n] of L.entries()) { const len = n.b * bt * 1000, from = at + Math.min(450, len * .4), got = [0, 0, 0]; G.forEach((g, j) => g.classList.toggle('now', i === j));
       // the way into a note is not counted. An octave higher or lower is the same note
-      while (performance.now() < at + len) { await pause(.033); if (!on()) return false; const v = Voice.hear(), t = performance.now(), w = Math.min(200, t - seen) * .03; seen = t; if (v === null || loud < gate || t < from) continue; const d = (((v - Hook.sa - n.s + 6) % 12) + 12) % 12 - 6; if (Math.abs(d) > 3.5) { got[1] += w; continue; } got[0] += Math.abs(d) < .5 ? w : 0; got[1] += w; got[2] += d * w; }
+      while (performance.now() < at + len) { await pause(.033); if (!on()) return false; const v = Voice.hear(), t = performance.now(), w = Math.min(200, t - seen) * .03; seen = t; if (v === null || loud < (lead ? echo() : gate) || t < from) continue; const d = (((v - Hook.sa - n.s + 6) % 12) + 12) % 12 - 6; if (Math.abs(d) > 3.5) { /* a soft voice with the tanpura's Sa in it is heard as Sa: that says nothing about the learner */ if (lead && Math.abs((((v - Hook.sa + 6) % 12) + 12) % 12 - 6) < .5 && loud < echo() * 2) continue; got[1] += w; continue; } got[0] += Math.abs(d) < .5 ? w : 0; got[1] += w; got[2] += d * w; }
       at += len; G[i].classList.add(got[1] > 3 && got[0] / got[1] >= .6 ? 'met' : 'was'); if (got[1] > 3) put(now, { [keyOf(n.s)]: got }); }
     G.forEach((g) => g.classList.remove('now')); await pause(.4); return on(); };
 
@@ -54,5 +59,5 @@ const Notes = (() => {
   const last = () => { const W = get(), L = Object.keys(W).filter((k) => of100(all(W[k])) !== null).sort(); return L.length ? ten(of100(all(W[L.at(-1)]))) : null; };
   const card = () => `<button class="ntc" data-weeks><span><b>Your notes, week by week</b><small>${last() === null ? 'See how your voice comes closer to each note' : `Matched ${last()} out of 10 times lately`}</small></span><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 32V22M14 32V18M24 32V14M34 32V9M44 32V3"/></svg></button>`;
   document.addEventListener('click', (e) => { const x = e.target.closest('[data-weeks]'); if (x) weeks(x.closest('.sc')); });
-  return { begin, can, extra, alone, check, sample, rows, result, card, weeks, monday, get now() { return now; } };
+  return { begin, still, can, extra, alone, check, sample, rows, result, card, weeks, monday, get now() { return now; } };
 })();

@@ -90,14 +90,14 @@ const Riyaaz = (() => {
     await Voice.load(); if (!on()) return; let then = performance.now(); const count = () => { const n = performance.now(); time.s += (n - then) / 1000; then = n; }, tick = setInterval(() => { if (!on()) return clearInterval(tick); if (document.hidden) then = performance.now(); else count(); }, 1000);
     try {
       if (ear) { if (!await ears(b, on, one[0])) return; } else {
-        await Voice.drone(Hook.sa); await pause(1.5); if (!on()) return;
+        await Voice.drone(Hook.sa); if (!await Notes.still(on, 2.4)) return; if (!on()) return;
         // the whole session line by line, so that the countdown is true and the last line ends at zero. In the guided riyaaz the last part, Long Sa, takes the time that is left
         const plan = [], add = (x, L, n) => L.forEach((line, i) => plan.push({ x, line, n, first: sit && !i })), took = (P, s) => P.reduce((a, p) => a + (p.first ? 4 : 0) + round(p.x, p.line, s), 0);
         parts.forEach(([x, m], n) => add(x, QUICK ? x[6].slice(0, 1) : sets(x, sit && n === parts.length - 1 ? Math.max(20, k * 60 - 4 - took(plan)) : m * 60), n)); let was = slow; Timer.start(b, on, took(plan, slow > 1), 'Last line');
         for (const [i, { x, line, n, first }] of plan.entries()) {
           if (slow !== was) { was = slow; Timer.set(took(plan.slice(i), slow > 1)); } // the new speed begins with the next line
           if (first) { el(b, 'h1').textContent = x[1]; el(b, '.show1').innerHTML = row(read(x[6][0])); turn(b); el(b, '.w1').textContent = `Part ${n + 1} of ${parts.length}`; el(b, '.s1').textContent = x[4]; await pause(4); if (!on()) return; el(b, '.w1').textContent = ''; }
-          const [L, bt] = sung(x, line, was > 1); if (!await both(b, on, L, bt, x[5]) || !await Notes.alone(b, on, L, bt)) return; }
+          const [L, bt] = sung(x, line, was > 1); if (!await both(b, on, L, bt, x[5]) || !await Notes.alone(b, on, L, bt, { calm: 1, lead: .5 })) return; }
         Timer.stop();
       }
       count(); clearInterval(tick); Voice.drone(null); const i = ALL.indexOf(one); end(b, ear, sit ? null : ALL[i + 1]?.[2] <= day ? ALL[i + 1] : null);

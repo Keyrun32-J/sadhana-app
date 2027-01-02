@@ -23,8 +23,10 @@ const Voice = (() => {
   const drone = async (sa) => {
     if (low?.g) { const { g, n } = low, t = ac.currentTime; low = null; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .5); n.stop(t + 3); } if (sa === null) { low = null; return; }
     const [f, at, lap] = TAN[sa > 3 ? 1 : 0], me = low = {}; await wake(); buf_[f] ??= await ac.decodeAudioData(await (await fetch(`../app/tanpura-${f}.mp3`)).arrayBuffer()); if (low !== me) return;
-    const n = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime; n.buffer = buf_[f]; n.loop = true; n.loopStart = .6; n.loopEnd = .6 + lap; n.playbackRate.value = 2 ** ((sa - at) / 12); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + 2); n.connect(g).connect(ac.destination); n.start(t, .6); Object.assign(me, { n, g });
+    const n = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime; n.buffer = buf_[f]; n.loop = true; n.loopStart = .6; n.loopEnd = .6 + lap; n.playbackRate.value = 2 ** ((sa - at) / 12); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + 2); n.connect(g).connect(ac.destination); n.start(t, .6); const a = ac.createAnalyser(); a.fftSize = 2048; g.connect(a); Object.assign(me, { n, g, a });
   };
+  // how loud the tanpura is right now, before it leaves the phone. Its strings swell and fade by more than double
+  const tb = new Float32Array(2048), tan = () => { if (!low?.a) return 0; low.a.getFloatTimeDomainData(tb); return Math.sqrt(tb.reduce((a, x) => a + x * x, 0) / tb.length); };
   // the same settings as in the app: with echo cancelling an Android phone treats the sound as a phone call
   const open = async () => {
     await wake(); if (mic) return; const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
@@ -38,5 +40,5 @@ const Voice = (() => {
   const record = () => { const r = new MediaRecorder(mic), parts = []; r.ondataavailable = (e) => parts.push(e.data); r.start(); return () => new Promise((ok) => { r.onstop = () => ok(new Blob(parts, { type: r.mimeType })); r.stop(); }); };
   let last = 0;
   const hear = () => { if (!mic) return null; an.getFloatTimeDomainData(buf); const f = pitch(half(buf), ac.sampleRate / 2, last); last = f || 0; return f && loud > .002 ? 12 * Math.log2(f / D3) : null; };
-  return { wake, load, tabla, record, play, hush, drone, open, shut, hear, get on() { return !!mic; } };
+  return { wake, load, tabla, record, play, hush, drone, open, shut, hear, tan, get on() { return !!mic; } };
 })();
