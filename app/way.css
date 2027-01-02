@@ -453,3 +453,7 @@ body.jn #home,body.jn #nav{display:none}
 #jn .two.many{grid-template-columns:repeat(4,1fr);gap:8px}
 #jn .two.many button{padding:12px 2px;font-size:17px;line-height:1.15;min-height:52px}
 #jn .lang4 button{min-height:44px;border:0;border-radius:22px;padding:8px 14px;background:#0c153680;color:#fff;font:600 15px/1.2 var(--f)}
+
+/* what is new */
+#jn .wn{gap:16px}
+#jn .wn h3{margin:0 0 3px;font-size:18px;font-weight:650;color:#ffc27a}
