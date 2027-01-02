@@ -58,6 +58,3 @@ const Count = (() => {
   $('tx').onclick = () => talk.close(); talk.onclick = (e) => { if (e.target === talk) talk.close(); };
   if (location.hash === '#chat') chat(); else if (Chat.used()) Chat.load().then((n) => { dot.hidden = !n; if (n) $('bub').setAttribute('aria-label', 'Chat, we have answered you'); }).catch(() => {});
 }
-
-// the chat button waits until the first screen is scrolled away, because it would lie on "Start free"
-{ const top = document.querySelector('.top'), bub = document.getElementById('bub'); if (top && window.IntersectionObserver) new IntersectionObserver((L) => { bub.style.visibility = L[L.length - 1].intersectionRatio > .5 ? 'hidden' : ''; }, { threshold: [0, .5, 1] }).observe(top); }
