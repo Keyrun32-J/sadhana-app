@@ -183,6 +183,7 @@ body.jn #home,body.jn #nav{display:none}
 #jn .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 #jn .two button{border:0;border-radius:28px;background:#ffffff24;color:#fff;font:inherit;font-size:18px;font-weight:650;padding:15px}
 #jn .two button:disabled{opacity:.45}
+#jn .big2{display:grid!important;padding:0!important;min-height:0}
 #jn .big2 button{padding:26px;font-size:22px;background:#ffc27a;color:#2b1a08}
 #jn button.go{border:0;font-family:inherit}
 #jn .pair{height:min(240px,32svh);display:flex;gap:56px;align-items:center}
