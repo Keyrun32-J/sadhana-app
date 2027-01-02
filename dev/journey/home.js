@@ -7,7 +7,7 @@ const App = (() => {
   const tx = (s) => (s || '').replace(/\bavroh\b/g, 'avaroh').replace(/\bAvroh\b/g, 'Avaroh').replace(/^Breathe\. /, ''), today = () => clamp(get('day', 2), 1, 74), joined = () => get('in', 0), toast = (t) => { const e = $('toast'); e.textContent = t; e.classList.add('y'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('y'), 3200); };
   const FREE = LESSONS[0].b, closed = (n) => n > FREE && !joined(), LOOP = ["S R G M / P D N S':2", "S' N D P / M G R S:2"];
   const parts = (n) => {
-    if (n === 1) return [{ h: 'Hum your Sa', m: 3 }, { h: 'Aaroh and avaroh', m: 2 }, { h: 'Hum with the tanpura', m: 3 }]; if (n === 2) return DAY2; const d = DAYS[n - 1];
+    if (n === 1) return [{ h: 'Hum your Sa', m: 3 }, { h: 'Aaroh and avaroh', m: 4 }, { h: 'Hum with the tanpura', m: 3 }]; if (n === 2) return DAY2; const d = DAYS[n - 1];
     return (typeof d.s === 'function' ? d.s(n) : d.s).filter((q) => q.k !== 'breathe').map((q) => (/quiz|ear/.test(q.k) && n < 7 ? ph('Aaroh and avaroh', 'The seven notes, up and down.', LOOP, { m: 2, bt: .9 }) : q.k === 'quiz' && n === 7 ? { k: 'ear', m: 2, h: 'Up or down?', say: '' } : q)); };
   // day 2, note by note (KJ, 2027-01-02: "3 seconds listen and then 3 to 5 seconds with harmonium ... when we are done with all 4 we will then give note for 3 second and then with out note for 3 second to measure performance")
   const SEVEN = "S R G M P D N S'".split(' '), DAY2 = [
@@ -18,7 +18,7 @@ const App = (() => {
     { k: 'check', h: 'Now you alone', say: 'You hear a note. Then you sing it without the harmonium.', notes: SEVEN, hold: 3 }];
   Object.assign(DAYS[1], { t: 'One note at a time', end: 'You sing each note alone, and you see how close you are.' });
   const name8 = (x) => { const L = Riyaaz.read(x)[0]; return L.s > 11 ? { ...L, n: `high ${L.n}` } : L; };
-  const mins = (n) => (n === 1 ? 8 : Math.round(parts(n).map(real).reduce((a, q) => a + secs(q), 0) / 60)), title = (n) => (n === 1 ? 'Hum your Sa, aaroh and avaroh' : tx(DAYS[n - 1].t));
+  const mins = (n) => (n === 1 ? 10 : Math.round(parts(n).map(real).reduce((a, q) => a + secs(q), 0) / 60)), title = (n) => (n === 1 ? 'Hum your Sa, aaroh and avaroh' : tx(DAYS[n - 1].t));
 
   // ---- pages
   const ICON = { today: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>', course: '<path d="M4 19h4v-4h4v-4h4V7h4"/>', riyaaz: '<path d="M3 12h2l2-6 3 13 3-16 3 12 2-3h3"/>', songs: '<circle cx="7" cy="18" r="2.6"/><circle cx="17" cy="16" r="2.6"/><path d="M9.6 18V6l10-2v12"/>', progress: '<path d="M5 20v-6M12 20V9M19 20V4"/>' }, TAB = { today: 'Today', course: 'Course', riyaaz: 'Riyaaz', songs: 'Songs', progress: 'Progress' };

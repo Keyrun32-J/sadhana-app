@@ -104,5 +104,7 @@ const Riyaaz = (() => {
     } finally { clearInterval(tick); }
   };
   const go = (n, b, on, k) => (n === 15 ? page(b) : play(b, on, k).catch(() => {}));
-  return { html, go, page, ring, left, turn, brief, both, row, playLine, long, ears, sets, round, read, LIST, UP, DN, set day(v) { day = v; }, get day() { return day; }, add: (s) => { time.s += s; }, get mins() { return mins(); }, clear: () => { time.s = 0; } };
+  // the notes of a line at riyaaz speed, 2.5 seconds each and the long one 3; also for day 1 (KJ, 2027-01-02)
+  const slow = (line) => sung([], line);
+  return { slow, html, go, page, ring, left, turn, brief, both, row, playLine, long, ears, sets, round, read, LIST, UP, DN, set day(v) { day = v; }, get day() { return day; }, add: (s) => { time.s += s; }, get mins() { return mins(); }, clear: () => { time.s = 0; } };
 })();
