@@ -52,6 +52,8 @@ const Riyaaz = (() => {
     turn(b, 'listen', 'Sing with it'); s.innerHTML = 'Only listen. Do not sing yet.'; await pause(.6); if (!await playLine(box, on, L, bt)) return false;
     for (let i = 0; i < twice; i++) { turn(b, 'sing', 'Sing with it'); s.innerHTML = sing; await pause(.9); if (!await playLine(box, on, L, bt)) return false; } return true; };
 
+  // how many seconds both() takes: listen once, sing along `twice` times
+  const long = (x, bt, twice = 1) => { const D = (typeof x === 'string' ? read(x) : x).reduce((a, n) => a + n.b, 0) * bt; return .6 + D + .8 + twice * (.9 + D + .8); };
   const ring = () => `<svg class="rg1" viewBox="0 0 120 120" role="img" aria-label="${mins()} of 10 minutes"><circle cx="60" cy="60" r="52"/><circle class="f" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="${Math.min(100, time.s / GOAL * 100)} 200" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle">${mins()}</text><text class="u" x="60" y="86" text-anchor="middle">${mins() < 10 ? 'of 10 min' : 'minutes'}</text></svg>`;
   const html = () => `<div data-s="15" class="sc ry"></div><div data-s="16" class="sc d1" id="d-play"></div>`;
   // in the whole app (home.html) the section is a page of its own: no way back to #14, and more exercises are open
@@ -65,11 +67,11 @@ const Riyaaz = (() => {
   const ears = async (b, on, kind) => { // a wrong answer shows the truth and plays it once more; then it goes on
     const up = kind === 'updown', Q = (up ? PAIRS : [7, 0, 4, 7, 4, 0, 7, 4].map((s) => [0, s])).slice(0, QUICK ? 2 : 8), opts = up ? [['Up', 1], ['Down', 0]] : [['Sa', 0], ['Ga', 4], ['Pa', 7]]; let answer; el(b, '.slow1')?.style.setProperty('visibility', 'hidden');
     el(b, '.show1').innerHTML = '<div class="pair"><i></i><i></i></div>'; el(b, '.low').innerHTML = `<div class="two big2${up ? '' : ' three'}">${opts.map(([t, v]) => `<button data-v="${v}">${t}</button>`).join('')}</div><button class="later ag1">Hear it again</button>`; const B = b.querySelectorAll('[data-v]'), [p, q] = b.querySelectorAll('.pair i'); B.forEach((x) => { x.onclick = () => answer?.(+x.dataset.v); }); el(b, '.ag1').onclick = () => answer?.('again');
-    for (const [n, [x, y]] of Q.entries()) for (let miss = 0; ;) {
+    Timer.start(b, on, QUICK ? 30 : 120, 'Last question'); for (const [n, [x, y]] of Q.entries()) for (let miss = 0; ;) { if (Timer.over() && (n || miss)) { Timer.stop(); return true; }
       B.forEach((e) => { e.disabled = true; }); p.style.cssText = q.style.cssText = ''; el(b, '.lf1').textContent = `${n + 1} of ${Q.length}`; turn(b, 'listen', 'Tap the answer'); el(b, '.w1').textContent = ''; el(b, '.s1').textContent = 'Only listen. Two notes are coming.'; await pause(.6);
       for (const [e, s] of [[p, x], [q, y]]) { if (!on()) return false; e.className = 'now'; Voice.play(Hook.sa + s, 1.9, .9); await pause(1.3); e.className = 'was'; } B.forEach((e) => { e.disabled = false; }); turn(b, 'sing', 'Tap the answer'); el(b, '.s1').textContent = up ? 'Was the second note higher or lower than the first?' : 'The first note was Sa. Which one was the second?';
       const a = await new Promise((ok) => { answer = ok; }); if (!on()) return false; answer = null; if (a === 'again') continue; const t = up ? +(y > x) : y, ok = a === t, tl = miss || Result.tally(ok), say = up ? (t ? 'It went up' : 'It came down') : `It was ${opts.find((o) => o[1] === t)[0]}`, h = (v) => `transform:translateY(${v * -9}px)`; p.style.cssText = h(x - 3.5); q.style.cssText = h(y - 3.5); B.forEach((e) => { e.disabled = true; });
-      el(b, '.w1').textContent = `${ok ? 'Yes. ' : ''}${say}`; el(b, '.s1').textContent = ok || miss ? '' : 'Listen once more, and watch the two circles.'; await pause(2); if (!on()) return false; if (ok || ++miss > 1) break; } return true; };
+      el(b, '.w1').textContent = `${ok ? 'Yes. ' : ''}${say}`; el(b, '.s1').textContent = ok || miss ? '' : 'Listen once more, and watch the two circles.'; await pause(2); if (!on()) return false; if (ok || ++miss > 1) break; } Timer.stop(); return true; };
 
   const play = async (b, on, k) => {
     const sit = SIT[k], one = ALL[k - 100] || ALL[0], parts = (sit || [[one[0], 3]]).map(([id, m]) => [of(id), QUICK ? .2 : m]), ear = !one[6] && !sit, far = !sit && one[2] > day; shell(b, sit ? `${k} minutes` : one[1]); let slow = 1; const sl = el(b, '.slow1'); sl.onclick = () => { slow = slow === 1 ? 1.4 : 1; sl.setAttribute('aria-pressed', slow > 1); };
@@ -79,14 +81,14 @@ const Riyaaz = (() => {
     await Voice.load(); if (!on()) return; let then = performance.now(); const count = () => { const n = performance.now(); time.s += (n - then) / 1000; then = n; }, tick = setInterval(() => { if (!on()) return clearInterval(tick); if (document.hidden) then = performance.now(); else count(); }, 1000);
     try {
       if (ear) { if (!await ears(b, on, one[0])) return; } else {
-        await Voice.drone(Hook.sa); await pause(1.5); const whole = parts.reduce((a, p) => a + p[1] * 60, 0), t0 = performance.now(), lf = setInterval(() => { if (!on() || !el(b, '.lf1')) return clearInterval(lf); const r = Math.max(0, whole - (performance.now() - t0) / 1000); el(b, '.lf1').textContent = r ? `${Math.floor(r / 60)}:${String(Math.floor(r % 60)).padStart(2, '0')} left` : 'Last line'; }, 500); let stop = 0;
+        await Voice.drone(Hook.sa); await pause(1.5); const whole = parts.reduce((a, p) => a + p[1] * 60, 0), t0 = performance.now(); Timer.start(b, on, whole, 'Last line'); let stop = 0;
         for (const [n, [x, m]] of parts.entries()) { stop += m * 60; if (sit) { el(b, 'h1').textContent = x[1]; el(b, '.show1').innerHTML = row(read(x[6][0])); turn(b); el(b, '.w1').textContent = `Part ${n + 1} of ${parts.length}`; el(b, '.s1').textContent = x[4]; await pause(4); if (!on()) return; el(b, '.w1').textContent = ''; }
-          for (let i = 0; (performance.now() - t0) / 1000 < stop - 6 || !i; i++) if (!await both(b, on, x[6][i % x[6].length], x[7] * slow, x[5])) return; }
-        clearInterval(lf);
+          for (let i = 0; !i || stop - (performance.now() - t0) / 1000 > long(x[6][i % x[6].length], x[7] * slow) / 2; i++) /* a line begins only when most of it still fits */ if (!await both(b, on, x[6][i % x[6].length], x[7] * slow, x[5])) return; }
+        Timer.stop();
       }
       count(); clearInterval(tick); Voice.drone(null); const i = ALL.indexOf(one); end(b, sit ? null : ALL[i + 1]?.[2] <= day ? ALL[i + 1] : null);
     } finally { clearInterval(tick); }
   };
   const go = (n, b, on, k) => (n === 15 ? page(b) : play(b, on, k).catch(() => {}));
-  return { html, go, page, ring, left, turn, brief, both, row, playLine, ears, UP, DN, set day(v) { day = v; }, get day() { return day; }, add: (s) => { time.s += s; }, get mins() { return mins(); }, clear: () => { time.s = 0; } };
+  return { html, go, page, ring, left, turn, brief, both, row, playLine, long, ears, UP, DN, set day(v) { day = v; }, get day() { return day; }, add: (s) => { time.s += s; }, get mins() { return mins(); }, clear: () => { time.s = 0; } };
 })();

@@ -60,3 +60,8 @@ h1{font-size:clamp(36px,11vw,46px);line-height:1.08;letter-spacing:-.035em;font-
 @media(max-height:680px){.sv .do1{padding:12px 18px;gap:5px}.sv .do1 p,.sv .do1 li{font-size:16px;line-height:1.32}}
 .st6 em{font-style:normal;color:#ffc27a}.ck1 em{white-space:nowrap}
 @media(max-height:730px){.brf{gap:12px}.brf section{padding:16px 22px}.st6{padding:14px 22px;gap:6px}}
+/* the countdown (timer.js) */
+.tm1{width:100%;max-width:320px;display:grid;gap:5px;margin:-4px auto 0}.sc .tm1 p{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;color:#d5def5;line-height:1.2}.tm1 b{font-size:24px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.tm1 u{display:block;height:6px;border-radius:3px;background:#ffffff26;overflow:hidden}.tm1 i{display:block;height:100%;border-radius:3px;background:#ffc27a;transition:width .25s linear}
+@media(max-height:680px){.tm1{gap:3px}.tm1 b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.tm1 i{transition:none}}
+.sc:has(>.tm1){justify-content:flex-start}.sc:has(>.tm1)>.mid1{flex:1;align-content:space-evenly}.sc:has(>.tm1)>h1{margin-top:6px}
