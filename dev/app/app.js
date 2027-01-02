@@ -27,7 +27,8 @@ const renew = (x0) => {
   WAS.forEach((o, d) => { if (d && D[o]) y.done[d] = D[o]; }); if (G) { y.gates = {}; for (const [d, o] of [[10, 70], [24, 112], [52, 168]]) if (G[o]) y.gates[d] = G[o]; }
   if (x.byl) { y.byl = {}; for (const [k, [h, n]] of Object.entries(x.byl)) { const i = [5, 10, 12, 16, 18, 20, 22, 24, 25, 26, 99].findIndex((e) => +k < e), z = (y.byl[i] ??= [0, 0]); z[0] += h; z[1] += n; } }
   if (x.next || x.open || Object.keys(D).length) { const from = x.next || (x.open ? x.day : 0), n = D[189] && !x.next ? 0 : WAS.findIndex((o, d) => d && o >= from && !y.done[d]); y.next = n > 0 ? n : D[189] ? null : WAS.length - 1; y.day = y.next || 1; }
-  if (Object.keys(D).length) y.came = 1; // home says once why the number of the day is a smaller one (way.js)
+  if (x.last || Object.keys(D).length || Object.keys(x.log || {}).length) { y.news = 1; y.moved = [Object.keys(D).length, 0]; } // who knows the app from before is told once what is new (#new in way.js)
+  if (y.moved) y.moved[1] = y.next === null ? 0 : y.next || 1; // 0: the whole course
   y.open = y.step = y.turn = y.short = 0; y.extra = []; y.why2 = x.why3; delete y.why3; if (x.sess) y.sess = x.sess.map((q) => ({ ...q, k: cut(q.k) })); if (x.diary) y.diary = Object.fromEntries(Object.entries(x.diary).map(([k, l]) => [k, l.map(cut)])); return y;
 };
 // a recording made on a day of the old course, and the day it belongs to now. Where two would meet, the older place keeps its own name, so none is lost

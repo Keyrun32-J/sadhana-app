@@ -3385,7 +3385,34 @@ Sign in there with your email, and your days are back.|वहाँ अपने
 First save your progress with your email. Then sign in there.|पहले अपने ईमेल से प्रगति सेव करें। फिर वहाँ साइन इन करें।|आधी तुमच्या ईमेलने प्रगती सेव्ह करा. मग तिथे साइन इन करा.
 Your day 1 is kept.|आपका दिन 1 सुरक्षित है।|तुमचा दिवस 1 सुरक्षित आहे.
 Practise at least 10 minutes. 20 is better.|कम से कम 10 मिनट रियाज़ करें। 20 मिनट हों तो और अच्छा।|किमान 10 मिनिटे रियाज करा. 20 मिनिटे केलीत तर आणखी चांगले.
-The course is new, and shorter.|कोर्स नया है, और छोटा भी।|कोर्स नवीन आहे, आणि छोटाही.
-It now has 73 days, and your first raag begins on day 11. What you have learned counts: you go on with day {n}. Your minutes, results and recordings are all kept.|अब इसमें 73 दिन हैं, और पहला राग दिन 11 से शुरू होता है। आपने जो सीखा है वह गिना गया है: आप दिन {1} से आगे बढ़ेंगे। आपके मिनट, नतीजे और रिकॉर्डिंग सब सुरक्षित हैं।|आता यात 73 दिवस आहेत, आणि पहिला राग दिवस 11 पासून सुरू होतो. तुम्ही जे शिकलात ते मोजले आहे: तुम्ही दिवस {1} पासून पुढे जाल. तुमची मिनिटे, निकाल आणि रेकॉर्डिंग सर्व सुरक्षित आहेत.
-It now has 73 days, and your first raag begins on day 11. You have sung all of it. Your minutes, results and recordings are all kept.|अब इसमें 73 दिन हैं, और पहला राग दिन 11 से शुरू होता है। आप पूरा कोर्स गा चुके हैं। आपके मिनट, नतीजे और रिकॉर्डिंग सब सुरक्षित हैं।|आता यात 73 दिवस आहेत, आणि पहिला राग दिवस 11 पासून सुरू होतो. तुम्ही पूर्ण कोर्स गायला आहे. तुमची मिनिटे, निकाल आणि रेकॉर्डिंग सर्व सुरक्षित आहेत.
+What is new in Sadhana|साधना में नया क्या है|साधनामध्ये नवीन काय आहे
+Nothing is lost|कुछ नहीं खोया|काहीही गेलेले नाही
+Your minutes, results and recordings are all kept.|आपके मिनट, नतीजे और रिकॉर्डिंग सब सुरक्षित हैं।|तुमची मिनिटे, निकाल आणि रेकॉर्डिंग सर्व सुरक्षित आहेत.
+The new course gets there faster, so the number of your day is smaller than before.|नया कोर्स वहाँ जल्दी पहुँचता है, इसलिए आपके दिन की संख्या पहले से छोटी है।|नवीन कोर्स तिथे लवकर पोहोचतो, म्हणून तुमच्या दिवसाचा आकडा आधीपेक्षा लहान आहे.
+You had finished the old course, so all the new days are open to you.|आपने पुराना कोर्स पूरा कर लिया था, इसलिए सभी नए दिन आपके लिए खुले हैं।|तुम्ही जुना कोर्स पूर्ण केला होता, म्हणून सर्व नवीन दिवस तुमच्यासाठी खुले आहेत.
+You had finished one day of the old course.|आपने पुराने कोर्स का एक दिन पूरा किया था।|तुम्ही जुन्या कोर्सचा एक दिवस पूर्ण केला होता.
+You had finished {n} days of the old course.|आपने पुराने कोर्स के {1} दिन पूरे किए थे।|तुम्ही जुन्या कोर्सचे {1} दिवस पूर्ण केले होते.
+The new course gets there faster, so the number is smaller: you go on with|नया कोर्स वहाँ जल्दी पहुँचता है, इसलिए संख्या छोटी है। आप यहाँ से आगे बढ़ेंगे:|नवीन कोर्स तिथे लवकर पोहोचतो, म्हणून आकडा लहान आहे. तुम्ही इथून पुढे जाल:
+What you have learned counts: you go on with|आपने जो सीखा है वह गिना गया है। आप यहाँ से आगे बढ़ेंगे:|तुम्ही जे शिकलात ते मोजले आहे. तुम्ही इथून पुढे जाल:
+What has changed|क्या बदला है|काय बदलले आहे
+A shorter course|छोटा कोर्स|छोटा कोर्स
+73 days instead of 189. Your first raag begins on day 11.|189 की जगह 73 दिन। आपका पहला राग दिन 11 से शुरू होता है।|189 ऐवजी 73 दिवस. तुमचा पहिला राग दिवस 11 पासून सुरू होतो.
+Clear steps|साफ़ कदम|स्पष्ट पायऱ्या
+Each part first says what happens and what you do. Then you see how much time is left.|हर भाग पहले बताता है कि क्या होगा और आप क्या करेंगे। फिर दिखता है कि कितना समय बाकी है।|प्रत्येक भाग आधी सांगतो की काय होणार आणि तुम्ही काय करायचे. मग किती वेळ उरला आहे ते दिसते.
+A result for every day|हर दिन का नतीजा|प्रत्येक दिवसाचा निकाल
+At the end you sing alone. A good result opens the next day. After three full tries it opens in any case.|अंत में आप अकेले गाते हैं। अच्छा नतीजा अगला दिन खोलता है। तीन पूरी कोशिशों के बाद वह हर हाल में खुल जाता है।|शेवटी तुम्ही एकट्याने गाता. चांगला निकाल पुढचा दिवस उघडतो. तीन पूर्ण प्रयत्नांनंतर तो तसाही उघडतो.
+Riyaaz listens to you|रियाज़ आपको सुनता है|रियाज तुमचे गाणे ऐकतो
+It shows how close you are to each note, week by week.|यह हफ़्ते दर हफ़्ते दिखाता है कि आप हर सुर के कितने पास हैं।|तुम्ही प्रत्येक स्वराच्या किती जवळ आहात ते तो आठवड्यागणिक दाखवतो.
+One evening look|एक ही, शाम वाला रूप|एकच, संध्याकाळचे रूप
+The colours are now the same by day and by night.|अब रंग दिन और रात में एक जैसे हैं।|आता रंग दिवसा आणि रात्री सारखेच असतात.
+Where things are now|अब क्या कहाँ है|आता काय कुठे आहे
+The warm up, alankars, raags and More practice.|वॉर्म अप, अलंकार, राग और ज़्यादा अभ्यास।|वॉर्म अप, अलंकार, राग आणि अधिक सराव.
+Our own songs and film songs.|हमारे अपने गाने और फ़िल्मी गाने।|आमची स्वतःची गाणी आणि चित्रपटगीते.
+Your days, your notes and your recordings.|आपके दिन, आपके सुर और आपकी रिकॉर्डिंग।|तुमचे दिवस, तुमचे स्वर आणि तुमची रेकॉर्डिंग.
+Your next day, the tuner and the harmonium. Settings are at the top.|आपका अगला दिन, ट्यूनर और हारमोनियम। सेटिंग सबसे ऊपर है।|तुमचा पुढचा दिवस, ट्यूनर आणि हार्मोनियम. सेटिंग सर्वात वर आहे.
+Go to Today|आज पर जाएँ|आज वर जा
+Go on with day {n}|दिन {1} से आगे बढ़ें|दिवस {1} पासून पुढे जा
+You can read this again in Settings.|आप इसे सेटिंग में फिर पढ़ सकते हैं।|तुम्ही हे सेटिंगमध्ये पुन्हा वाचू शकता.
+What is new|नया क्या है|नवीन काय आहे
+The changes of January 2027|जनवरी 2027 के बदलाव|जानेवारी 2027 मधील बदल
 `;
