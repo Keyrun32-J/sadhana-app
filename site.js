@@ -42,7 +42,13 @@ const Count = (() => {
   const os = (k) => { for (const x of ['an', 'ip']) for (const e of document.querySelectorAll('.install .' + x)) e.hidden = x !== k; for (const b of document.querySelectorAll('[data-os]')) b.setAttribute('aria-pressed', b.dataset.os === k); };
   for (const b of document.querySelectorAll('[data-os]')) b.onclick = () => os(b.dataset.os);
   for (const a of document.querySelectorAll('[data-ip]')) a.addEventListener('click', () => { if (iphone) Count.count('iphone'); });
-  if (iphone) { os('ip'); const g = document.querySelector('.hero [data-get]'); g.textContent = 'Get it for iPhone'; g.href = 'app/'; }
+  if (iphone) os('ip');
+  // Start free: the app itself, in the browser. It begins with the first hum, and asks for its place on the phone afterwards (#get in app/way.js). The small browser inside Instagram gives no microphone, so from there Chrome or Safari is opened
+  for (const b of document.querySelectorAll('[data-start]')) b.addEventListener('click', (e) => {
+    Count.count(iphone ? 'iphone' : 'get'); if (!inside) return; e.preventDefault(); const to = new URL('app/?start', location.href), safari = `x-safari-${to.href}`;
+    location.href = android ? `intent://${to.host}${to.pathname}?start#Intent;scheme=https;package=com.android.chrome;end` : safari;
+    setTimeout(() => { if (!document.hidden) show(android ? 'Open this page in Chrome' : 'Open this page in Safari', `The small browser inside Instagram or Facebook cannot hear you sing. Tap the three dots, and choose to open the page in ${android ? 'Chrome or your browser' : 'Safari or your browser'}. Or type sadhanaapp.in there.`); }, 1500);
+  });
 
   // the chat. #chat in the address opens it at once
   const talk = $('talk'), dot = document.querySelector('#bub i');

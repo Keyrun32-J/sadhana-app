@@ -4,6 +4,8 @@ const Me = { now: store('sadhana-account') }, Plan = { ...{ joined: 0, sub: null
 const DAY = 864e5, savePlan = () => store('sadhana-plan', Plan), html = (x) => String(x).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`), longDay = (t) => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', ...(new Date(t).getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) }), inDays = (n) => (n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`);
 if (!Plan.joined) { Plan.joined = Date.now(); savePlan(); }
 // can people sign up? Always in the test version; in the live one only once the server says that the codes really arrive
+// an installed app opened for the first time has not heard from the server yet: then the page to sign up may be shown, and without a connection it says so
+const canJoin = () => mayJoin() || !Plan.settings;
 const mayJoin = () => !LIVE || !!(Plan.settings?.accounts ?? CONFIG.accounts);
 // an app from the website is not updated by a shop, so it tells by itself when there is a newer one. SADHANA_APK is set in the Android build
 const newer = () => (Plan.settings?.version || 0) > (window.SADHANA_APK || Infinity);
@@ -119,7 +121,7 @@ const signUp = (isNew = true, after) => {
 const signedIn = async (email, code) => { const u = await Server.verify(email, code.replace(/\D/g, '')), { state, sub, joined, ...me } = u; Me.now = me; store('sadhana-account', me); const mine_ = Plan.sub; take(u); if (!u.sub && mine_) await setSub(mine_); save(); await pushNow().catch(() => {}); return { me, had: !!state }; };
 const askCode = (email, name, isNew, code, after) => {
   let again = Date.now(); showSheet(`<h2 id="sh" tabindex="-1">Type the code</h2><p class="read">${LIVE ? `We sent a code to ${html(email)}. It can take a minute. Look in spam too.` : `For ${html(email)}.`}</p>${testNote(`Test version: no email is sent. Your code is <b>${code}</b>`)}
-    <form novalidate><label class="fld"><span>Code</span><input name="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>${err}<button class="go" type="submit" id="fs">Go on</button></form><button class="text full" data-do="more">Send a new code</button><button class="text full" data-do="mail">Change the email</button>${closeB('Not now')}`, {
+    <form novalidate><label class="fld"><span>Code</span><input name="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="20"></label>${err}<button class="go" type="submit" id="fs">Go on</button></form><button class="text full" data-do="more">Send a new code</button><button class="text full" data-do="mail">Change the email</button>${closeB('Not now')}`, {
     mail: () => signUp(isNew, after), more: (b) => { if (LIVE && Date.now() - again < 60000) { $('err').textContent = 'Please wait a minute before asking again.'; return; } busy(b, async () => askCode(email, name, isNew, await Server.send(email, name, isNew), after)); },
     submit: (f) => busy($('fs'), async () => {
       const { me, had } = await signedIn(email, f.code.value); if (Agree.at) keepConsent(isNew ? { account: true } : {}); forgetUse().catch(() => {}); const next = () => (after ? after() : closeSheet()); home();

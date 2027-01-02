@@ -1,6 +1,6 @@
 // Songs, lines to sing again, what the voice can do, and the practice journal. Everything here stays in S, on the device and in the learner's own store
 const SONGS = [
-  { k: 'bhupali', t: 'Saanjh bhai ab gaao', day: 85, a: 3 }, { k: 'yaman', t: 'Deep jale ghar aangan mein', day: 127, a: 4 }, { k: 'kafi', t: 'Rang bhari ritu aai', day: 155, a: 5 },
+  { k: 'bhupali', t: 'Saanjh bhai ab gaao', day: 18, a: 3 }, { k: 'yaman', t: 'Deep jale ghar aangan mein', day: 32, a: 4 }, { k: 'kafi', t: 'Rang bhari ritu aai', day: 46, a: 5 },
 ];
 // hit film songs that are heard as based on each raag, old and new. Only facts: name, film, year, singers. Their tunes and words belong to others and are not in the app; a tap opens them on YouTube.
 // Raags as given by chandrakantha.com, Wikipedia (Bhoopali, Yaman, Kafi) and Artium Academy, read 2026-12-26

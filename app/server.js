@@ -8,7 +8,7 @@ const TestServer = {
   async send(email, name, isNew) { if (!isNew && !this.all()[email]) throw oops('There is no account with this email yet. Check the spelling, or create an account.'); this.code = String(100000 + Math.floor(Math.random() * 900000)); this.name = name; return this.code; },
   async verify(email, code) { if (code !== this.code) throw oops('That code is not right. Please check it.'); const old = this.all()[email]; if (!old) this.put(email, { name: this.name, joined: Date.now() }); else if (this.name) this.put(email, { name: this.name }); this.code = null; return { email, ...this.all()[email] }; },
   async pull(me) { const x = this.all()[me.email]; if (!x) throw oops('signed out'); return { email: me.email, ...x }; },
-  async push(me, state) { this.put(me.email, { state }); }, async setSub(me, sub, joined) { this.put(me.email, { sub, ...(joined && { joined }) }); },
+  async push(me, state) { this.put(me.email, { state }); }, async setName(me, name) { this.put(me.email, { name }); }, async setSub(me, sub, joined) { this.put(me.email, { sub, ...(joined && { joined }) }); },
   async remove(me) { this.put(me.email, null); }, async out() {}, async settings() { return null; }, async use() {}, async forget() {}, async consent() {},
 };
 const LiveServer = {
@@ -25,6 +25,7 @@ const LiveServer = {
   async facts(me) { const [p, m] = await Promise.all([this.call('/rest/v1/progress?select=state', { me }), this.call('/rest/v1/membership?select=joined,plan,status,until', { me })]), x = m?.[0]; return { state: p?.[0]?.state, joined: x ? Date.parse(x.joined) : Date.now(), sub: x?.status ? { plan: x.plan, status: x.status, until: Date.parse(x.until) } : null }; },
   async pull(me) { const f = await this.facts(me); return { ...me, ...f }; },
   async push(me, state) { await this.call('/rest/v1/progress?on_conflict=user_id', { method: 'POST', me, prefer: 'resolution=merge-duplicates,return=minimal', body: { user_id: me.id, state } }); },
+  async setName(me, name) { await this.call('/auth/v1/user', { method: 'PUT', me, body: { data: { name } } }); },
   async remove(me) { await this.call('/rest/v1/rpc/delete_my_account', { method: 'POST', me, body: {} }); }, async out(me) { await this.call('/auth/v1/logout', { method: 'POST', me }).catch(() => {}); },
   // people without an account: a random number for this phone, minutes today, days finished. server/usage.sql
   async use(x) { await this.call('/rest/v1/rpc/app_use', { method: 'POST', body: x, stay: 1 }); }, async forget(id) { await this.call('/rest/v1/rpc/app_forget', { method: 'POST', body: { p_phone: id } }); },

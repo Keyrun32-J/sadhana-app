@@ -689,6 +689,17 @@ Perform again|फिर से प्रस्तुति दें|पुन�
 Continue your course|अपना कोर्स जारी रखें|तुमचा कोर्स पुढे सुरू ठेवा
 Start the course|कोर्स शुरू करें|कोर्स सुरू करा
 Your first lesson, ten easy minutes|आपका पहला पाठ, दस आसान मिनट|तुमचा पहिला धडा, दहा सोपी मिनिटे
+Learn to sing, step by step.|गाना सीखें, एक-एक क़दम।|गायला शिका, एकेक पाऊल.
+Indian classical singing for complete beginners. Ten minutes a day.|भारतीय शास्त्रीय गायन, बिल्कुल नए सीखने वालों के लिए। रोज़ दस मिनट।|भारतीय शास्त्रीय गायन, अगदी नव्याने शिकणाऱ्यांसाठी. रोज दहा मिनिटे.
+How it works|यह कैसे काम करता है|हे कसे चालते
+You hear a note|आप एक सुर सुनते हैं|तुम्ही एक स्वर ऐकता
+You sing the same note|आप वही सुर गाते हैं|तुम्ही तोच स्वर गाता
+See|देखें|पाहा
+Green means you got it|हरा यानी सही सुर|हिरवा म्हणजे बरोबर स्वर
+Start my first lesson|मेरा पहला पाठ शुरू करें|माझा पहिला धडा सुरू करा
+Lesson 1 is free, no account needed.|पाठ 1 मुफ़्त है, खाते की ज़रूरत नहीं।|धडा 1 मोफत आहे, खात्याची गरज नाही.
+Opens all lessons, songs and the warm up|सभी पाठ, गाने और वॉर्म-अप खुलते हैं|सर्व धडे, गाणी आणि वॉर्म-अप उघडतात
+Keeps your progress safe|आपकी प्रगति सुरक्षित रहती है|तुमची प्रगती सुरक्षित राहते
 Already have an account? Sign in|पहले से खाता है? साइन इन करें|आधीच खाते आहे? साइन इन करा
 Sadhana|साधना|साधना
 Get your voice ready, morning or any time|अपनी आवाज़ तैयार करें, सुबह या कभी भी|तुमचा आवाज तयार करा, सकाळी किंवा कधीही
@@ -911,10 +922,7 @@ Lowest to highest easy note|सबसे नीचे से सबसे ऊप
 On the note|सुर पर|स्वरावर
 The last 30 days. The middle of the line is exactly on the note.|पिछले 30 दिन। रेखा का बीच ठीक सुर पर है।|मागचे 30 दिवस. रेषेचा मध्य म्हणजे अचूक स्वर.
 Sing a lesson with the microphone on. Each note you sing will show here, with how close you were.|माइक चालू रखकर एक पाठ गाएँ। आपका हर सुर यहाँ दिखेगा, और यह भी कि आप कितने पास थे।|माइक चालू ठेवून एक धडा गा. तुमचा प्रत्येक स्वर इथे दिसेल, आणि तुम्ही किती जवळ होता तेही.
-You are in lesson {n}, day {n} of 7|आप पाठ {1} में हैं, 7 में से दिन {2}|तुम्ही धडा {1} मध्ये आहात, 7 पैकी दिवस {2}
 You finished the course|आपने कोर्स पूरा किया|तुम्ही कोर्स पूर्ण केलात
-{n} of 7 days|7 में से {1} दिन|7 पैकी {1} दिवस
-{n} of 189 days|189 में से {1} दिन|189 पैकी {1} दिवस
 Progress|प्रगति|प्रगती
 Sample numbers, not yours|नमूने की संख्याएँ, आपकी नहीं|नमुन्याचे आकडे, तुमचे नाहीत
 Show mine|मेरी दिखाएँ|माझे दाखवा
@@ -933,7 +941,6 @@ Save your progress|अपनी प्रगति सहेजें|तुम�
 Your progress is only on this phone. Save it with a free account. You only need your email.|आपकी प्रगति सिर्फ़ इसी फ़ोन में है। इसे मुफ़्त खाते से सहेजें। सिर्फ़ आपका ईमेल चाहिए।|तुमची प्रगती फक्त याच फोनमध्ये आहे. ती मोफत खात्याने जपा. फक्त तुमचा ईमेल लागतो.
 With a free account it stays safe. You only need your email.|मुफ़्त खाते से यह सुरक्षित रहती है। सिर्फ़ आपका ईमेल चाहिए।|मोफत खात्याने ती सुरक्षित राहते. फक्त तुमचा ईमेल लागतो.
 Only lesson 1 is open|सिर्फ़ पाठ 1 खुला है|फक्त धडा 1 खुला आहे
-All 27 lessons are open|सभी 27 पाठ खुले हैं|सर्व 27 धडे खुले आहेत
 Free, and you can start without an account.|मुफ़्त, और आप बिना खाते के शुरू कर सकते हैं।|मोफत, आणि तुम्ही खात्याशिवाय सुरू करू शकता.
 Opens with a free account|मुफ़्त खाते से खुलता है|मोफत खात्याने उघडते
 Create free account|मुफ़्त खाता बनाएँ|मोफत खाते तयार करा
@@ -979,7 +986,6 @@ This deletes your name, email, progress and voice measurements, and the recordin
 Delete everything|सब कुछ हटाएँ|सगळे काढून टाका
 Tap again to delete|हटाने के लिए फिर दबाएँ|काढून टाकण्यासाठी पुन्हा दाबा
 The whole course|पूरा कोर्स|पूर्ण कोर्स
-27 lessons in three sections|तीन भागों में 27 पाठ|तीन भागांत 27 धडे
 Songs and riyaaz|गाने और रियाज़|गाणी आणि रियाज
 Three raags with tabla, every day something new|तबले के साथ तीन राग, हर दिन कुछ नया|तबल्यासोबत तीन राग, रोज काहीतरी नवे
 Every note measured and compared with your first days|हर सुर मापा जाता है और शुरुआती दिनों से तुलना होती है|प्रत्येक स्वर मोजला जातो आणि सुरुवातीच्या दिवसांशी तुलना होते
@@ -1354,14 +1360,12 @@ Microphone is off|माइक बंद है|माइक बंद आहे
 The app will ask when you start|शुरू करते समय ऐप पूछेगा|सुरू करताना ॲप विचारेल
 Hold it in tune for two seconds.|इसे दो सेकंड सुर में टिकाएँ।|दोन सेकंद सुरात धरून ठेवा.
 Notes of this lesson|इस पाठ के सुर|या धड्याचे स्वर
-Lesson {n} of 27|27 में से पाठ {1}|27 पैकी धडा {1}
 Start day {n}|दिन {1} शुरू करें|दिवस {1} सुरू करा
 You gave your first performance|आपने अपनी पहली प्रस्तुति दी|तुम्ही तुमचे पहिले सादरीकरण केलेत
 Good to see you. Take the last day again|आपको देखकर अच्छा लगा। पिछला दिन फिर से करें|तुम्हाला पाहून छान वाटले. मागचा दिवस पुन्हा करा
 Start, {n} minutes|शुरू करें, {1} मिनट|सुरू करा, {1} मिनिटे
 Length of today's lesson|आज के पाठ की अवधि|आजच्या धड्याचा कालावधी
 Go on to the next day|अगले दिन पर जाएँ|पुढच्या दिवसावर जा
-Section {n}: {}. Lesson {n}, day {n} of 7|भाग {1}: {2}। पाठ {3}, 7 में से दिन {4}|भाग {1}: {2}. धडा {3}, 7 पैकी दिवस {4}
 30 seconds|30 सेकंड|30 सेकंद
 1 and a half min|डेढ़ मिनट|दीड मिनिट
 2 and a half min|ढाई मिनट|अडीच मिनिटे
@@ -1386,7 +1390,6 @@ What is Sa, and why it matters|सा क्या है, और क्यो�
 What patterns and beat cycles are|पलटे और ताल क्या हैं|पलटे आणि ताल म्हणजे काय
 What a raag is, and how it is sung|राग क्या है, और कैसे गाया जाता है|राग म्हणजे काय, आणि तो कसा गातात
 Three short screens, with sound|तीन छोटे परदे, आवाज़ के साथ|तीन छोटे पडदे, आवाजासह
-You are here, day {n} of 7|आप यहाँ हैं, 7 में से दिन {1}|तुम्ही इथे आहात, 7 पैकी दिवस {1}
 Every lesson is open for you.|हर पाठ आपके लिए खुला है।|प्रत्येक धडा तुमच्यासाठी खुला आहे.
 Lesson 1 is free. The others need a membership.|पाठ 1 मुफ़्त है। बाक़ी के लिए सदस्यता चाहिए।|धडा 1 मोफत आहे. बाकीच्यांसाठी सदस्यत्व लागते.
 Lesson 1 is open. The others open with a free account.|पाठ 1 खुला है। बाक़ी मुफ़्त खाते से खुलते हैं।|धडा 1 खुला आहे. बाकीचे मोफत खात्याने उघडतात.
@@ -2250,4 +2253,1139 @@ Save the picture, then post it on Instagram, Facebook or WhatsApp.|तस्व�
 Only this picture is shared, never your voice.|सिर्फ़ यह तस्वीर शेयर होती है, आपकी आवाज़ कभी नहीं।|फक्त हे चित्र शेअर होतं, तुमचा आवाज कधीच नाही.
 Save the picture|तस्वीर सेव करें|चित्र सेव्ह करा
 That did not work. Save the picture and post it yourself.|यह नहीं हो पाया। तस्वीर सेव करके खुद पोस्ट करें।|हे झालं नाही. चित्र सेव्ह करून स्वतः पोस्ट करा.
+Meet the notes, and your Sa|सुरों से मिलें, और अपने सा से|स्वरांना भेटा, आणि तुमच्या सा ला
+You know what a note is, and you have your own Sa.|अब आप जानते हैं कि सुर क्या है, और आपका अपना सा है।|स्वर म्हणजे काय ते तुम्हाला कळले, आणि तुमचा स्वतःचा सा मिळाला.
+All our music is made of seven notes. Listen to them climb.|हमारा सारा संगीत सात सुरों से बना है। उन्हें चढ़ते हुए सुनें।|आपले सगळे संगीत सात स्वरांचे आहे. ते वर चढताना ऐका.
+Watch the keys. Each note has its own place and its own name.|पट्टियों को देखें। हर सुर की अपनी जगह और अपना नाम है।|पट्ट्यांकडे पाहा. प्रत्येक स्वराची स्वतःची जागा आणि नाव आहे.
+Going up|ऊपर जाते हुए|वर जाताना
+Coming down|नीचे आते हुए|खाली येताना
+A tune|एक धुन|एक चाल
+Only Sa|सिर्फ़ सा|फक्त सा
+A steady Sa|स्थिर सा|स्थिर सा
+Nobody else hears this. On day 10 you will hear how far you have come.|इसे कोई और नहीं सुनता। दसवें दिन आप सुनेंगे कि कितना आगे आए।|हे दुसरे कोणी ऐकत नाही. दहाव्या दिवशी तुम्ही किती पुढे आलात ते ऐकाल.
+Aaroh: Sa, Re, Ga, Ma|आरोह: सा, रे, ग, म|आरोह: सा, रे, ग, म
+You have begun to climb: four notes, up and home.|चढ़ना शुरू हो गया: चार सुर, ऊपर और फिर घर।|चढायला सुरुवात झाली: चार स्वर, वर आणि परत घरी.
+Re and Ga|रे और ग|रे आणि ग
+Aaroh means going up. One step at a time.|आरोह यानी ऊपर जाना। एक-एक सुर करके।|आरोह म्हणजे वर जाणे. एका वेळी एक स्वर.
+Aaroh: all the way up|आरोह: पूरा ऊपर तक|आरोह: अगदी वरपर्यंत
+Pa, Dha, Ni and high Sa|प, ध, नि और तार सा|प, ध, नि आणि तार सा
+High Sa is Sa again, one floor up. If it feels tight, sing it softly.|तार सा वही सा है, एक मंज़िल ऊपर। खिंचाव लगे तो धीमे गाएँ।|तार सा म्हणजे तोच सा, एक मजला वर. ताण वाटला तर हळू गा.
+The whole aaroh|पूरा आरोह|संपूर्ण आरोह
+Avroh: coming down|अवरोह: नीचे आना|अवरोह: खाली येणे
+All the way up.|पूरा ऊपर तक।|अगदी वरपर्यंत.
+Avroh means coming down. Do not let the notes sink.|अवरोह यानी नीचे आना। सुरों को गिरने न दें।|अवरोह म्हणजे खाली येणे. स्वर उतरू देऊ नका.
+Say the names as you sing.|गाते हुए सुरों के नाम लें।|गाताना स्वरांची नावे घ्या.
+Your first alankar. Singers practise these every day.|आपका पहला अलंकार। गायक रोज़ इनका रियाज़ करते हैं।|तुमचा पहिला अलंकार. गायक रोज यांचा रियाज करतात.
+Each note twice|हर सुर दो बार|प्रत्येक स्वर दोनदा
+An alankar is a small shape that climbs. Touch each note again, gently.|अलंकार सुरों का छोटा रूप है जो ऊपर चढ़ता है। हर सुर को हल्के से दोबारा छुएँ।|अलंकार म्हणजे वर चढणारा स्वरांचा छोटा आकार. प्रत्येक स्वराला हलकेच पुन्हा स्पर्श करा.
+Two alankars are yours.|दो अलंकार आपके हो गए।|दोन अलंकार तुमचे झाले.
+Ready for your first raag|पहले राग के लिए तैयार|पहिल्या रागासाठी तयार
+Your notes are firm. Tomorrow you meet your first raag, Bhupali.|आपके सुर पक्के हैं। कल आप अपने पहले राग भूपाली से मिलेंगे।|तुमचे स्वर पक्के झाले. उद्या तुमचा पहिला राग, भूपाळी.
+Sing aaroh and avroh, twice.|आरोह और अवरोह दो बार गाएँ।|आरोह आणि अवरोह दोनदा गा.
+You know what {} is, and how it moves.|अब आप जानते हैं कि {1} क्या है और कैसे चलता है।|{1} काय आहे आणि कसा चालतो ते तुम्हाला कळले.
+First get to know it. Then sing it.|पहले इसे जानें। फिर गाएँ।|आधी त्याची ओळख करून घ्या. मग गा.
+Tap each one and only listen.|हर एक को दबाएँ और सिर्फ़ सुनें।|प्रत्येक दाबा आणि फक्त ऐका.
+Its notes|इसके सुर|याचे स्वर
+Five notes. No Ma, no Ni|पाँच सुर। न म, न नि|पाच स्वर. म नाही, नि नाही
+Its mood|इसका भाव|याचा भाव
+Calm and devotional|शांत और भक्ति भरा|शांत आणि भक्तिमय
+When it is sung|कब गाते हैं|कधी गातात
+Early night, about 7 to 9|रात का पहला पहर, लगभग 7 से 9|रात्रीची सुरुवात, साधारण 7 ते 9
+Its main note|इसका मुख्य सुर|याचा मुख्य स्वर
+Ga. Rest here|ग। यहाँ ठहरें|ग. इथे थांबा
+Pa. Rest here|प। यहाँ ठहरें|प. इथे थांबा
+Its phrase|इसकी पकड़|याची पकड
+Its song|इसकी बंदिश|याची बंदिश
+{} steps over Ma and Ni.|{1} म और नि को छोड़ देता है।|{1} म आणि नि वगळतो.
+Sargam in {}|{1} में सरगम|{1} मध्ये सरगम
+Your alankars now belong to {}.|आपके अलंकार अब {1} के हो गए।|तुमचे अलंकार आता {1} चे झाले.
+Only the notes of {}.|सिर्फ़ {1} के सुर।|फक्त {1} चे स्वर.
+Your ear knows {}.|आपका कान {1} को पहचानता है।|तुमचा कान {1} ओळखतो.
+Which note of {} is it?|यह {1} का कौन सा सुर है?|हा {1} चा कोणता स्वर आहे?
+Alaap: the first four phrases|आलाप: पहले चार टुकड़े|आलाप: पहिले चार तुकडे
+Four slow phrases|चार धीमे टुकड़े|चार संथ तुकडे
+Alaap: up to the high Sa, and home|आलाप: तार सा तक, और वापस घर|आलाप: तार सा पर्यंत, आणि परत घरी
+Four higher phrases|चार ऊँचे टुकड़े|चार वरचे तुकडे
+The song in sargam: first half|सरगम में बंदिश: पहला आधा|सरगममध्ये बंदिश: पहिला अर्धा भाग
+This half of a song is called the sthayi.|बंदिश के इस आधे हिस्से को स्थायी कहते हैं।|बंदिशीच्या या अर्ध्या भागाला स्थायी म्हणतात.
+Two lines, in note names|दो पंक्तियाँ, सुरों के नाम से|दोन ओळी, स्वरांच्या नावांनी
+Once more|एक बार फिर|पुन्हा एकदा
+With the tabla|तबले के साथ|तबल्यासोबत
+You sang with Teentaal, the most used beat of all.|आपने तीनताल के साथ गाया, जो सबसे ज़्यादा बजने वाला ताल है।|तुम्ही तीनतालासोबत गायलात, सर्वात जास्त वापरला जाणारा ताल.
+The song in sargam: second half|सरगम में बंदिश: दूसरा आधा|सरगममध्ये बंदिश: दुसरा अर्धा भाग
+The antara goes high and comes home. You know every line.|अंतरा ऊपर जाता है और घर लौटता है। अब हर पंक्ति आपको आती है।|अंतरा वर जातो आणि घरी परततो. आता प्रत्येक ओळ तुम्हाला येते.
+Two more lines|दो और पंक्तियाँ|आणखी दोन ओळी
+Your first raag, and your first song. Next comes Yaman.|आपका पहला राग और पहली बंदिश। अब यमन।|तुमचा पहिला राग आणि पहिली बंदिश. आता यमन.
+All seven, with a raised Ma|सातों, और म तीव्र|सातही, आणि म तीव्र
+Loving and peaceful|प्रेम भरा और शांत|प्रेमळ आणि शांत
+The first part of the night|रात का पहला पहर|रात्रीचा पहिला प्रहर
+First the way up, then the way down.|पहले चढ़ना, फिर उतरना।|आधी चढणे, मग उतरणे.
+Two raags, two songs. Next comes Kafi.|दो राग, दो बंदिशें। अब काफ़ी।|दोन राग, दोन बंदिशी. आता काफी.
+All seven, with a soft Ga and Ni|सातों, और ग व नि कोमल|सातही, आणि ग व नि कोमल
+Tender, like a folk song|कोमल, लोकगीत जैसा|हळवा, लोकगीतासारखा
+Late evening, about 9 to 12|रात का दूसरा पहर, लगभग 9 से 12|रात्रीचा दुसरा प्रहर, साधारण 9 ते 12
+This was you on day 3. This is you now.|यह तीसरे दिन के आप थे। यह आज के आप हैं।|हे तिसऱ्या दिवशीचे तुम्ही. हे आजचे तुम्ही.
+First you hear what a note is. Two days are only for Sa, your home note. Then you go up, which is called aaroh, and come down, which is avroh.|पहले आप सुनेंगे कि सुर क्या होता है। दो दिन सिर्फ़ सा के लिए हैं, जो आपका मूल सुर है। फिर ऊपर जाएँगे, जिसे आरोह कहते हैं, और नीचे आएँगे, जिसे अवरोह कहते हैं।|आधी स्वर म्हणजे काय ते ऐका. दोन दिवस फक्त सा साठी, तो तुमचा मूळ स्वर. मग वर जायचे, त्याला आरोह म्हणतात, आणि खाली यायचे, त्याला अवरोह म्हणतात.
+Two alankars|दो अलंकार|दोन अलंकार
+An alankar is a small shape that climbs step by step. Sa Sa, Re Re. Then Sa Re Ga, Re Ga Ma. They make your notes firm for the raags.|अलंकार सुरों का छोटा रूप है जो सुर-दर-सुर चढ़ता है। सा सा, रे रे। फिर सा रे ग, रे ग म। इनसे रागों के लिए सुर पक्के होते हैं।|अलंकार म्हणजे एकेका स्वराने वर चढणारा छोटा आकार. सा सा, रे रे. मग सा रे ग, रे ग म. यांनी रागांसाठी स्वर पक्के होतात.
+A raag is a family of notes with its own mood. Bhupali has five notes and is sung in the early night. You learn its aaroh, avroh and sargam, then its alaap.|राग सुरों का एक परिवार है जिसका अपना भाव होता है। भूपाली में पाँच सुर हैं और इसे रात के पहले पहर में गाते हैं। आप इसका आरोह, अवरोह और सरगम सीखेंगे, फिर आलाप।|राग म्हणजे स्वतःचा भाव असलेले स्वरांचे कुटुंब. भूपाळीत पाच स्वर आहेत आणि तो रात्रीच्या सुरुवातीला गातात. त्याचा आरोह, अवरोह आणि सरगम शिका, मग आलाप.
+Your first song, line by line in sargam, then with tabla, then with its words about an evening and its stars.|आपकी पहली बंदिश, सरगम में एक-एक पंक्ति, फिर तबले के साथ, फिर साँझ और तारों वाले बोलों के साथ।|तुमची पहिली बंदिश, सरगममध्ये एकेक ओळ, मग तबल्यासोबत, मग संध्याकाळ आणि ताऱ्यांच्या शब्दांसह.
+A tune about lamps and a quiet night, first in sargam, then with words.|दीयों और शांत रात की बंदिश, पहले सरगम में, फिर बोलों के साथ।|दिवे आणि शांत रात्रीची बंदिश, आधी सरगममध्ये, मग शब्दांसह.
+A song of colour and spring, first in sargam, then with words.|रंग और फागुन की बंदिश, पहले सरगम में, फिर बोलों के साथ।|रंग आणि वसंताची बंदिश, आधी सरगममध्ये, मग शब्दांसह.
+Know your notes, Sa, aaroh and avroh in ten days.|दस दिन में सुर, सा, आरोह और अवरोह पहचानें।|दहा दिवसांत स्वर, सा, आरोह आणि अवरोह ओळखा.
+Bhupali, Yaman and Kafi, two weeks each, with a song.|भूपाली, यमन और काफ़ी, हर एक के दो हफ़्ते, अपनी बंदिश के साथ।|भूपाळी, यमन आणि काफी, प्रत्येकी दोन आठवडे, बंदिशीसह.
+Ten minutes a day.|रोज़ दस मिनट।|रोज दहा मिनिटे.
+Perform|प्रस्तुति|सादरीकरण
+Choose one raag and sing it for five minutes.|एक राग चुनें और उसे पाँच मिनट गाएँ।|एक राग निवडा आणि तो पाच मिनिटे गा.
+Get ready for raags|रागों की तैयारी|रागांची तयारी
+Section 1 of 3: Get ready for raags|भाग 1/3: रागों की तैयारी|भाग 1/3: रागांची तयारी
+In ten days you begin your first raag.|दस दिन में आप पहला राग शुरू करेंगे।|दहा दिवसांत तुम्ही पहिला राग सुरू कराल.
+First you learn to hear a note and to sing it back. Ten easy minutes a day.|पहले सुर को सुनना और वैसा ही गाना सीखें। रोज़ दस आसान मिनट।|आधी स्वर ऐकायला आणि तसाच गायला शिका. रोज दहा सोपी मिनिटे.
+Days {n} to {n}|दिन {1} से {2}|दिवस {1} ते {2}
+Meet the notes, and hold your home note, Sa|सुरों से मिलें, और अपना मूल सुर सा थामें|स्वरांना भेटा, आणि तुमचा मूळ स्वर सा धरा
+Two alankars, and you are ready|दो अलंकार, और आप तैयार हैं|दोन अलंकार, आणि तुम्ही तयार
+Section 2 of 3: Raags|भाग 2/3: राग|भाग 2/3: राग
+Two weeks for each raag. First you get to know it, then you sing it.|हर राग के दो हफ़्ते। पहले उसे जानें, फिर गाएँ।|प्रत्येक रागाला दोन आठवडे. आधी त्याची ओळख, मग गायन.
+Five notes, and your first song|पाँच सुर, और आपकी पहली बंदिश|पाच स्वर, आणि तुमची पहिली बंदिश
+The great evening raag, with its song|शाम का महान राग, अपनी बंदिश के साथ|संध्याकाळचा महान राग, त्याच्या बंदिशीसह
+Soft notes, and a song of spring|कोमल सुर, और फागुन की बंदिश|कोमल स्वर, आणि वसंताची बंदिश
+Section 3 of 3: First performance|भाग 3/3: पहली प्रस्तुति|भाग 3/3: पहिले सादरीकरण
+Choose one raag, and perform it.|एक राग चुनें, और उसे प्रस्तुत करें।|एक राग निवडा, आणि तो सादर करा.
+Everything in it you have already sung. Now you put it together.|इसमें सब कुछ आप पहले गा चुके हैं। अब उसे जोड़ना है।|यातले सगळे तुम्ही आधीच गायले आहे. आता ते एकत्र जोडायचे.
+Open the raag, and learn a quick run|राग की शुरुआत करें, और एक तान सीखें|रागाची सुरुवात करा, आणि एक तान शिका
+More runs, and a cycle of your own|और तानें, और एक आवर्तन आपका अपना|आणखी ताना, आणि एक आवर्तन तुमचे स्वतःचे
+Put it together, and sing for five minutes|सब जोड़ें, और पाँच मिनट गाएँ|सगळे जोडा, आणि पाच मिनिटे गा
+What is a taan?|तान क्या है?|तान म्हणजे काय?
+A quick run of notes inside the song.|बंदिश के बीच सुरों की तेज़ दौड़।|बंदिशीच्या मध्ये स्वरांची जलद धाव.
+You learn it slowly, note by note. The speed comes by itself.|इसे धीरे-धीरे, सुर-दर-सुर सीखेंगे। गति अपने आप आती है।|ती सावकाश, एकेक स्वराने शिका. वेग आपोआप येतो.
+The same notes both times.|दोनों बार वही सुर।|दोन्ही वेळा तेच स्वर.
+Hear it slowly|धीमे सुनें|सावकाश ऐका
+Hear it quick|तेज़ सुनें|जलद ऐका
+All {n} lessons are open|सभी {1} पाठ खुले हैं|सर्व {1} धडे खुले आहेत
+Lesson {n} of {n}|{2} में से पाठ {1}|{2} पैकी धडा {1}
+{n} of {n} days|{2} में से {1} दिन|{2} पैकी {1} दिवस
+You are in lesson {n}, day {n} of {n}|आप पाठ {1} में हैं, {3} में से दिन {2}|तुम्ही धडा {1} मध्ये आहात, {3} पैकी दिवस {2}
+You are here, day {n} of {n}|आप यहाँ हैं, {2} में से दिन {1}|तुम्ही इथे आहात, {2} पैकी दिवस {1}
+Section {n}: {}. Lesson {n}, day {n} of {n}|भाग {1}: {2}। पाठ {3}, {5} में से दिन {4}|भाग {1}: {2}. धडा {3}, {5} पैकी दिवस {4}
+11 lessons in three sections|तीन भागों में 11 पाठ|तीन भागांत 11 धडे
+A few short screens, with sound|कुछ छोटे परदे, आवाज़ के साथ|काही छोटे पडदे, आवाजासह
+What a performance is made of|प्रस्तुति किन चीज़ों से बनती है|सादरीकरण कशाचे बनते
+You held your home note for three days|आपने तीन दिन अपना मूल सुर साधा|तुम्ही तीन दिवस तुमचा मूळ स्वर साधलात
+Held your home note for three days|तीन दिन अपना मूल सुर साधा|तीन दिवस मूळ स्वर साधला
+Leave day 1|दिन 1 छोड़ें|दिवस 1 सोडा
+Part {n} of {n}|{2} में से भाग {1}|{2} पैकी भाग {1}
+Did that feel easy?|क्या यह आसान लगा?|हे सोपे वाटले का?
+Tap one answer. If it was too high or too low, your Sa moves a little, and you try it once more.|एक जवाब चुनें। अगर सुर ज़्यादा ऊँचा या नीचा था, तो आपका सा थोड़ा बदलेगा और आप फिर कोशिश करेंगे।|एक उत्तर निवडा. स्वर फार वर किंवा खाली असेल, तर तुमचा सा थोडा बदलेल आणि तुम्ही पुन्हा प्रयत्न कराल.
+Yes, easy|हाँ, आसान|हो, सोपे
+Too high|ज़्यादा ऊँचा|फार वर
+Too low|ज़्यादा नीचा|फार खाली
+Hum with the tanpura|तानपूरे के साथ गुनगुनाएँ|तानपुऱ्यासोबत गुणगुणा
+Finish day 1|दिन 1 पूरा करें|दिवस 1 पूर्ण करा
+Lips closed: mmm. Hum the same note until the green circle closes.|होंठ बंद: म्म्म। वही सुर गुनगुनाएँ, जब तक हरा घेरा पूरा न हो।|ओठ बंद: म्म्म. हिरवे वर्तुळ पूर्ण होईपर्यंत तोच स्वर गुणगुणा.
+Now hum|अब गुनगुनाएँ|आता गुणगुणा
+Only listen. Do not hum yet.|केवल सुनें। अभी न गुनगुनाएँ।|फक्त ऐका. अजून गुणगुणू नका.
+Only listen. Do not sing yet.|केवल सुनें। अभी न गाएँ।|फक्त ऐका. अजून गाऊ नका.
+Stay quiet, and remember the note.|चुप रहें, और सुर याद रखें।|शांत राहा, आणि स्वर लक्षात ठेवा.
+Wait|रुकें|थांबा
+I cannot hear you. Come closer|आवाज़ नहीं आ रही। पास आएँ|आवाज येत नाही. जवळ या
+Hum again, to close the circle|घेरा पूरा करने के लिए फिर गुनगुनाएँ|वर्तुळ पूर्ण करण्यासाठी पुन्हा गुणगुणा
+Hum now|अब गुनगुनाएँ|आता गुणगुणा
+Together with the circle|घेरे के साथ-साथ|वर्तुळासोबत
+Yes. Stay there|हाँ। यहीं टिके रहें|हो. इथेच राहा
+Hum a little lower|थोड़ा नीचे गुनगुनाएँ|थोडे खाली गुणगुणा
+Hum a little higher|थोड़ा ऊपर गुनगुनाएँ|थोडे वर गुणगुणा
+Good. Now rest|बढ़िया। अब आराम करें|छान. आता विश्रांती घ्या
+Yes, that is it|हाँ, यही है|हो, हेच ते
+Lovely|बहुत सुंदर|खूप सुंदर
+Good try. This note will wait for you|अच्छी कोशिश। यह सुर आपका इंतज़ार करेगा|छान प्रयत्न. हा स्वर तुमची वाट पाहील
+Step {n} of {n}, part {n}, 1 minute|{2} में से चरण {1}, भाग {3}, 1 मिनट|{2} पैकी पायरी {1}, भाग {3}, 1 मिनिट
+Step {n} of {n}, about {n} minutes|{2} में से चरण {1}, लगभग {3} मिनट|{2} पैकी पायरी {1}, सुमारे {3} मिनिटे
+Step {n} of {n}, {n} minutes|{2} में से चरण {1}, {3} मिनट|{2} पैकी पायरी {1}, {3} मिनिटे
+The harmonium plays your home note, Sa. Then Sadhana listens to you, three times.|हारमोनियम आपका मूल सुर सा बजाता है। फिर साधना आपको सुनता है, तीन बार।|हार्मोनियम तुमचा मूळ स्वर सा वाजवते. मग साधना तुम्हाला ऐकते, तीन वेळा.
+Every song needs one note you can trust. This one is yours.|हर गाने को एक भरोसे का सुर चाहिए। यह आपका है।|प्रत्येक गाण्याला भरवशाचा एक स्वर लागतो. हा तुमचा आहे.
+When you see|जब|जेव्हा
+, only listen.| दिखे, तो केवल सुनें।| दिसेल, तेव्हा फक्त ऐका.
+, only listen, and watch the names light up.| दिखे, तो केवल सुनें और नामों को चमकते देखें।| दिसेल, तेव्हा फक्त ऐका आणि नावे उजळताना पाहा.
+, close your lips and hum the same note: mmm.| दिखे, तो होंठ बंद करके वही सुर गुनगुनाएँ: म्म्म।| दिसेल, तेव्हा ओठ मिटून तोच स्वर गुणगुणा: म्म्म.
+, stay quiet and remember it.| दिखे, तो चुप रहें और सुर याद रखें।| दिसेल, तेव्हा शांत राहा आणि स्वर लक्षात ठेवा.
+, hum it back.| दिखे, तो वही सुर गुनगुनाएँ।| दिसेल, तेव्हा तोच स्वर गुणगुणा.
+Keep humming until the green circle closes.|हरा घेरा पूरा होने तक गुनगुनाते रहें।|हिरवे वर्तुळ पूर्ण होईपर्यंत गुणगुणत राहा.
+Hold it longer|ज़्यादा देर टिकें|जास्त वेळ धरा
+The same note three times, now for five seconds.|वही सुर तीन बार, अब पाँच सेकंड के लिए।|तोच स्वर तीन वेळा, आता पाच सेकंद.
+A long note makes your voice steady. Steady notes make a song sound calm.|लंबा सुर आवाज़ को स्थिर बनाता है। स्थिर सुरों से गाना शांत लगता है।|लांब स्वराने आवाज स्थिर होतो. स्थिर स्वरांनी गाणे शांत वाटते.
+Listen first.|पहले सुनें।|आधी ऐका.
+Hum the same note, softly and evenly.|वही सुर गुनगुनाएँ, धीमे और एक-सा।|तोच स्वर हळू आणि एकसारखा गुणगुणा.
+If you need air, stop. The circle waits for you.|साँस चाहिए तो रुकें। घेरा आपका इंतज़ार करता है।|श्वास हवा असेल तर थांबा. वर्तुळ तुमची वाट पाहते.
+Hum from memory|याद से गुनगुनाएँ|आठवणीतून गुणगुणा
+After the harmonium there is a short silence. Then you hum, three times.|हारमोनियम के बाद थोड़ी चुप्पी। फिर आप गुनगुनाते हैं, तीन बार।|हार्मोनियमनंतर थोडी शांतता. मग तुम्ही गुणगुणता, तीन वेळा.
+A singer hears a note inside before singing it. This trains that inner ear.|गायक गाने से पहले सुर को मन में सुनता है। इससे वही भीतरी कान तैयार होता है।|गायक गाण्याआधी स्वर मनात ऐकतो. याने तोच आतला कान तयार होतो.
+Listen to the note.|सुर सुनें।|स्वर ऐका.
+Try your new Sa|अपना नया सा आज़माएँ|तुमचा नवा सा गाऊन पाहा
+Last hum|आखिरी बार गुनगुनाएँ|शेवटचे गुणगुणणे
+Hum your Sa, {n} of {n}|अपना सा गुनगुनाएँ, {2} में से {1}|तुमचा सा गुणगुणा, {2} पैकी {1}
+Hold it longer, {n} of {n}|ज़्यादा देर टिकें, {2} में से {1}|जास्त वेळ धरा, {2} पैकी {1}
+Hum from memory, {n} of {n}|याद से गुनगुनाएँ, {2} में से {1}|आठवणीतून गुणगुणा, {2} पैकी {1}
+Aaroh and avaroh|आरोह और अवरोह|आरोह आणि अवरोह
+aaroh|आरोह|आरोह
+avaroh|अवरोह|अवरोह
+Avaroh|अवरोह|अवरोह
+Avaroh, coming down|अवरोह, नीचे आते हुए|अवरोह, खाली येताना
+Aaroh, once more|आरोह, एक बार और|आरोह, आणखी एकदा
+Avaroh, once more|अवरोह, एक बार और|अवरोह, आणखी एकदा
+Seven notes up from your Sa:|आपके सा से ऊपर सात सुर:|तुमच्या सा पासून वर सात स्वर:
+. Then down:|। फिर नीचे:|. मग खाली:
+Melodies are made from these notes. Know them, and a tune is easier to follow.|धुनें इन्हीं सुरों से बनती हैं। इन्हें जान लें, तो धुन पकड़ना आसान होता है।|चाली याच स्वरांपासून बनतात. ते ओळखीचे झाले की चाल पकडणे सोपे होते.
+Sing with it|साथ में गाएँ|सोबत गा
+Hum with it|साथ में गुनगुनाएँ|सोबत गुणगुणा
+, sing the names with the harmonium.| दिखे, तो हारमोनियम के साथ सुरों के नाम गाएँ।| दिसेल, तेव्हा हार्मोनियमसोबत स्वरांची नावे गा.
+, sing the words with the harmonium.| दिखे, तो हारमोनियम के साथ बोल गाएँ।| दिसेल, तेव्हा हार्मोनियमसोबत बोल गा.
+, sing every note on aa with the harmonium.| दिखे, तो हारमोनियम के साथ हर सुर आ में गाएँ।| दिसेल, तेव्हा हार्मोनियमसोबत प्रत्येक स्वर आकारात गा.
+If a note is too high, stay quiet, and join in again below.|कोई सुर बहुत ऊँचा लगे तो चुप रहें, और नीचे आने पर फिर जुड़ें।|एखादा स्वर फार वर वाटला तर शांत राहा, आणि खाली आल्यावर पुन्हा सामील व्हा.
+Sing the names:|सुरों के नाम गाएँ:|स्वरांची नावे गा:
+Last line|आखिरी पंक्ति|शेवटची ओळ
+The tanpura, a string instrument, holds your Sa for three minutes.|तानपूरा, एक तार वाला साज़, तीन मिनट तक आपका सा बजाता है।|तानपुरा, एक तंतुवाद्य, तीन मिनिटे तुमचा सा धरून ठेवतो.
+Singers practise with it, because it helps them hear when they are in tune.|गायक इसके साथ रियाज़ करते हैं, क्योंकि इससे पता चलता है कि वे सुर में हैं।|गायक यासोबत रियाज करतात, कारण त्यामुळे आपण सुरात आहोत हे कळते.
+Hum your Sa: mmm. Then rest, listen, and hum again.|अपना सा गुनगुनाएँ: म्म्म। फिर रुकें, सुनें और दोबारा गुनगुनाएँ।|तुमचा सा गुणगुणा: म्म्म. मग थांबा, ऐका आणि पुन्हा गुणगुणा.
+The ring turns green when your hum and the tanpura are one.|जब आपकी आवाज़ और तानपूरा एक हो जाएँ, तो घेरा हरा हो जाता है।|तुमचा आवाज आणि तानपुरा एक झाले की वर्तुळ हिरवे होते.
+Nothing is counted here. It ends by itself.|यहाँ कुछ गिना नहीं जाता। यह अपने आप खत्म होगा।|इथे काही मोजले जात नाही. हे आपोआप संपेल.
+Hum your Sa: mmm. Then rest, and listen.|अपना सा गुनगुनाएँ: म्म्म। फिर रुकें और सुनें।|तुमचा सा गुणगुणा: म्म्म. मग थांबा आणि ऐका.
+Hum again, whenever you like. The ring turns green when you are together.|जब मन करे फिर गुनगुनाएँ। सुर मिलने पर घेरा हरा होता है।|मनाला येईल तेव्हा पुन्हा गुणगुणा. स्वर जुळला की वर्तुळ हिरवे होते.
+Now hum a little softer. Stay on the same note.|अब थोड़ा धीमे गुनगुनाएँ। उसी सुर पर रहें।|आता थोडे हळू गुणगुणा. त्याच स्वरावर राहा.
+Close your eyes if you like. It ends by itself.|चाहें तो आँखें बंद करें। यह अपने आप खत्म होगा।|हवे तर डोळे मिटा. हे आपोआप संपेल.
+In tune with the tanpura|तानपूरे के साथ सुर में|तानपुऱ्यासोबत सुरात
+Listen, and come closer to the note|सुनें, और सुर के पास आएँ|ऐका, आणि स्वराजवळ या
+Then rest now.|तो अब आराम करें।|मग आता विश्रांती घ्या.
+Singing should never hurt. Drink some water, and come back tomorrow, softer.|गाने से कभी दर्द नहीं होना चाहिए। थोड़ा पानी पिएँ, और कल धीमी आवाज़ में फिर आएँ।|गाताना कधीही दुखता कामा नये. थोडे पाणी प्या, आणि उद्या हळू आवाजात पुन्हा या.
+That was good.|बहुत अच्छा।|छान झाले.
+Your hum has shown us|आपकी आवाज़ ने हमें दिखाया|तुमच्या आवाजाने आम्हाला दाखवला
+your home note.|आपका मूल सुर।|तुमचा मूळ स्वर.
+It sits close to your natural voice. Singers call it|यह आपकी स्वाभाविक आवाज़ के पास है। गायक इसे कहते हैं|तो तुमच्या नैसर्गिक आवाजाजवळ आहे. गायक त्याला म्हणतात
+, and from here you can begin.|, और यहीं से आप शुरू कर सकते हैं।|, आणि इथून तुम्ही सुरुवात करू शकता.
+This was a sample voice, because the microphone is not on.|यह नमूने की आवाज़ थी, क्योंकि माइक चालू नहीं है।|हा नमुन्याचा आवाज होता, कारण माइक चालू नाही.
+The more you sing, the better we get to know it.|आप जितना गाएँगे, हम इसे उतना ही बेहतर जानेंगे।|तुम्ही जितके गाल, तितके आम्ही तो चांगला ओळखू.
+How do I begin?|मैं कैसे शुरू करूँ?|मी सुरुवात कशी करू?
+Your voice is an instrument.|आपकी आवाज़ एक साज़ है।|तुमचा आवाज एक वाद्य आहे.
+times a second|बार एक सेकंड में|वेळा एका सेकंदात
+That is about how often your vocal cords moved as you hummed. It is the|गुनगुनाते समय आपके स्वर-तंतु लगभग इतनी बार हिले। यह है|गुणगुणताना तुमचे स्वरतंतू साधारण इतक्या वेळा हलले. ही आहे
+frequency|आवृत्ति|वारंवारता
+of your {}.|आपके {1} की।|तुमच्या {1} ची.
+Singers learn to hear each frequency, and train their vocal cords to meet it. So a voice becomes an instrument that sounds|गायक हर आवृत्ति को सुनना और उससे आवाज़ मिलाना सीखते हैं। तब आवाज़ एक ऐसा साज़ बनती है, जो है|गायक प्रत्येक वारंवारता ऐकायला आणि तिच्याशी आवाज जुळवायला शिकतात. मग आवाज असे वाद्य बनतो, जे असते
+like nobody else.|सबसे अलग।|सर्वांहून वेगळे.
+Hear my sargam|मेरी सरगम सुनें|माझी सरगम ऐका
+Music has seven notes.|संगीत में सात सुर हैं।|संगीतात सात स्वर आहेत.
+Seven notes rising from yours: Sa, Re, Ga, Ma, Pa, Dha, Ni|आपके सुर से ऊपर जाते सात सुर: सा, रे, ग, म, प, ध, नि|तुमच्या स्वरापासून वर जाणारे सात स्वर: सा, रे, ग, म, प, ध, नि
+Every voice has its own range, so yours begin|हर आवाज़ की अपनी सीमा होती है, इसलिए आपके सुर शुरू होते हैं|प्रत्येक आवाजाची स्वतःची मर्यादा असते, म्हणून तुमचे स्वर सुरू होतात
+on your {}.|आपके {1} से।|तुमच्या {1} पासून.
+Listen to your sargam.|अपनी सरगम सुनें।|तुमची सरगम ऐका.
+Sargam|सरगम|सरगम
+is singing the notes by name. You practise it for your first ten days, and then you enter raags.|यानी सुरों को नाम से गाना। पहले दस दिन आप इसका अभ्यास करते हैं, फिर राग शुरू होते हैं।|म्हणजे स्वर नावाने गाणे. पहिले दहा दिवस तुम्ही याचा सराव करता, मग राग सुरू होतात.
+Hear a raag from my note|मेरे सुर से एक राग सुनें|माझ्या स्वरापासून एक राग ऐका
+Raag Bhupali, from your note.|राग भूपाली, आपके सुर से।|राग भूपाळी, तुमच्या स्वरापासून.
+A melody that rises from your note and comes back to it|एक धुन जो आपके सुर से उठती है और वहीं लौटती है|तुमच्या स्वरापासून वर जाऊन परत येणारी चाल
+A raag is a mood, made from a few notes. This one takes|राग कुछ सुरों से बना एक भाव है। इसमें हैं|राग म्हणजे काही स्वरांतून बनलेला भाव. यात आहेत
+five of yours.|आपके पाँच सुर।|तुमचे पाच स्वर.
+It is calm, for the evening.|यह शांत है, शाम के लिए।|तो शांत आहे, संध्याकाळसाठी.
+Ten quiet minutes a day, and|रोज़ दस शांत मिनट, और|रोज दहा शांत मिनिटे, आणि
+on day 11 you begin to sing it yourself.|दिन 11 से आप इसे खुद गाना शुरू करते हैं।|दिवस 11 पासून तुम्ही तो स्वतः गाऊ लागता.
+Start learning|सीखना शुरू करें|शिकायला सुरुवात करा
+Only listen and read|केवल सुनें और पढ़ें|फक्त ऐका आणि वाचा
+Now tap the button below|अब नीचे का बटन दबाएँ|आता खालचे बटण दाबा
+Tap Allow, so Sadhana can hear you.|Allow दबाएँ, ताकि साधना आपको सुन सके।|Allow दाबा, म्हणजे साधना तुम्हाला ऐकू शकेल.
+It listens only while you sing. Your voice stays on your phone.|यह केवल गाते समय सुनता है। आपकी आवाज़ आपके फ़ोन पर ही रहती है।|ते फक्त गाताना ऐकते. तुमचा आवाज तुमच्या फोनवरच राहतो.
+Sadhana cannot hear you yet.|साधना अभी आपको सुन नहीं पा रहा।|साधना तुम्हाला अजून ऐकू शकत नाही.
+Allow the microphone for Sadhana in the settings of your phone, and try again. Your voice stays on your phone.|फ़ोन की सेटिंग में साधना के लिए माइक की अनुमति दें और फिर कोशिश करें। आपकी आवाज़ आपके फ़ोन पर ही रहती है।|फोनच्या सेटिंगमध्ये साधनासाठी माइकला परवानगी द्या आणि पुन्हा प्रयत्न करा. तुमचा आवाज तुमच्या फोनवरच राहतो.
+Allow the microphone for this page in your browser, and try again. Your voice stays on your phone.|ब्राउज़र में इस पेज के लिए माइक की अनुमति दें और फिर कोशिश करें। आपकी आवाज़ आपके फ़ोन पर ही रहती है।|ब्राउझरमध्ये या पानासाठी माइकला परवानगी द्या आणि पुन्हा प्रयत्न करा. तुमचा आवाज तुमच्या फोनवरच राहतो.
+Just listen for now|अभी केवल सुनें|सध्या फक्त ऐका
+Hum any note.|कोई भी सुर गुनगुनाएँ।|कोणताही स्वर गुणगुणा.
+Hum: mmm|गुनगुनाएँ: म्म्म|गुणगुणा: म्म्म
+Sample voice: the microphone is not on.|नमूने की आवाज़: माइक चालू नहीं है।|नमुन्याचा आवाज: माइक चालू नाही.
+Close your lips and hum mmm until the green circle is full. Any easy note is right.|होंठ बंद करके म्म्म गुनगुनाएँ, जब तक हरा घेरा पूरा न हो। कोई भी आसान सुर सही है।|ओठ मिटून हिरवे वर्तुळ पूर्ण होईपर्यंत म्म्म गुणगुणा. कोणताही सोपा स्वर बरोबर आहे.
+Hum again|फिर गुनगुनाएँ|पुन्हा गुणगुणा
+I cannot hear you yet. Come closer and hum a little louder.|अभी आवाज़ नहीं आ रही। पास आएँ और थोड़ा ज़ोर से गुनगुनाएँ।|अजून आवाज येत नाही. जवळ या आणि थोडे मोठ्याने गुणगुणा.
+Good. Keep going|बढ़िया। जारी रखें|छान. सुरू ठेवा
+Come back to your note|अपने सुर पर लौटें|तुमच्या स्वरावर परत या
+Now alone|अब अकेले|आता एकट्याने
+The harmonium is quiet now.|हारमोनियम अब चुप है।|हार्मोनियम आता शांत आहे.
+Sing the same notes.|वही सुर गाएँ।|तेच स्वर गा.
+Next, you sing it alone.|अब आप इसे अकेले गाएँगे।|आता तुम्ही हे एकट्याने गाल.
+A little too low|थोड़ा नीचे|थोडा खाली
+A little too high|थोड़ा ऊपर|थोडा वर
+of 10|/ 10|/ 10
+Nearly there|बस पहुँच ही गए|जवळजवळ पोहोचलात
+Goes up and down|ऊपर-नीचे होता है|वर-खाली होतो
+Keep it this good|ऐसे ही गाते रहें|असेच गात राहा
+Every note was close. Sing them a little softer each day.|हर सुर पास था। हर दिन थोड़ा और धीमे गाएँ।|प्रत्येक स्वर जवळ होता. दररोज थोडे आणखी हळू गा.
+{} needs you most|{1} पर सबसे ज़्यादा ध्यान दें|{1} कडे सर्वात जास्त लक्ष द्या
+{} needs you most.|{1} पर सबसे ज़्यादा ध्यान दें।|{1} कडे सर्वात जास्त लक्ष द्या.
+You sang it a little too low. Listen to the whole note first, then aim a little higher.|आपने इसे थोड़ा नीचे गाया। पहले पूरा सुर सुनें, फिर थोड़ा ऊपर गाएँ।|तुम्ही तो थोडा खाली गायलात. आधी पूर्ण स्वर ऐका, मग थोडे वर गा.
+You sang it a little too high. Listen to the whole note first, then aim a little lower.|आपने इसे थोड़ा ऊपर गाया। पहले पूरा सुर सुनें, फिर थोड़ा नीचे गाएँ।|तुम्ही तो थोडा वर गायलात. आधी पूर्ण स्वर ऐका, मग थोडे खाली गा.
+Listen to the whole note first. Then begin softly, and stay on it.|पहले पूरा सुर सुनें। फिर धीमे शुरू करें और उसी पर टिकें।|आधी पूर्ण स्वर ऐका. मग हळू सुरुवात करा आणि त्यावरच राहा.
+Your microphone is off.|आपका माइक बंद है।|तुमचा माइक बंद आहे.
+So I cannot say how close you were to the notes.|इसलिए मैं नहीं बता सकता कि आप सुरों के कितने पास थे।|म्हणून तुम्ही स्वरांच्या किती जवळ होतात ते सांगता येत नाही.
+I could not hear you well.|आपकी आवाज़ ठीक से सुनाई नहीं दी।|तुमचा आवाज नीट ऐकू आला नाही.
+Sing a little louder when you see “Now alone”, and hold the phone closer.|“अब अकेले” दिखने पर थोड़ा ज़ोर से गाएँ, और फ़ोन पास रखें।|“आता एकट्याने” दिसल्यावर थोडे मोठ्याने गा, आणि फोन जवळ धरा.
+See your notes, week by week|अपने सुर देखें, हफ़्ते दर हफ़्ते|तुमचे स्वर पाहा, आठवड्यागणिक
+{n} out of 10 times, your voice matched the notes.|10 में से {1} बार आपकी आवाज़ सुरों से मिली।|10 पैकी {1} वेळा तुमचा आवाज स्वरांशी जुळला.
+{n} out of 10 times, your voice matched the note.|10 में से {1} बार आपकी आवाज़ सुर से मिली।|10 पैकी {1} वेळा तुमचा आवाज स्वराशी जुळला.
+Your voice did not match the notes yet.|आपकी आवाज़ अभी सुरों से नहीं मिली।|तुमचा आवाज अजून स्वरांशी जुळला नाही.
+Your voice did not match the note yet.|आपकी आवाज़ अभी सुर से नहीं मिली।|तुमचा आवाज अजून स्वराशी जुळला नाही.
+Next time, aim a little higher.|अगली बार थोड़ा ऊपर गाएँ।|पुढच्या वेळी थोडे वर गा.
+Next time, aim a little lower.|अगली बार थोड़ा नीचे गाएँ।|पुढच्या वेळी थोडे खाली गा.
+Listen to it first, then begin softly.|पहले इसे सुनें, फिर धीमे शुरू करें।|आधी तो ऐका, मग हळू सुरुवात करा.
+Every note was close.|हर सुर पास था।|प्रत्येक स्वर जवळ होता.
+Keep it like this.|ऐसे ही गाते रहें।|असेच गात राहा.
+Sing a little longer next time, and you will see every note here.|अगली बार थोड़ी ज़्यादा देर गाएँ, तो यहाँ हर सुर दिखेगा।|पुढच्या वेळी थोडा जास्त वेळ गा, म्हणजे इथे प्रत्येक स्वर दिसेल.
+This week|इस हफ़्ते|या आठवड्यात
+Last week|पिछले हफ़्ते|मागच्या आठवड्यात
+{} matched {n} out of 10 times. Next week you will see here how far it has moved.|{1} 10 में से {2} बार मिला। अगले हफ़्ते यहाँ दिखेगा कि यह कितना आगे बढ़ा।|{1} 10 पैकी {2} वेळा जुळला. पुढच्या आठवड्यात तो किती पुढे गेला ते इथे दिसेल.
+{} matched {n} out of 10 times at first, and {n} out of 10 now.|{1} शुरू में 10 में से {2} बार मिला, और अब {3} बार।|{1} सुरुवातीला 10 पैकी {2} वेळा जुळला, आणि आता {3} वेळा.
+{} matched {n} out of 10 times now, and {n} at first. New lines are harder, and every voice has such weeks.|{1} अब 10 में से {2} बार मिला, और शुरू में {3} बार। नई पंक्तियाँ कठिन होती हैं, और हर आवाज़ के ऐसे हफ़्ते आते हैं।|{1} आता 10 पैकी {2} वेळा जुळला, आणि सुरुवातीला {3} वेळा. नव्या ओळी कठीण असतात, आणि प्रत्येक आवाजाचे असे आठवडे येतात.
+{} matches {n} out of 10 times, as steady as at first.|{1} 10 में से {2} बार मिलता है, शुरू जितना ही स्थिर।|{1} 10 पैकी {2} वेळा जुळतो, सुरुवातीइतकाच स्थिर.
+Your notes, week by week|आपके सुर, हफ़्ते दर हफ़्ते|तुमचे स्वर, आठवड्यागणिक
+How many times out of 10 your voice matched|10 में से कितनी बार आपकी आवाज़ मिली|10 पैकी किती वेळा तुमचा आवाज जुळला
+Each note, then and now|हर सुर, तब और अब|प्रत्येक स्वर, तेव्हा आणि आता
+All notes|सभी सुर|सर्व स्वर
+Example|उदाहरण|उदाहरण
+Your riyaaz|आपका रियाज़|तुमचा रियाज
+These are example numbers.|ये उदाहरण के आँकड़े हैं।|हे उदाहरणाचे आकडे आहेत.
+Yours begin with your first riyaaz with the microphone on.|आपके आँकड़े माइक चालू करके पहले रियाज़ से शुरू होंगे।|तुमचे आकडे माइक चालू करून केलेल्या पहिल्या रियाजापासून सुरू होतील.
+Steady at {n}|{1} पर स्थिर|{1} वर स्थिर
+{n}, now {n}|{1}, अब {2}|{1}, आता {2}
+Show my own weeks|मेरे अपने हफ़्ते दिखाएँ|माझे आठवडे दाखवा
+Show an example of six weeks|छह हफ़्तों का उदाहरण दिखाएँ|सहा आठवड्यांचे उदाहरण दाखवा
+See how your voice comes closer to each note|देखें कि आपकी आवाज़ हर सुर के कितने पास आती है|तुमचा आवाज प्रत्येक स्वराच्या किती जवळ येतो ते पाहा
+Matched {n} out of 10 times lately|हाल में 10 में से {1} बार मिला|अलीकडे 10 पैकी {1} वेळा जुळला
+Your phone could not hear you yet. Get the microphone working, and sing day 1 again.|फ़ोन अभी आपको सुन नहीं पाया। माइक ठीक करें और दिन 1 फिर गाएँ।|फोन तुम्हाला अजून ऐकू शकला नाही. माइक सुरू करा आणि दिवस 1 पुन्हा गा.
+You complete day 1 when you reach {n} out of 10 in all three skills, or after you have sung it three times. So far you have sung it {n} of {n} times.|दिन 1 तब पूरा होता है जब तीनों कौशल में 10 में से {1} मिलें, या आप इसे तीन बार गा लें। अब तक आपने {3} में से {2} बार गाया है।|तिन्ही कौशल्यांत 10 पैकी {1} मिळाले, किंवा तुम्ही तीन वेळा गायलात, की दिवस 1 पूर्ण होतो. आतापर्यंत तुम्ही {3} पैकी {2} वेळा गायलात.
+Matching the note|सुर मिलाना|स्वर जुळवणे
+Holding it still|सुर को स्थिर रखना|स्वर स्थिर ठेवणे
+Matching from memory|याद से सुर मिलाना|आठवणीतून स्वर जुळवणे
+Beautifully sung.|बहुत सुंदर गाया।|खूप सुंदर गायलात.
+You met your Sa and you stayed with it. That shows a good ear for music. With regular riyaaz, you can become a very good singer.|आपने अपना सा पाया और उस पर टिके रहे। यह संगीत के अच्छे कान की निशानी है। नियमित रियाज़ से आप बहुत अच्छे गायक बन सकते हैं।|तुम्हाला तुमचा सा सापडला आणि तुम्ही त्यावर टिकलात. ही संगीताच्या चांगल्या कानाची खूण आहे. नियमित रियाजाने तुम्ही खूप चांगले गायक होऊ शकता.
+You are ready for day 2|आप दिन 2 के लिए तैयार हैं|तुम्ही दिवस 2 साठी तयार आहात
+You found your Sa, and you could come back to it. That is a strong first day. One small thing will make it even better.|आपने अपना सा पाया और उस पर लौट भी सके। पहला दिन बहुत अच्छा रहा। एक छोटी बात इसे और बेहतर बनाएगी।|तुम्हाला तुमचा सा सापडला आणि तुम्ही त्यावर परत येऊ शकलात. पहिला दिवस उत्तम झाला. एक छोटी गोष्ट तो आणखी चांगला करेल.
+A good beginning.|अच्छी शुरुआत।|छान सुरुवात.
+Holding one note is new for your voice, and it grows each time you try. Sing day 1 once more, and your Sa will feel more like home.|एक सुर पर टिकना आपकी आवाज़ के लिए नया है, और हर कोशिश से यह बढ़ता है। दिन 1 एक बार और गाएँ, सा और अपना लगेगा।|एका स्वरावर टिकणे तुमच्या आवाजासाठी नवे आहे, आणि प्रत्येक प्रयत्नाने ते वाढते. दिवस 1 आणखी एकदा गा, सा अधिक आपलासा वाटेल.
+Day 2 is locked for now|दिन 2 अभी बंद है|दिवस 2 सध्या बंद आहे
+Well practised.|अच्छा अभ्यास किया।|छान सराव केलात.
+You have sung day 1 three times. That is real riyaaz. Your Sa is not firm yet, and it grows with every day you sing.|आपने दिन 1 तीन बार गाया। यही असली रियाज़ है। आपका सा अभी पक्का नहीं है, और हर दिन गाने से बढ़ता है।|तुम्ही दिवस 1 तीन वेळा गायलात. हाच खरा रियाज. तुमचा सा अजून पक्का नाही, आणि रोज गाण्याने तो वाढतो.
+Day 2 is open for you|दिन 2 आपके लिए खुला है|दिवस 2 तुमच्यासाठी खुला आहे
+So I cannot say yet how close you were. This says nothing about your voice.|इसलिए अभी नहीं बता सकते कि आप कितने पास थे। इसमें आपकी आवाज़ की कोई कमी नहीं।|म्हणून तुम्ही किती जवळ होतात ते अजून सांगता येत नाही. यात तुमच्या आवाजाचा दोष नाही.
+Begin right on the note|सीधे सुर पर शुरू करें|थेट स्वरावर सुरुवात करा
+You often slid up to your Sa. Hear it in your mind first, and then begin.|आप अक्सर नीचे से सा पर पहुँचे। पहले इसे मन में सुनें, फिर शुरू करें।|तुम्ही अनेकदा खालून सा वर आलात. आधी तो मनात ऐका, मग सुरुवात करा.
+Hum your Sa a little softer each day, and hold it a little longer.|हर दिन अपना सा थोड़ा धीमे गुनगुनाएँ और थोड़ी ज़्यादा देर टिकें।|दररोज तुमचा सा थोडा हळू गुणगुणा आणि थोडा जास्त वेळ धरा.
+Find the note again and again|बार-बार सुर को ढूँढें|स्वर पुन्हा पुन्हा शोधा
+Your voice was above and below your Sa. Listen to the whole note first. Then hum softly, and move slowly until the circle turns green.|आपकी आवाज़ सा के ऊपर-नीचे थी। पहले पूरा सुर सुनें। फिर धीमे गुनगुनाएँ, और घेरा हरा होने तक धीरे-धीरे बढ़ें।|तुमचा आवाज सा च्या वर-खाली होता. आधी पूर्ण स्वर ऐका. मग हळू गुणगुणा, आणि वर्तुळ हिरवे होईपर्यंत हळूहळू सरका.
+Sing a little higher|थोड़ा ऊपर गाएँ|थोडे वर गा
+Sing a little lower|थोड़ा नीचे गाएँ|थोडे खाली गा
+Your voice was mostly a little below your Sa. Listen to the whole note first. Then begin softly, and let it rise until the circle turns green.|आपकी आवाज़ ज़्यादातर सा से थोड़ी नीचे थी। पहले पूरा सुर सुनें। फिर धीमे शुरू करें, और घेरा हरा होने तक ऊपर आने दें।|तुमचा आवाज बहुतेक सा च्या थोडा खाली होता. आधी पूर्ण स्वर ऐका. मग हळू सुरू करा, आणि वर्तुळ हिरवे होईपर्यंत वर येऊ द्या.
+Your voice was mostly a little above your Sa. Listen to the whole note first. Then begin softly, and let it sink until the circle turns green.|आपकी आवाज़ ज़्यादातर सा से थोड़ी ऊपर थी। पहले पूरा सुर सुनें। फिर धीमे शुरू करें, और घेरा हरा होने तक नीचे आने दें।|तुमचा आवाज बहुतेक सा च्या थोडा वर होता. आधी पूर्ण स्वर ऐका. मग हळू सुरू करा, आणि वर्तुळ हिरवे होईपर्यंत खाली येऊ द्या.
+Keep the note still|सुर को स्थिर रखें|स्वर स्थिर ठेवा
+Your note moved up and down. Hum more softly, and keep the same loudness from beginning to end.|आपका सुर ऊपर-नीचे हुआ। और धीमे गुनगुनाएँ, और शुरू से अंत तक आवाज़ एक-सी रखें।|तुमचा स्वर वर-खाली झाला. आणखी हळू गुणगुणा, आणि सुरुवातीपासून शेवटपर्यंत आवाज सारखा ठेवा.
+Remember the note|सुर याद रखें|स्वर लक्षात ठेवा
+After the silence your Sa was harder to find. While you wait, keep hearing the note in your mind. Then hum it.|चुप्पी के बाद सा ढूँढना कठिन था। रुकते समय सुर को मन में सुनते रहें। फिर गुनगुनाएँ।|शांततेनंतर सा शोधणे कठीण गेले. थांबताना स्वर मनात ऐकत राहा. मग गुणगुणा.
+Up and down, all seven notes.|ऊपर और नीचे, सातों सुर।|वर आणि खाली, सातही स्वर.
+I do not score this part, because the harmonium sings with you.|इस भाग के अंक नहीं हैं, क्योंकि हारमोनियम आपके साथ बजता है।|या भागाला गुण नाहीत, कारण हार्मोनियम तुमच्यासोबत वाजते.
+You sang it with the harmonium.|आपने हारमोनियम के साथ गाया।|तुम्ही हार्मोनियमसोबत गायलात.
+So I do not score this part. Singing along trains your ear.|इसलिए इस भाग के अंक नहीं हैं। साथ गाने से कान तैयार होता है।|म्हणून या भागाला गुण नाहीत. सोबत गाण्याने कान तयार होतो.
+One more part is done.|एक और भाग पूरा हुआ।|आणखी एक भाग पूर्ण झाला.
+The harmonium was with you, so there is no score.|हारमोनियम साथ था, इसलिए अंक नहीं हैं।|हार्मोनियम सोबत होते, म्हणून गुण नाहीत.
+Well done, keep going.|शाबाश, जारी रखें।|शाब्बास, सुरू ठेवा.
+Each time you sing along, the notes sit deeper. No score here.|हर बार साथ गाने से सुर और गहरे बैठते हैं। यहाँ अंक नहीं हैं।|प्रत्येक वेळी सोबत गाण्याने स्वर आणखी पक्के होतात. इथे गुण नाहीत.
+At the end of today you sing alone, and then you see how close you were.|आज के अंत में आप अकेले गाएँगे, तब दिखेगा कि आप कितने पास थे।|आजच्या शेवटी तुम्ही एकट्याने गाल, तेव्हा तुम्ही किती जवळ होतात ते दिसेल.
+The harmonium was with you, so there is no score yet.|हारमोनियम साथ था, इसलिए अभी अंक नहीं हैं।|हार्मोनियम सोबत होते, म्हणून अजून गुण नाहीत.
+Each time you sing along, the note sits deeper.|हर बार साथ गाने से सुर और गहरा बैठता है।|प्रत्येक वेळी सोबत गाण्याने स्वर आणखी पक्का होतो.
+That was all seven notes.|ये थे सातों सुर।|हे होते सातही स्वर.
+Now your voice knows the way up and down.|अब आपकी आवाज़ ऊपर-नीचे का रास्ता जानती है।|आता तुमच्या आवाजाला वर-खालीचा मार्ग माहीत आहे.
+You sang it to the end.|आपने अंत तक गाया।|तुम्ही शेवटपर्यंत गायलात.
+I do not score this part. If one line felt hard, sing it again tomorrow.|इस भाग के अंक नहीं हैं। कोई पंक्ति कठिन लगी हो तो कल फिर गाएँ।|या भागाला गुण नाहीत. एखादी ओळ कठीण वाटली असेल तर उद्या पुन्हा गा.
+That was your own music.|यह आपका अपना संगीत था।|हे तुमचे स्वतःचे संगीत होते.
+There is no right or wrong here, so there is no score.|यहाँ सही या गलत कुछ नहीं, इसलिए अंक नहीं हैं।|इथे बरोबर किंवा चूक काही नाही, म्हणून गुण नाहीत.
+You sang what you enjoy.|आपने अपनी पसंद का गाया।|तुम्ही आवडीचे गायलात.
+There is no score on this one.|इसके अंक नहीं हैं।|याला गुण नाहीत.
+You reached the end.|आप अंत तक पहुँचे।|तुम्ही शेवटपर्यंत पोहोचलात.
+I do not score this part. To keep going is what counts here.|इस भाग के अंक नहीं हैं। यहाँ बिना रुके गाना ही मायने रखता है।|या भागाला गुण नाहीत. इथे न थांबता गाणे महत्त्वाचे.
+Your voice is saved.|आपकी आवाज़ सेव हो गई।|तुमचा आवाज सेव्ह झाला.
+It stays on your phone, and only you can hear it.|यह आपके फ़ोन पर रहती है, और केवल आप सुन सकते हैं।|तो तुमच्या फोनवर राहतो, आणि फक्त तुम्हीच ऐकू शकता.
+Nothing was recorded this time.|इस बार कुछ रिकॉर्ड नहीं हुआ।|या वेळी काही रेकॉर्ड झाले नाही.
+You can do it another day.|आप इसे किसी और दिन कर सकते हैं।|तुम्ही हे दुसऱ्या दिवशी करू शकता.
+That was your voice, then and now.|यह आपकी आवाज़ थी, तब और अब।|हा तुमचा आवाज होता, तेव्हा आणि आता.
+Your ear hears more than any score can say.|आपका कान किसी भी अंक से ज़्यादा सुनता है।|तुमचा कान कोणत्याही गुणांपेक्षा जास्त ऐकतो.
+Now you have heard this raag.|अब आपने यह राग सुन लिया।|आता तुम्ही हा राग ऐकलात.
+You will know it again when you sing it.|गाते समय आप इसे पहचान लेंगे।|गाताना तुम्ही तो ओळखाल.
+You have chosen your raag.|आपने अपना राग चुन लिया।|तुम्ही तुमचा राग निवडलात.
+You will sing it from now on.|अब से आप यही गाएँगे।|आतापासून तुम्ही हाच गाल.
+You counted the sixteen beats.|आपने सोलह मात्राएँ गिनीं।|तुम्ही सोळा मात्रा मोजल्यात.
+Soon you will feel them without counting.|जल्दी ही आप बिना गिने उन्हें महसूस करेंगे।|लवकरच तुम्हाला त्या न मोजता जाणवतील.
+You skipped that part.|आपने वह भाग छोड़ दिया।|तुम्ही तो भाग सोडलात.
+You can sing it another time.|आप इसे फिर कभी गा सकते हैं।|तुम्ही तो पुन्हा कधीतरी गाऊ शकता.
+{n} of {n} right at the first try.|{2} में से {1} पहली बार में सही।|{2} पैकी {1} पहिल्याच वेळी बरोबर.
+You have listened very well.|आपने बहुत ध्यान से सुना।|तुम्ही खूप लक्षपूर्वक ऐकलेत.
+Your ear grows with every try.|हर कोशिश से आपका कान बेहतर होता है।|प्रत्येक प्रयत्नाने तुमचा कान तयार होतो.
+You listened well.|आपने अच्छे से सुना।|तुम्ही छान ऐकलेत.
+Your microphone is off, so I cannot say how close you were.|आपका माइक बंद है, इसलिए नहीं बता सकते कि आप कितने पास थे।|तुमचा माइक बंद आहे, म्हणून तुम्ही किती जवळ होतात ते सांगता येत नाही.
+Come a little closer, and hum a little louder.|थोड़ा पास आएँ, और थोड़ा ज़ोर से गुनगुनाएँ।|थोडे जवळ या, आणि थोडे मोठ्याने गुणगुणा.
+Day {n} is complete when your voice matches the note {n} out of 10 times, or after you have sung it three times.|दिन {1} तब पूरा होता है जब आपकी आवाज़ 10 में से {2} बार सुर से मिले, या आप इसे तीन बार गा लें।|तुमचा आवाज 10 पैकी {2} वेळा स्वराशी जुळला, किंवा तुम्ही तीन वेळा गायलात, की दिवस {1} पूर्ण होतो.
+So far: best {n} of 10, sung {n} of {n} times.|अब तक: सबसे अच्छा 10 में से {1}, {3} में से {2} बार गाया।|आतापर्यंत: सर्वोत्तम 10 पैकी {1}, {3} पैकी {2} वेळा गायलात.
+With regular riyaaz, you can become a very good singer.|नियमित रियाज़ से आप बहुत अच्छे गायक बन सकते हैं।|नियमित रियाजाने तुम्ही खूप चांगले गायक होऊ शकता.
+One small thing will make it even better.|एक छोटी बात इसे और बेहतर बनाएगी।|एक छोटी गोष्ट ते आणखी चांगले करेल.
+You kept going.|आप रुके नहीं।|तुम्ही थांबला नाहीत.
+That is how singers grow. Day {n} is open for you now.|गायक ऐसे ही बढ़ते हैं। दिन {1} अब आपके लिए खुला है।|गायक असेच वाढतात. दिवस {1} आता तुमच्यासाठी खुला आहे.
+A good start.|अच्छी शुरुआत।|छान सुरुवात.
+Each time you sing it, it gets firmer. Sing this day once more.|हर बार गाने से यह और पक्का होता है। यह दिन एक बार और गाएँ।|प्रत्येक वेळी गाण्याने हे अधिक पक्के होते. हा दिवस आणखी एकदा गा.
+Day {n} is done.|दिन {1} पूरा हुआ।|दिवस {1} पूर्ण झाला.
+You finished every part. There is no score today, because nothing was measured.|आपने हर भाग पूरा किया। आज अंक नहीं हैं, क्योंकि कुछ मापा नहीं गया।|तुम्ही प्रत्येक भाग पूर्ण केलात. आज गुण नाहीत, कारण काही मोजले गेले नाही.
+I could not hear you.|आपकी आवाज़ सुनाई नहीं दी।|तुमचा आवाज ऐकू आला नाही.
+So there is no score yet. Come a little closer, and check that the microphone is allowed.|इसलिए अभी अंक नहीं हैं। थोड़ा पास आएँ, और देखें कि माइक की अनुमति है।|म्हणून अजून गुण नाहीत. थोडे जवळ या, आणि माइकला परवानगी आहे का ते पाहा.
+You skipped a part.|आपने एक भाग छोड़ दिया।|तुम्ही एक भाग सोडलात.
+Sing all parts of day {n} in one go, then you get your full result.|दिन {1} के सभी भाग एक साथ गाएँ, तब पूरा नतीजा मिलेगा।|दिवस {1} चे सर्व भाग एकाच वेळी गा, मग पूर्ण निकाल मिळेल.
+Day {n}, your result|दिन {1}, आपका नतीजा|दिवस {1}, तुमचा निकाल
+How you sang|आपने कैसा गाया|तुम्ही कसे गायलात
+Where you are|आप कहाँ हैं|तुम्ही कुठे आहात
+Last time {n} of 10, now {n} of 10. You are growing.|पिछली बार 10 में से {1}, अब {2}। आप आगे बढ़ रहे हैं।|मागच्या वेळी 10 पैकी {1}, आता {2}. तुम्ही पुढे जात आहात.
+Last time {n} of 10, now {n} of 10. Some days are like this. Keep going.|पिछली बार 10 में से {1}, अब {2}। कुछ दिन ऐसे होते हैं। जारी रखें।|मागच्या वेळी 10 पैकी {1}, आता {2}. काही दिवस असे असतात. सुरू ठेवा.
+Last time {n} of 10.|पिछली बार 10 में से {1}।|मागच्या वेळी 10 पैकी {1}.
+Skipped|छोड़ा|सोडले
+Not heard|सुनाई नहीं दिया|ऐकू आले नाही
+Sung|गाया|गायले
+Each note you sang alone|हर सुर जो आपने अकेले गाया|तुम्ही एकट्याने गायलेला प्रत्येक स्वर
+What opens day {n}|दिन {1} कैसे खुलेगा|दिवस {1} कसा उघडेल
+Make this even better|इसे और बेहतर बनाएँ|हे आणखी चांगले करा
+Perfect this first|पहले इसे पक्का करें|आधी हे पक्के करा
+Next: day {n}|आगे: दिन {1}|पुढे: दिवस {1}
+After that: day {n}|उसके बाद: दिन {1}|त्यानंतर: दिवस {1}
+First 10 minutes of riyaaz, today or tomorrow.|पहले 10 मिनट रियाज़, आज या कल।|आधी 10 मिनिटे रियाज, आज किंवा उद्या.
+Your next lesson opens after sign up. It is free.|आपका अगला पाठ साइन अप के बाद खुलेगा। यह मुफ़्त है।|तुमचा पुढचा धडा साइन अप नंतर उघडेल. हे मोफत आहे.
+Sign up|साइन अप करें|साइन अप करा
+Open my riyaaz|मेरा रियाज़ खोलें|माझा रियाज उघडा
+Save my progress, it is free|मेरी प्रगति सेव करें, यह मुफ़्त है|माझी प्रगती सेव्ह करा, हे मोफत आहे
+Sing day {n} again|दिन {1} फिर गाएँ|दिवस {1} पुन्हा गा
+Go to the home page|होम पेज पर जाएँ|होम पेजवर जा
+Come back tomorrow|कल फिर आएँ|उद्या पुन्हा या
+Get the microphone working|माइक चालू करें|माइक सुरू करा
+Tap the button below, and hum: mmm.|नीचे का बटन दबाएँ और गुनगुनाएँ: म्म्म।|खालचे बटण दाबा आणि गुणगुणा: म्म्म.
+Check my microphone|मेरा माइक जाँचें|माझा माइक तपासा
+Sit in a quiet room, without a fan or music.|शांत कमरे में बैठें, बिना पंखे या संगीत के।|शांत खोलीत बसा, पंखा किंवा संगीत नको.
+Hold the phone about one hand away from your mouth.|फ़ोन को मुँह से लगभग एक बित्ता दूर रखें।|फोन तोंडापासून साधारण एक वीत अंतरावर धरा.
+on your phone, then|अपने फ़ोन पर, फिर|तुमच्या फोनवर, मग
+Close Sadhana, and open it again.|साधना बंद करें और फिर खोलें।|साधना बंद करा आणि पुन्हा उघडा.
+When your iPhone asks for the microphone, tap|जब iPhone माइक के लिए पूछे, तो दबाएँ|iPhone माइकसाठी विचारेल तेव्हा दाबा
+Tap the small sign to the left of the web address, at the top of the screen.|स्क्रीन के ऊपर, वेब पते के बाईं ओर का छोटा निशान दबाएँ।|स्क्रीनच्या वर, वेब पत्त्याच्या डावीकडचे छोटे चिन्ह दाबा.
+, then|, फिर|, मग
+Tap Allow if your phone asks.|फ़ोन पूछे तो Allow दबाएँ।|फोनने विचारल्यास Allow दाबा.
+The microphone is still off. Follow the steps above, then tap again.|माइक अभी भी बंद है। ऊपर के चरण करें, फिर दोबारा दबाएँ।|माइक अजूनही बंद आहे. वरच्या पायऱ्या करा, मग पुन्हा दाबा.
+Now hum: mmm.|अब गुनगुनाएँ: म्म्म।|आता गुणगुणा: म्म्म.
+I can hear you. Now sing day 1 again.|आवाज़ आ रही है। अब दिन 1 फिर गाएँ।|आवाज येत आहे. आता दिवस 1 पुन्हा गा.
+I can hear you. Now sing this day again.|आवाज़ आ रही है। अब यह दिन फिर गाएँ।|आवाज येत आहे. आता हा दिवस पुन्हा गा.
+The microphone is on, but I cannot hear a hum. Come closer, hum a little louder, and tap again.|माइक चालू है, पर गुनगुनाहट नहीं सुनाई दी। पास आएँ, थोड़ा ज़ोर से गुनगुनाएँ और फिर दबाएँ।|माइक चालू आहे, पण गुणगुणणे ऐकू येत नाही. जवळ या, थोडे मोठ्याने गुणगुणा आणि पुन्हा दाबा.
+The small white mark is {n} of 10.|छोटा सफ़ेद निशान 10 में से {1} है।|छोटी पांढरी खूण 10 पैकी {1} आहे.
+Aaroh, avaroh and the tanpura are not counted.|आरोह, अवरोह और तानपूरा गिने नहीं जाते।|आरोह, अवरोह आणि तानपुरा मोजले जात नाहीत.
+Not sung|नहीं गाया|गायले नाही
+Your voice today. Green is where it met your Sa: {n} seconds.|आज आपकी आवाज़। हरा वहाँ है जहाँ वह सा से मिली: {1} सेकंड।|आजचा तुमचा आवाज. हिरवे म्हणजे तो सा ला जिथे जुळला: {1} सेकंद.
+Reach {n} of 10 in each of these. What you have reached once stays reached.|इनमें से हर एक में 10 में से {1} पाएँ। जो एक बार पा लिया, वह बना रहता है।|यातील प्रत्येकात 10 पैकी {1} मिळवा. एकदा मिळवलेले कायम राहते.
+This was time {n} of {n}. After {n} times day 2 opens in any case, so take it easy.|यह {2} में से {1} बार था। {3} बार के बाद दिन 2 वैसे भी खुल जाता है, इसलिए आराम से गाएँ।|ही {2} पैकी {1} वेळ होती. {3} वेळा झाल्यावर दिवस 2 आपोआप उघडतो, म्हणून निवांत गा.
+Reached|पा लिया|मिळवले
+When your phone can hear you, sing day 1 again. Your result then shows what opens day 2. Your voice stays on your phone.|जब फ़ोन आपको सुन सके, तो दिन 1 फिर गाएँ। तब नतीजा दिखाएगा कि दिन 2 कैसे खुलेगा। आपकी आवाज़ आपके फ़ोन पर ही रहती है।|फोन तुम्हाला ऐकू लागला की दिवस 1 पुन्हा गा. मग निकालात दिवस 2 कसा उघडेल ते दिसेल. तुमचा आवाज तुमच्या फोनवरच राहतो.
+Day {n} of {n} is done.|{2} में से दिन {1} पूरा हुआ।|{2} पैकी दिवस {1} पूर्ण झाला.
+You are on day {n} of {n}.|आप {2} में से दिन {1} पर हैं।|तुम्ही {2} पैकी दिवस {1} वर आहात.
+On day 11 you begin your first raag.|दिन 11 से आपका पहला राग शुरू होता है।|दिवस 11 पासून तुमचा पहिला राग सुरू होतो.
+Take the time you need. On day 11 you begin your first raag.|जितना समय चाहिए, लें। दिन 11 से आपका पहला राग शुरू होता है।|हवा तेवढा वेळ घ्या. दिवस 11 पासून तुमचा पहिला राग सुरू होतो.
+Now 10 minutes of riyaaz, and come back tomorrow for day 2: your hum opens into a full, singing sound.|अब 10 मिनट रियाज़, और कल दिन 2 के लिए आएँ: आपकी गुनगुनाहट खुली आवाज़ बनेगी।|आता 10 मिनिटे रियाज, आणि उद्या दिवस 2 साठी या: तुमचे गुणगुणणे खुल्या आवाजात बदलेल.
+Sing day 1 again now, or come back tomorrow with a rested voice.|दिन 1 अभी फिर गाएँ, या कल ताज़ी आवाज़ के साथ आएँ।|दिवस 1 आत्ताच पुन्हा गा, किंवा उद्या ताज्या आवाजाने या.
+Practise it: Long Sa, 3 minutes|अभ्यास करें: लंबा सा, 3 मिनट|सराव करा: लांब सा, 3 मिनिटे
+Begin with these|इनसे शुरू करें|यांपासून सुरुवात करा
+Makes your voice steady|आवाज़ को स्थिर बनाता है|आवाज स्थिर करतो
+The harmonium holds your Sa, one long note at a time.|हारमोनियम आपका सा बजाता है, एक बार में एक लंबा सुर।|हार्मोनियम तुमचा सा धरते, एका वेळी एक लांब स्वर.
+Sing aa on the same note. Stay until it fades.|उसी सुर पर आ गाएँ। सुर के मिटने तक टिकें।|त्याच स्वरावर आ गा. तो विरेपर्यंत राहा.
+The seven notes, going up|सात सुर, ऊपर जाते हुए|सात स्वर, वर जाताना
+The harmonium climbs from your Sa to the high Sa.|हारमोनियम आपके सा से ऊँचे सा तक चढ़ता है।|हार्मोनियम तुमच्या सा पासून वरच्या सा पर्यंत चढते.
+Sing the names as they light up: Sa Re Ga Ma Pa Dha Ni Sa.|नाम चमकें तो गाएँ: सा रे ग म प ध नि सा।|नावे उजळतील तशी गा: सा रे ग म प ध नि सा.
+The seven notes, coming down|सात सुर, नीचे आते हुए|सात स्वर, खाली येताना
+The harmonium comes down from the high Sa to your Sa.|हारमोनियम ऊँचे सा से आपके सा तक उतरता है।|हार्मोनियम वरच्या सा पासून तुमच्या सा पर्यंत उतरते.
+Sing the names as they light up: Sa Ni Dha Pa Ma Ga Re Sa.|नाम चमकें तो गाएँ: सा नि ध प म ग रे सा।|नावे उजळतील तशी गा: सा नि ध प म ग रे सा.
+Up and down, one after the other|ऊपर और नीचे, एक के बाद एक|वर आणि खाली, एकामागून एक
+Sing the names as they light up. Up, and home again.|नाम चमकें तो गाएँ। ऊपर, और फिर घर वापस।|नावे उजळतील तशी गा. वर, आणि परत घरी.
+Sing the names as they light up.|नाम चमकें तो गाएँ।|नावे उजळतील तशी गा.
+Your ear|आपका कान|तुमचा कान
+Hear which way the notes move|सुनें कि सुर किधर जाते हैं|स्वर कुठे जातात ते ऐका
+You hear two notes, one after the other.|आप एक के बाद एक दो सुर सुनते हैं।|तुम्ही एकामागून एक दोन स्वर ऐकता.
+Tap Up if the second note is higher. Tap Down if it is lower.|दूसरा सुर ऊँचा हो तो ऊपर दबाएँ। नीचा हो तो नीचे दबाएँ।|दुसरा स्वर वरचा असेल तर वर दाबा. खालचा असेल तर खाली दाबा.
+Know a note by its sound|सुर को उसकी आवाज़ से पहचानें|स्वर त्याच्या आवाजावरून ओळखा
+You hear your Sa, and then one more note.|आप अपना सा सुनते हैं, फिर एक और सुर।|तुम्ही तुमचा सा ऐकता, मग आणखी एक स्वर.
+Tap the name of the second note.|दूसरे सुर का नाम दबाएँ।|दुसऱ्या स्वराचे नाव दाबा.
+Low notes, kharaj|नीचे के सुर, खरज|खालचे स्वर, खर्ज
+Gives your voice depth|आवाज़ को गहराई देता है|आवाजाला खोली देतो
+The harmonium goes two steps below your Sa and comes back.|हारमोनियम सा से दो सुर नीचे जाकर लौटता है।|हार्मोनियम सा च्या दोन स्वर खाली जाऊन परत येते.
+Sing softly. Stop going down where it feels tight.|धीमे गाएँ। जहाँ कसाव लगे, वहाँ और नीचे न जाएँ।|हळू गा. जिथे ताण वाटेल, तिथून आणखी खाली जाऊ नका.
+The notes on an open aa|खुले आ पर सुर|खुल्या आकारात स्वर
+The harmonium plays aaroh and avaroh.|हारमोनियम आरोह और अवरोह बजाता है।|हार्मोनियम आरोह आणि अवरोह वाजवते.
+Sing every note on aa. Only think the names.|हर सुर आ में गाएँ। नाम केवल मन में सोचें।|प्रत्येक स्वर आकारात गा. नावे फक्त मनात आणा.
+Alankars, patterns of notes|अलंकार, सुरों के नमूने|अलंकार, स्वरांचे नमुने
+A small pattern climbs, and comes down again.|एक छोटा नमूना चढ़ता है और फिर उतरता है।|एक छोटा नमुना चढतो आणि पुन्हा उतरतो.
+Sing each name twice, the second one as clear as the first.|हर नाम दो बार गाएँ, दूसरा भी पहले जितना साफ़।|प्रत्येक नाव दोनदा गा, दुसरे पहिल्याइतकेच स्पष्ट.
+Three notes, one step higher each time|तीन सुर, हर बार एक सुर ऊपर से|तीन स्वर, प्रत्येक वेळी एक स्वर वरून
+Three notes climb. Then again, from one note higher.|तीन सुर चढ़ते हैं। फिर वही, एक सुर ऊपर से।|तीन स्वर चढतात. मग पुन्हा, एक स्वर वरून.
+Sing the names. Begin each group clearly.|नाम गाएँ। हर समूह साफ़ शुरू करें।|नावे गा. प्रत्येक गट स्पष्ट सुरू करा.
+Four notes at a time|एक बार में चार सुर|एका वेळी चार स्वर
+Four notes climb. Then again, from one note higher.|चार सुर चढ़ते हैं। फिर वही, एक सुर ऊपर से।|चार स्वर चढतात. मग पुन्हा, एक स्वर वरून.
+Sing the names, as evenly as you can.|नाम गाएँ, जितना हो सके एक-सा।|नावे गा, शक्य तितके एकसारखे.
+Skip one note|एक सुर छोड़ें|एक स्वर सोडा
+The harmonium jumps over a note each time.|हारमोनियम हर बार एक सुर छोड़कर जाता है।|हार्मोनियम प्रत्येक वेळी एक स्वर ओलांडते.
+Aim for the note before you sing it.|गाने से पहले सुर पर ध्यान लाएँ।|गाण्याआधी स्वर मनात आणा.
+Two notes swing, then the third one opens.|दो सुर झूलते हैं, फिर तीसरा खुलता है।|दोन स्वर झुलतात, मग तिसरा खुलतो.
+Swing lightly, and rest on the long note.|हल्के झूलें, और लंबे सुर पर ठहरें।|हलकेच झुला, आणि लांब स्वरावर थांबा.
+One note more each time|हर बार एक सुर ज़्यादा|प्रत्येक वेळी एक स्वर जास्त
+The line grows by one note, and always comes home to Sa.|पंक्ति एक-एक सुर बढ़ती है, और हमेशा सा पर लौटती है।|ओळ एकेका स्वराने वाढते, आणि नेहमी सा वर परत येते.
+Sing the names, and land softly on Sa.|नाम गाएँ, और धीरे से सा पर आएँ।|नावे गा, आणि अलगद सा वर या.
+Its own aaroh and avaroh|इसके अपने आरोह और अवरोह|याचे स्वतःचे आरोह आणि अवरोह
+The harmonium walks through the five notes of Bhupali.|हारमोनियम भूपाली के पाँच सुर बजाता है।|हार्मोनियम भूपाळीचे पाच स्वर वाजवते.
+The harmonium walks through the notes of Yaman.|हारमोनियम यमन के सुर बजाता है।|हार्मोनियम यमनचे स्वर वाजवते.
+The harmonium walks through the notes of Kafi.|हारमोनियम काफ़ी के सुर बजाता है।|हार्मोनियम काफीचे स्वर वाजवते.
+Taans|तानें|ताना
+The notes of a run, slowly first|तान के सुर, पहले धीरे|तानेचे स्वर, आधी हळू
+The harmonium plays the notes of a run in Bhupali, slowly.|हारमोनियम भूपाली की एक तान के सुर धीरे बजाता है।|हार्मोनियम भूपाळीतील एका तानेचे स्वर हळू वाजवते.
+Sing on aa, light, never loud.|आ में गाएँ, हल्के, कभी ज़ोर से नहीं।|आकारात गा, हलके, कधीही जोरात नाही.
+What you do|आप क्या करेंगे|तुम्ही काय कराल
+What happens|क्या होगा|काय होईल
+What we do|हम क्या करेंगे|आपण काय करू
+How it helps your singing|इससे गायन में क्या मदद मिलेगी|याने गाण्याला काय मदत होते
+Show me how|कैसे करना है, दिखाएँ|कसे करायचे ते दाखवा
+of 10 min|10 मिनट में से|10 मिनिटांपैकी
+Guided riyaaz|साथ-साथ रियाज़|मार्गदर्शित रियाज
+Tap a length. Sadhana leads you through Long Sa, aaroh and avaroh, one after the other.|समय चुनें। साधना आपको लंबा सा, आरोह और अवरोह एक के बाद एक कराता है।|वेळ निवडा. साधना तुमच्याकडून लांब सा, आरोह आणि अवरोह एकामागून एक करून घेते.
+Or choose one exercise|या एक अभ्यास चुनें|किंवा एक सराव निवडा
+Riyaaz today|आज का रियाज़|आजचा रियाज
+Before day 2|दिन 2 से पहले|दिवस 2 आधी
+Ready for day 2|दिन 2 के लिए तैयार|दिवस 2 साठी तयार
+Practise at least 10 minutes. In one go, or in parts.|कम से कम 10 मिनट रियाज़ करें। एक साथ या टुकड़ों में।|किमान 10 मिनिटे रियाज करा. एकाच वेळी किंवा तुकड्यांत.
+Practise {n} more minutes. In one go, or in parts.|{1} मिनट और रियाज़ करें। एक साथ या टुकड़ों में।|आणखी {1} मिनिटे रियाज करा. एकाच वेळी किंवा तुकड्यांत.
+Practise 1 more minute. In one go, or in parts.|1 मिनट और रियाज़ करें।|आणखी 1 मिनिट रियाज करा.
+Your riyaaz is done. More is always welcome.|आपका रियाज़ पूरा हुआ। और करें तो और अच्छा।|तुमचा रियाज पूर्ण झाला. आणखी केला तर उत्तमच.
+Opens on day {n}|दिन {1} को खुलेगा|दिवस {1} ला उघडेल
+{n} more minutes|{1} मिनट और|आणखी {1} मिनिटे
+1 more minute|1 मिनट और|आणखी 1 मिनिट
+, and your riyaaz for today is complete. Do them now, or later today.|, फिर आज का रियाज़ पूरा। अभी करें या आज ही बाद में।|, आणि आजचा रियाज पूर्ण. आत्ता करा किंवा आजच नंतर.
+, and you are ready for day 2. Do them now, or later today.|, फिर आप दिन 2 के लिए तैयार। अभी करें या आज ही बाद में।|, आणि तुम्ही दिवस 2 साठी तयार. आत्ता करा किंवा आजच नंतर.
+Rest your voice now, and drink some water.|अब आवाज़ को आराम दें और थोड़ा पानी पिएँ।|आता आवाजाला विश्रांती द्या आणि थोडे पाणी प्या.
+Your riyaaz for today is complete.|आज का रियाज़ पूरा हुआ।|आजचा रियाज पूर्ण झाला.
+You are ready for day 2.|आप दिन 2 के लिए तैयार हैं।|तुम्ही दिवस 2 साठी तयार आहात.
+All riyaaz|सभी रियाज़|सर्व रियाज
+Last question|आखिरी सवाल|शेवटचा प्रश्न
+Tap the answer|जवाब दबाएँ|उत्तर दाबा
+Only listen. Two notes are coming.|केवल सुनें। दो सुर आ रहे हैं।|फक्त ऐका. दोन स्वर येत आहेत.
+The first note was Sa. Which one was the second?|पहला सुर सा था। दूसरा कौन-सा था?|पहिला स्वर सा होता. दुसरा कोणता होता?
+It went up|ऊपर गया|वर गेला
+It came down|नीचे आया|खाली आला
+Listen once more, and watch the two circles.|एक बार और सुनें, और दोनों घेरे देखें।|आणखी एकदा ऐका, आणि दोन्ही वर्तुळे पाहा.
+You learn this on day {n}. Until then, practise aaroh and avaroh.|यह आप दिन {1} को सीखेंगे। तब तक आरोह और अवरोह का रियाज़ करें।|हे तुम्ही दिवस {1} ला शिकाल. तोपर्यंत आरोह आणि अवरोहाचा रियाज करा.
+Sit easily. Then begin.|आराम से बैठें। फिर शुरू करें।|निवांत बसा. मग सुरू करा.
+Five short parts: Long Sa, aaroh, avaroh, both together, and Sa again. The tanpura plays all the time.|पाँच छोटे भाग: लंबा सा, आरोह, अवरोह, दोनों साथ, और फिर सा। तानपूरा पूरे समय बजता है।|पाच छोटे भाग: लांब सा, आरोह, अवरोह, दोन्ही एकत्र, आणि पुन्हा सा. तानपुरा सतत वाजतो.
+Listen to both notes.|दोनों सुर सुनें।|दोन्ही स्वर ऐका.
+I am 18 or older. I agree that Sadhana keeps my name, email, lessons and singing measurements, to save my progress.|मेरी उम्र 18 या उससे ज़्यादा है। मैं सहमत हूँ कि मेरी प्रगति सेव करने के लिए साधना मेरा नाम, ईमेल, पाठ और गायन के माप रखे।|माझे वय 18 किंवा अधिक आहे. माझी प्रगती सेव्ह करण्यासाठी साधनाने माझे नाव, ईमेल, धडे आणि गायनाची मोजमापे ठेवावीत, याला माझी संमती आहे.
+I am the parent or guardian. I agree that Sadhana keeps the name, email, and my child’s lessons and singing measurements, to save the progress.|मैं माता-पिता या अभिभावक हूँ। मैं सहमत हूँ कि प्रगति सेव करने के लिए साधना नाम, ईमेल और मेरे बच्चे के पाठ व गायन के माप रखे।|मी पालक आहे. प्रगती सेव्ह करण्यासाठी साधनाने नाव, ईमेल आणि माझ्या मुलाचे धडे व गायनाची मोजमापे ठेवावीत, याला माझी संमती आहे.
+Your email|आपका ईमेल|तुमचा ईमेल
+Count my practice minutes too, to make Sadhana better. This is optional.|साधना को बेहतर बनाने के लिए मेरे रियाज़ के मिनट भी गिनें। यह आपकी मर्ज़ी है।|साधना चांगले करण्यासाठी माझ्या रियाजाची मिनिटेही मोजा. हे ऐच्छिक आहे.
+Free, and no password. Here are the|मुफ़्त, और पासवर्ड नहीं। यहाँ हैं|मोफत, आणि पासवर्ड नाही. इथे आहेत
+I am under 18|मेरी उम्र 18 से कम है|माझे वय 18 पेक्षा कमी आहे
+Save your progress.|अपनी प्रगति सेव करें।|तुमची प्रगती सेव्ह करा.
+Type the code.|कोड लिखें।|कोड लिहा.
+The numbers from the email|ईमेल से मिले अंक|ईमेलमधील अंक
+Not there yet? It can take a minute. Look in spam too.|अभी नहीं आया? एक मिनट लग सकता है। स्पैम में भी देखें।|अजून आला नाही? एक मिनिट लागू शकते. स्पॅममध्येही पाहा.
+Saved.|सेव हो गया।|सेव्ह झाले.
+Your Sa and your progress now come with you, also to a new phone.|आपका सा और आपकी प्रगति अब आपके साथ रहेंगे, नए फ़ोन पर भी।|तुमचा सा आणि तुमची प्रगती आता तुमच्यासोबत राहतील, नव्या फोनवरही.
+What may we call you? (optional)|हम आपको क्या कहकर बुलाएँ? (वैकल्पिक)|आम्ही तुम्हाला काय म्हणू? (ऐच्छिक)
+{n} seconds on your note|आपके सुर पर {1} सेकंड|तुमच्या स्वरावर {1} सेकंद
+Keep what you found today.|आज जो पाया, उसे सँभालें।|आज जे सापडले ते जपून ठेवा.
+We sent it to {}.|हमने इसे {1} पर भेजा है।|आम्ही तो {1} वर पाठवला आहे.
+Test version: no email is sent. Your code is {n}|टेस्ट संस्करण: ईमेल नहीं भेजा जाता। आपका कोड {1} है|चाचणी आवृत्ती: ईमेल पाठवला जात नाही. तुमचा कोड {1} आहे
+Before day 2: riyaaz.|दिन 2 से पहले: रियाज़।|दिवस 2 आधी: रियाज.
+You are ready for day 2, {}.|आप दिन 2 के लिए तैयार हैं, {1}।|तुम्ही दिवस 2 साठी तयार आहात, {1}.
+What it is|यह क्या है|हे काय आहे
+Riyaaz is daily practice. It makes your voice steady, and your ear sure.|रियाज़ यानी रोज़ का अभ्यास। इससे आवाज़ स्थिर और कान पक्का होता है।|रियाज म्हणजे रोजचा सराव. याने आवाज स्थिर आणि कान पक्का होतो.
+At least 10 minutes, better 20.|कम से कम 10 मिनट, 20 हों तो बेहतर।|किमान 10 मिनिटे, 20 असतील तर उत्तम.
+In one go or in parts, today or tomorrow.|एक साथ या टुकड़ों में, आज या कल।|एकाच वेळी किंवा तुकड्यांत, आज किंवा उद्या.
+Then begin day 2.|फिर दिन 2 शुरू करें।|मग दिवस 2 सुरू करा.
+Go to day 2|दिन 2 पर जाएँ|दिवस 2 वर जा
+Your progress is only on this phone for now. You can save it at any time.|आपकी प्रगति अभी केवल इस फ़ोन पर है। आप इसे कभी भी सेव कर सकते हैं।|तुमची प्रगती सध्या फक्त या फोनवर आहे. तुम्ही ती कधीही सेव्ह करू शकता.
+Please tick the first box. We cannot save without it.|कृपया पहले बॉक्स पर निशान लगाएँ। इसके बिना सेव नहीं कर सकते।|कृपया पहिल्या चौकटीत खूण करा. त्याशिवाय सेव्ह करता येत नाही.
+Please type all the numbers of the code.|कृपया कोड के सभी अंक लिखें।|कृपया कोडचे सर्व अंक लिहा.
+Your progress is here. You are on day {n}.|आपकी प्रगति यहाँ है। आप दिन {1} पर हैं।|तुमची प्रगती इथे आहे. तुम्ही दिवस {1} वर आहात.
+A new code is on its way.|नया कोड आ रहा है।|नवा कोड येत आहे.
+Please give the phone to a parent or guardian.|कृपया फ़ोन माता-पिता या अभिभावक को दें।|कृपया फोन पालकांकडे द्या.
+Time left|बचा समय|उरलेला वेळ
+Last one|आखिरी|शेवटचे
+Last note|आखिरी सुर|शेवटचा स्वर
+Opens after sign up|साइन अप के बाद खुलेगा|साइन अप नंतर उघडेल
+Opens after sign up.|साइन अप के बाद खुलेगा।|साइन अप नंतर उघडेल.
+Now you alone|अब आप अकेले|आता तुम्ही एकटे
+You hear a note. Then you sing it without the harmonium.|आप एक सुर सुनते हैं। फिर उसे हारमोनियम के बिना गाते हैं।|तुम्ही एक स्वर ऐकता. मग तो हार्मोनियमशिवाय गाता.
+One note at a time, up and then down.|एक बार में एक सुर, पहले ऊपर फिर नीचे।|एका वेळी एक स्वर, आधी वर मग खाली.
+One note at a time|एक बार में एक सुर|एका वेळी एक स्वर
+You sing each note alone, and you see how close you are.|आप हर सुर अकेले गाते हैं, और देखते हैं कि कितने पास हैं।|तुम्ही प्रत्येक स्वर एकट्याने गाता, आणि किती जवळ आहात ते पाहता.
+Hum your Sa, aaroh and avaroh|अपना सा, आरोह और अवरोह|तुमचा सा, आरोह आणि अवरोह
+More|और|आणखी
+Film songs and our own|फ़िल्मी गाने और हमारे अपने|चित्रपटगीते आणि आमची स्वतःची
+Hear and sing twelve|बारह सुनें और गाएँ|बारा ऐका आणि गा
+See the note you sing|जो सुर गाएँ, उसे देखें|तुम्ही गाता तो स्वर पाहा
+Play the notes yourself|सुर खुद बजाएँ|स्वर स्वतः वाजवा
+You have sung the whole course|आपने पूरा कोर्स गा लिया|तुम्ही पूर्ण कोर्स गायलात
+Keep your voice warm with riyaaz, or sing any day again.|रियाज़ से आवाज़ तैयार रखें, या कोई भी दिन फिर गाएँ।|रियाजाने आवाज तयार ठेवा, किंवा कोणताही दिवस पुन्हा गा.
+{n} parts, about {n} minutes. Each part tells you what to do.|{1} भाग, लगभग {2} मिनट। हर भाग बताता है कि क्या करना है।|{1} भाग, सुमारे {2} मिनिटे. काय करायचे ते प्रत्येक भाग सांगतो.
+Continue: day {n}|जारी रखें: दिन {1}|पुढे चला: दिवस {1}
+See my last result|मेरा पिछला नतीजा देखें|माझा मागचा निकाल पाहा
+{n} more minutes today.|आज {1} मिनट और।|आज आणखी {1} मिनिटे.
+{n} more minute today.|आज {1} मिनट और।|आज आणखी {1} मिनिट.
+Best before day 2: at least 10 minutes.|दिन 2 से पहले अच्छा रहेगा: कम से कम 10 मिनट।|दिवस 2 आधी चांगले: किमान 10 मिनिटे.
+Done for today. Well sung.|आज का पूरा हुआ। अच्छा गाया।|आजचे पूर्ण. छान गायलात.
+What you do in day {n}|दिन {1} में आप क्या करेंगे|दिवस {1} मध्ये तुम्ही काय कराल
+Free, with your email. No password.|मुफ़्त, आपके ईमेल से। पासवर्ड नहीं।|मोफत, तुमच्या ईमेलने. पासवर्ड नाही.
+73 days, ten minutes a day|73 दिन, रोज़ दस मिनट|73 दिवस, रोज दहा मिनिटे
+Complete one day, and the next one opens. You are on|एक दिन पूरा करें, अगला खुल जाएगा। आप यहाँ हैं:|एक दिवस पूर्ण करा, पुढचा उघडेल. तुम्ही इथे आहात:
+Opens after day {n} and sign up|दिन {1} और साइन अप के बाद खुलेगा|दिवस {1} आणि साइन अप नंतर उघडेल
+Opens after day {n}|दिन {1} के बाद खुलेगा|दिवस {1} नंतर उघडेल
+Day {n}. Complete day {n} first|दिन {1}। पहले दिन {2} पूरा करें|दिवस {1}. आधी दिवस {2} पूर्ण करा
+Day {n}, about {n} minutes|दिन {1}, लगभग {2} मिनट|दिवस {1}, सुमारे {2} मिनिटे
+Day {n} of 73. {}|73 में से दिन {1}। {2}|73 पैकी दिवस {1}. {2}
+Day {n} of 73|73 में से दिन {1}|73 पैकी दिवस {1}
+This is day {n} of 73.|यह 73 में से दिन {1} है।|हा 73 पैकी दिवस {1} आहे.
+Good morning. This is day {n} of 73.|सुप्रभात। यह 73 में से दिन {1} है।|सुप्रभात. हा 73 पैकी दिवस {1} आहे.
+Good afternoon. This is day {n} of 73.|नमस्ते। यह 73 में से दिन {1} है।|नमस्कार. हा 73 पैकी दिवस {1} आहे.
+Good evening. This is day {n} of 73.|शुभ संध्या। यह 73 में से दिन {1} है।|शुभ संध्याकाळ. हा 73 पैकी दिवस {1} आहे.
+You know your Sa, and you have heard aaroh and avaroh.|आप अपना सा जानते हैं, और आरोह व अवरोह सुन चुके हैं।|तुम्हाला तुमचा सा माहीत आहे, आणि तुम्ही आरोह व अवरोह ऐकलेत.
+At the end:|अंत में:|शेवटी:
+At the end: {}|अंत में: {1}|शेवटी: {1}
+Sign up, it is free|साइन अप करें, यह मुफ़्त है|साइन अप करा, हे मोफत आहे
+Begin day {n}|दिन {1} शुरू करें|दिवस {1} सुरू करा
+It is free, and there is no password.|यह मुफ़्त है, और पासवर्ड नहीं है।|हे मोफत आहे, आणि पासवर्ड नाही.
+Type your email, then the code we send you. It takes about a minute.|अपना ईमेल लिखें, फिर हमारा भेजा कोड। लगभग एक मिनट लगता है।|तुमचा ईमेल लिहा, मग आम्ही पाठवलेला कोड. साधारण एक मिनिट लागते.
+The first seven days are open for everyone. The other days and our own songs open after sign up.|पहले सात दिन सबके लिए खुले हैं। बाकी दिन और हमारे अपने गाने साइन अप के बाद खुलते हैं।|पहिले सात दिवस सर्वांसाठी खुले आहेत. बाकीचे दिवस आणि आमची स्वतःची गाणी साइन अप नंतर उघडतात.
+The first seven days are open for everyone. Our own songs open after sign up.|पहले सात दिन सबके लिए खुले हैं। हमारे अपने गाने साइन अप के बाद खुलते हैं।|पहिले सात दिवस सर्वांसाठी खुले आहेत. आमची स्वतःची गाणी साइन अप नंतर उघडतात.
+Locked until you complete day {n}|दिन {1} पूरा होने तक बंद|दिवस {1} पूर्ण होईपर्यंत बंद
+You are on|आप यहाँ हैं:|तुम्ही इथे आहात:
+day {n}, {}|दिन {1}, {2}|दिवस {1}, {2}
+day {n}|दिन {1}|दिवस {1}
+days {n} to {n}|दिन {1} से {2}|दिवस {1} ते {2}
+day {n} and day {n}|दिन {1} और दिन {2}|दिवस {1} आणि दिवस {2}
+First complete|पहले पूरा करें:|आधी पूर्ण करा:
+Go to day {n}|दिन {1} पर जाएँ|दिवस {1} वर जा
+Sing songs in each raag|हर राग में गाने गाएँ|प्रत्येक रागात गाणी गा
+Our own songs teach you line by line. The film songs are based on the same raag, and open on YouTube.|हमारे अपने गाने पंक्ति दर पंक्ति सिखाते हैं। फ़िल्मी गाने उसी राग पर आधारित हैं और YouTube पर खुलते हैं।|आमची स्वतःची गाणी ओळीओळीने शिकवतात. चित्रपटगीते त्याच रागावर आधारित आहेत आणि YouTube वर उघडतात.
+Our own song, line by line|हमारा अपना गाना, पंक्ति दर पंक्ति|आमचे स्वतःचे गाणे, ओळीओळीने
+Learn it|सीखें|शिका
+How do you want to sing it?|आप इसे कैसे गाना चाहेंगे?|तुम्हाला हे कसे गायचे आहे?
+In note names|सुरों के नाम से|स्वरांच्या नावांनी
+Line by line, slowly|पंक्ति दर पंक्ति, धीरे|ओळीओळीने, हळू
+With its words|बोलों के साथ|बोलांसह
+Twelve raags|बारह राग|बारा राग
+All twelve raags|सभी बारह राग|सर्व बारा राग
+A raag is a family of notes with its own mood. Tap one to hear it. You learn the first three in the course.|राग सुरों का परिवार है, जिसका अपना भाव होता है। सुनने के लिए एक दबाएँ। पहले तीन आप कोर्स में सीखते हैं।|राग म्हणजे स्वतःचा भाव असलेले स्वरांचे कुटुंब. ऐकण्यासाठी एक दाबा. पहिले तीन तुम्ही कोर्समध्ये शिकता.
+It rests on|यह ठहरता है:|तो थांबतो:
+Listen, then sing with it|सुनें, फिर साथ गाएँ|ऐका, मग सोबत गा
+Its own phrase, pakad|इसकी अपनी पहचान, पकड़|याची स्वतःची ओळख, पकड
+With the tanpura, your own way|तानपूरे के साथ, अपने ढंग से|तानपुऱ्यासोबत, तुमच्या पद्धतीने
+Your voice, day by day|आपकी आवाज़, दिन-ब-दिन|तुमचा आवाज, दिवसेंदिवस
+{n} of 73|73 में से {1}|73 पैकी {1}
+days done|दिन पूरे|दिवस पूर्ण
+of riyaaz today|आज का रियाज़|आजचा रियाज
+{n} days in a row. Well done.|लगातार {1} दिन। शाबाश।|सलग {1} दिवस. शाब्बास.
+Open your calendar|अपना कैलेंडर खोलें|तुमचे कॅलेंडर उघडा
+Your recordings|आपकी रिकॉर्डिंग|तुमची रेकॉर्डिंग
+On day 3 you record your Sa for the first time. Here you will hear how far you have come.|दिन 3 को आप पहली बार अपना सा रिकॉर्ड करते हैं। यहाँ आप सुनेंगे कि आप कितना आगे आए हैं।|दिवस 3 ला तुम्ही पहिल्यांदा तुमचा सा रेकॉर्ड करता. तुम्ही किती पुढे आलात ते इथे ऐकू येईल.
+{n} of {n} reached|{2} में से {1} पाए|{2} पैकी {1} मिळवल्या
+Every session|हर रियाज़|प्रत्येक रियाज
+Steadiness, beat, listening and more|स्थिरता, ताल, सुनना और बहुत कुछ|स्थिरता, ताल, ऐकणे आणि बरेच काही
+Tap the button, then sing or hum one steady note. The dot stands in the middle when you are in tune.|बटन दबाएँ, फिर एक स्थिर सुर गाएँ या गुनगुनाएँ। सुर में होने पर बिंदु बीच में रहता है।|बटण दाबा, मग एक स्थिर स्वर गा किंवा गुणगुणा. सुरात असाल तेव्हा ठिपका मध्ये राहतो.
+too low|बहुत नीचा|फार खाली
+too high|बहुत ऊँचा|फार वर
+Tap a key to hear the note. Your Sa is {}. Try aaroh: go from the left to the right.|सुर सुनने के लिए पट्टी दबाएँ। आपका सा {1} है। आरोह आज़माएँ: बाएँ से दाएँ जाएँ।|स्वर ऐकण्यासाठी पट्टी दाबा. तुमचा सा {1} आहे. आरोह वाजवून पाहा: डावीकडून उजवीकडे जा.
+Play the tanpura with it|साथ में तानपूरा बजाएँ|सोबत तानपुरा वाजवा
+Your Sa should feel as easy as talking. Tap lower or higher, and hum it.|आपका सा बोलने जितना आसान लगना चाहिए। नीचे या ऊपर दबाएँ, और गुनगुनाएँ।|तुमचा सा बोलण्याइतका सोपा वाटला पाहिजे. खाली किंवा वर दाबा, आणि गुणगुणा.
+Hum again to find it|इसे ढूँढने के लिए फिर गुनगुनाएँ|तो शोधण्यासाठी पुन्हा गुणगुणा
+Signed in|साइन इन हैं|साइन इन आहात
+Your progress is saved|आपकी प्रगति सेव है|तुमची प्रगती सेव्ह आहे
+Free, saves your progress|मुफ़्त, आपकी प्रगति सेव करता है|मोफत, तुमची प्रगती सेव्ह करते
+With the email you used before|पहले वाले ईमेल से|आधीच्या ईमेलने
+Account and reminders|खाता और रिमाइंडर|खाते आणि रिमाइंडर
+Membership, reminders, sign out|सदस्यता, रिमाइंडर, साइन आउट|सदस्यत्व, रिमाइंडर, साइन आउट
+Loudness, and the microphone|आवाज़ कितनी तेज़, और माइक|आवाजाची पातळी, आणि माइक
+What Sadhana keeps, and why|साधना क्या रखता है, और क्यों|साधना काय ठेवते, आणि का
+Put Sadhana on your phone|साधना को अपने फ़ोन पर लगाएँ|साधना तुमच्या फोनवर ठेवा
+It opens from its own icon|यह अपने आइकन से खुलता है|ते स्वतःच्या आयकॉनवरून उघडते
+Ask or report something|कुछ पूछें या बताएँ|काही विचारा किंवा कळवा
+We answer you in the app|हम ऐप में जवाब देते हैं|आम्ही अ‍ॅपमध्ये उत्तर देतो
+Hum the same note, lips closed:|वही सुर गुनगुनाएँ, होंठ बंद:|तोच स्वर गुणगुणा, ओठ बंद:
+mmm|म्म्म|म्म्म
+Begin with mmm, then open your mouth:|म्म्म से शुरू करें, फिर मुँह खोलें:|म्म्म ने सुरू करा, मग तोंड उघडा:
+aa|आ|आ
+ee|ई|ई
+oo|ऊ|ऊ
+Sing its name:|इसका नाम गाएँ:|याचे नाव गा:
+Saa|सा|सा
+, and hold the note.|, और सुर पर टिके रहें।|, आणि स्वर धरून ठेवा.
+The harmonium is quiet now. Keep the note on|हारमोनियम अब चुप है। सुर को इस पर टिकाएँ:|हार्मोनियम आता शांत आहे. स्वर यावर धरा:
+: soft, a little fuller, and soft again.|: धीमे, थोड़ा भरा हुआ, और फिर धीमे।|: हळू, थोडा भरीव, आणि पुन्हा हळू.
+. Only your mouth moves.|। केवल मुँह हिलता है।|. फक्त तोंड हलते.
+, slide up to Re like a swing, and come home to Sa.|, झूले की तरह रे तक जाएँ और सा पर लौटें।|, झोपाळ्यासारखे रे पर्यंत जा आणि सा वर परत या.
+, as long as you hear it.|, जब तक सुनाई दे।|, ऐकू येईपर्यंत.
+Sing every note on|हर सुर इस पर गाएँ:|प्रत्येक स्वर यावर गा:
+Now it is yours.|अब यह आपका है।|आता हा तुमचा आहे.
+Only listen to|केवल सुनें:|फक्त ऐका:
+The harmonium is quiet now. Sing|हारमोनियम अब चुप है। गाएँ:|हार्मोनियम आता शांत आहे. गा:
+Only listen. First you hear Sa, then one more note.|केवल सुनें। पहले सा, फिर एक और सुर।|फक्त ऐका. आधी सा, मग आणखी एक स्वर.
+Only listen.|केवल सुनें।|फक्त ऐका.
+Yes, {}|हाँ, {1}|हो, {1}
+It was {}|यह {1} था|तो {1} होता
+Listen once more.|एक बार और सुनें।|आणखी एकदा ऐका.
+I have heard them|मैंने सुन लिए|ऐकून झाले
+Sing any of these notes, in any order. The note you sing lights up.|इनमें से कोई भी सुर, किसी भी क्रम में गाएँ। जो गाएँगे वह चमकेगा।|यातील कोणताही स्वर, कोणत्याही क्रमाने गा. तुम्ही गाल तो उजळेल.
+I have sung enough|मैंने काफ़ी गा लिया|पुरेसे गाऊन झाले
+The microphone is off, so nothing can be recorded now. You can do this part later.|माइक बंद है, इसलिए अभी रिकॉर्ड नहीं हो सकता। यह भाग बाद में कर सकते हैं।|माइक बंद आहे, म्हणून आत्ता रेकॉर्ड होणार नाही. हा भाग नंतर करू शकता.
+Nobody else hears this.|इसे और कोई नहीं सुनता।|हे इतर कोणी ऐकत नाही.
+Start recording|रिकॉर्डिंग शुरू करें|रेकॉर्डिंग सुरू करा
+Stop recording|रिकॉर्डिंग रोकें|रेकॉर्डिंग थांबवा
+This is your voice today. It stays on this phone.|यह आज की आपकी आवाज़ है। यह इसी फ़ोन पर रहती है।|हा आजचा तुमचा आवाज. तो याच फोनवर राहतो.
+This is your voice today. It could not be saved on this phone.|यह आज की आपकी आवाज़ है। यह इस फ़ोन पर सेव नहीं हो सकी।|हा आजचा तुमचा आवाज. तो या फोनवर सेव्ह होऊ शकला नाही.
+Tap a day, and hear how your voice has grown.|एक दिन दबाएँ और सुनें कि आपकी आवाज़ कितनी बढ़ी है।|एक दिवस दाबा आणि तुमचा आवाज किती वाढला ते ऐका.
+You have not recorded yourself yet. Next time your recordings wait here.|आपने अभी कुछ रिकॉर्ड नहीं किया। अगली बार आपकी रिकॉर्डिंग यहाँ मिलेगी।|तुम्ही अजून काही रेकॉर्ड केले नाही. पुढच्या वेळी तुमची रेकॉर्डिंग इथे मिळेल.
+Kept on this phone only|केवल इस फ़ोन पर|फक्त या फोनवर
+Clap with it|साथ में ताली दें|सोबत टाळी द्या
+Clap on the|ताली दें:|टाळी द्या:
+beats. Wave your hand on the|मात्राओं पर। हाथ हिलाएँ:|मात्रांवर. हात हलवा:
+Only listen, and count the beats.|केवल सुनें, और मात्राएँ गिनें।|फक्त ऐका, आणि मात्रा मोजा.
+Tap a raag to hear it. The last one you tap is yours.|सुनने के लिए राग दबाएँ। आखिरी दबाया हुआ राग आपका है।|ऐकण्यासाठी राग दाबा. शेवटी दाबलेला राग तुमचा.
+This one is mine|यही मेरा है|हाच माझा
+Tap the one you like most today.|आज जो सबसे पसंद हो, उसे दबाएँ।|आज सर्वात आवडेल तो दाबा.
+The tabla plays with you.|तबला आपके साथ बजता है।|तबला तुमच्यासोबत वाजतो.
+The harmonium starts at once.|हारमोनियम तुरंत शुरू होता है।|हार्मोनियम लगेच सुरू होते.
+Take a short rest, and the next note comes.|थोड़ा रुकें, फिर अगला सुर आएगा।|थोडे थांबा, मग पुढचा स्वर येईल.
+If a note is too high, sing it lower, or stay quiet.|कोई सुर बहुत ऊँचा हो, तो नीचे गाएँ या चुप रहें।|एखादा स्वर फार वर असेल, तर खाली गा किंवा शांत राहा.
+You sing the whole thing, as in a small performance.|आप पूरा गाते हैं, जैसे एक छोटी प्रस्तुति में।|तुम्ही पूर्ण गाता, जसे एका छोट्या सादरीकरणात.
+Listen to each line first.|पहले हर पंक्ति सुनें।|आधी प्रत्येक ओळ ऐका.
+Tap Up if the second note is higher, or Down if it is lower.|दूसरा सुर ऊँचा हो तो ऊपर, नीचा हो तो नीचे दबाएँ।|दुसरा स्वर वरचा असेल तर वर, खालचा असेल तर खाली दाबा.
+You hear a short line.|आप एक छोटी पंक्ति सुनते हैं।|तुम्ही एक छोटी ओळ ऐकता.
+Only listen first.|पहले केवल सुनें।|आधी फक्त ऐका.
+Then tap the right name. A wrong tap is fine, you hear it again.|फिर सही नाम दबाएँ। गलत हो तो कोई बात नहीं, आप फिर सुनेंगे।|मग योग्य नाव दाबा. चुकले तरी हरकत नाही, तुम्ही पुन्हा ऐकाल.
+Tap each name to hear it.|सुनने के लिए हर नाम दबाएँ।|ऐकण्यासाठी प्रत्येक नाव दाबा.
+Only listen. You sing later.|केवल सुनें। गाना बाद में है।|फक्त ऐका. गाणे नंतर आहे.
+The tanpura holds your Sa. There is no harmonium to follow.|तानपूरा आपका सा बजाता है। यहाँ हारमोनियम साथ नहीं है।|तानपुरा तुमचा सा धरतो. इथे हार्मोनियम सोबत नाही.
+The name of the note you sing lights up.|जो सुर गाएँगे, उसका नाम चमकेगा।|तुम्ही गाल त्या स्वराचे नाव उजळेल.
+Come home to Sa whenever you like.|जब मन करे सा पर लौटें।|मनाला येईल तेव्हा सा वर परत या.
+Your phone records you for a moment. Only you can hear it.|फ़ोन आपको थोड़ी देर रिकॉर्ड करता है। केवल आप सुन सकते हैं।|फोन तुम्हाला थोडा वेळ रेकॉर्ड करतो. फक्त तुम्हीच ऐकू शकता.
+Sing Sa three times.|सा तीन बार गाएँ।|सा तीन वेळा गा.
+Tap a day.|एक दिन दबाएँ।|एक दिवस दाबा.
+Listen to how your voice has changed.|सुनें कि आपकी आवाज़ कैसे बदली है।|तुमचा आवाज कसा बदलला ते ऐका.
+The tabla plays {}, a circle of {n} beats.|तबला {1} बजाता है, {2} मात्राओं का चक्र।|तबला {1} वाजवतो, {2} मात्रांचे आवर्तन.
+First only listen, and count.|पहले केवल सुनें और गिनें।|आधी फक्त ऐका आणि मोजा.
+You hear three raags. One of them becomes your first performance.|आप तीन राग सुनते हैं। उनमें से एक आपकी पहली प्रस्तुति बनेगा।|तुम्ही तीन राग ऐकता. त्यातील एक तुमचे पहिले सादरीकरण होईल.
+Tap each one and listen.|हर एक को दबाएँ और सुनें।|प्रत्येक दाबा आणि ऐका.
+Keep the one that feels like you.|जो अपना लगे, उसे चुनें।|जो आपला वाटेल तो निवडा.
+Today is light. You sing what you enjoy.|आज हल्का दिन है। जो अच्छा लगे, वह गाएँ।|आजचा दिवस हलका आहे. जे आवडेल ते गा.
+Tap one exercise.|एक अभ्यास दबाएँ।|एक सराव दाबा.
+Follow it as usual.|हमेशा की तरह करें।|नेहमीप्रमाणे करा.
+You sing the parts one after the other, without a stop.|आप भागों को एक के बाद एक, बिना रुके गाते हैं।|तुम्ही भाग एकामागून एक, न थांबता गाता.
+The title shows which part comes now.|शीर्षक बताता है कि अब कौन-सा भाग है।|आता कोणता भाग आहे ते शीर्षक सांगते.
+Follow the lights, and sing with the harmonium.|रोशनी के साथ चलें, और हारमोनियम के साथ गाएँ।|दिव्यांसोबत चला, आणि हार्मोनियमसोबत गा.
+A mistake is fine. Keep going.|गलती हो तो कोई बात नहीं। गाते रहें।|चूक झाली तरी हरकत नाही. गात राहा.
+Skip|छोड़ें|सोडा
+{} song, in note names|{1} की बंदिश, सुरों के नाम से|{1} ची बंदिश, स्वरांच्या नावांनी
+You learn the tune line by line.|आप धुन पंक्ति दर पंक्ति सीखते हैं।|तुम्ही चाल ओळीओळीने शिकता.
+{} song|{1} की बंदिश|{1} ची बंदिश
+You learn the song line by line.|आप बंदिश पंक्ति दर पंक्ति सीखते हैं।|तुम्ही बंदिश ओळीओळीने शिकता.
+The harmonium goes up and down in {}.|हारमोनियम {1} में ऊपर-नीचे जाता है।|हार्मोनियम {1} मध्ये वर-खाली जाते.
+The phrase of {}|{1} की पकड़|{1} ची पकड
+You hear the phrase that names {}.|आप वह टुकड़ा सुनते हैं जिससे {1} पहचाना जाता है।|ज्यावरून {1} ओळखला जातो तो तुकडा तुम्ही ऐकता.
+You hear eight slow lines, one by one.|आप आठ धीमी पंक्तियाँ एक-एक करके सुनते हैं।|तुम्ही आठ संथ ओळी एकेक करून ऐकता.
+Wander, and come back to {}.|घूमें, और {1} पर लौटें।|फिरा, आणि {1} वर परत या.
+Your note is waiting for you.|आपका सुर आपका इंतज़ार कर रहा है।|तुमचा स्वर तुमची वाट पाहत आहे.
+Hear your home note|अपना मूल सुर सुनें|तुमचा मूळ स्वर ऐका
+Three steps, about 10 minutes. Sit somewhere quiet.|तीन चरण, लगभग 10 मिनट। किसी शांत जगह बैठें।|तीन पायऱ्या, सुमारे 10 मिनिटे. शांत जागी बसा.
+There’s music in your mind.|आपके मन में संगीत है।|तुमच्या मनात संगीत आहे.
+Every voice has a home note|हर आवाज़ का एक मूल सुर होता है|प्रत्येक आवाजाचा एक मूळ स्वर असतो
+Hum once, and Sadhana finds yours. Your learning begins from there.|एक बार गुनगुनाएँ, साधना आपका सुर ढूँढ लेगा। सीखना वहीं से शुरू होता है।|एकदा गुणगुणा, साधना तुमचा स्वर शोधेल. शिकणे तिथूनच सुरू होते.
+Hold the phone in front of you, lips closed. Hum mmm until the circle is full.|फ़ोन सामने रखें, होंठ बंद। घेरा पूरा होने तक म्म्म गुनगुनाएँ।|फोन समोर धरा, ओठ बंद. वर्तुळ पूर्ण होईपर्यंत म्म्म गुणगुणा.
+Choose your language|अपनी भाषा चुनें|तुमची भाषा निवडा
+Begin day 1|दिन 1 शुरू करें|दिवस 1 सुरू करा
+Day 1 is free, no account needed|दिन 1 मुफ़्त है, खाते की ज़रूरत नहीं|दिवस 1 मोफत आहे, खात्याची गरज नाही
+Find my home note|मेरा मूल सुर ढूँढें|माझा मूळ स्वर शोधा
+For beginners. Day 1 is free, no account needed|नए सीखने वालों के लिए। दिन 1 मुफ़्त है, खाते की ज़रूरत नहीं|नवशिक्यांसाठी. दिवस 1 मोफत आहे, खात्याची गरज नाही
+Tap the three lines or dots|तीन लकीरें या बिंदु दबाएँ|तीन रेषा किंवा ठिपके दाबा
+Tap Share|Share दबाएँ|Share दाबा
+Tap Add to Home Screen|Add to Home Screen दबाएँ|Add to Home Screen दाबा
+Not there? View More first|नहीं दिखा? पहले View More|दिसत नाही? आधी View More
+Tap Add|Add दबाएँ|Add दाबा
+Then open Sadhana from its icon|फिर साधना को उसके आइकन से खोलें|मग साधना त्याच्या आयकॉनवरून उघडा
+Not working? Go on here|नहीं हो रहा? यहीं आगे बढ़ें|होत नाही? इथेच पुढे चला
+Go on here|यहीं आगे बढ़ें|इथेच पुढे चला
+Four small taps.|बस चार टैप।|फक्त चार टॅप.
+No three lines? Tap the Share sign.|तीन लकीरें नहीं हैं? Share का निशान दबाएँ।|तीन रेषा नाहीत? Share चे चिन्ह दाबा.
+Put Sadhana on your phone.|साधना को अपने फ़ोन पर लगाएँ।|साधना तुमच्या फोनवर ठेवा.
+It opens from its own icon, like any other app.|यह अपने आइकन से खुलता है, किसी भी ऐप की तरह।|ते स्वतःच्या आयकॉनवरून उघडते, इतर अ‍ॅपप्रमाणे.
+Install|इंस्टॉल करें|इन्स्टॉल करा
+Your quiet place is here.|आपकी शांत जगह यहाँ है।|तुमची शांत जागा इथे आहे.
+Sadhana is on your phone now.|साधना अब आपके फ़ोन पर है।|साधना आता तुमच्या फोनवर आहे.
+Close this page, and tap Sadhana among your apps.|यह पेज बंद करें, और अपने ऐप्स में साधना दबाएँ।|हे पान बंद करा, आणि तुमच्या अ‍ॅप्समध्ये साधना दाबा.
+Your Sa. Tap to hear it|आपका सा। सुनने के लिए दबाएँ|तुमचा सा. ऐकण्यासाठी दाबा
+A sample Sa. Tap to hear it|नमूने का सा। सुनने के लिए दबाएँ|नमुन्याचा सा. ऐकण्यासाठी दाबा
+Day {n}, part {n} of {n}|दिन {1}, {3} में से भाग {2}|दिवस {1}, {3} पैकी भाग {2}
+{}, {n} minute|{1}, {2} मिनट|{1}, {2} मिनिट
+More to sing|और गाने के लिए|आणखी गाण्यासाठी
+Hear them, and sing them|सुनें और गाएँ|ऐका आणि गा
+Warm up with the harmonium|हारमोनियम के साथ आवाज़ तैयार करें|हार्मोनियमसोबत आवाज तयार करा
+10 or 20 minutes, also in a raag|10 या 20 मिनट, किसी राग में भी|10 किंवा 20 मिनिटे, एखाद्या रागातही
+Instruments, ear training, alankars with tabla|साज़, कान का अभ्यास, तबले के साथ अलंकार|वाद्ये, कानाचा सराव, तबल्यासोबत अलंकार
+The microphone is not allowed. Allow it for Sadhana in the settings of your phone, and tap again.|माइक की अनुमति नहीं है। फ़ोन की सेटिंग में साधना को अनुमति दें और फिर दबाएँ।|माइकला परवानगी नाही. फोनच्या सेटिंगमध्ये साधनाला परवानगी द्या आणि पुन्हा दाबा.
+The microphone is not allowed here. Allow it for this page in your browser, and tap again.|यहाँ माइक की अनुमति नहीं है। ब्राउज़र में इस पेज को अनुमति दें और फिर दबाएँ।|इथे माइकला परवानगी नाही. ब्राउझरमध्ये या पानाला परवानगी द्या आणि पुन्हा दाबा.
+Sing one steady note.|एक स्थिर सुर गाएँ।|एक स्थिर स्वर गा.
+You listen to your Sa, then you hum it with the harmonium.|आप अपना सा सुनते हैं, फिर हारमोनियम के साथ उसे गुनगुनाते हैं।|तुम्ही तुमचा सा ऐकता, मग हार्मोनियमसोबत तो गुणगुणता.
+A soft hum wakes your voice gently, before you open it.|धीमी गुनगुनाहट आवाज़ को खोलने से पहले प्यार से जगाती है।|हळुवार गुणगुणणे आवाज खुला करण्याआधी त्याला अलगद जागे करते.
+You begin with a hum, and open it into “aa”.|आप गुनगुनाहट से शुरू करते हैं और उसे “आ” में खोलते हैं।|तुम्ही गुणगुणण्याने सुरू करता आणि तो स्वर “आ” मध्ये उघडता.
+Songs are sung with an open mouth. Now your Sa gets its full sound.|गाने खुले मुँह से गाए जाते हैं। अब आपके सा को पूरी आवाज़ मिलती है।|गाणी खुल्या तोंडाने गातात. आता तुमच्या सा ला पूर्ण आवाज मिळतो.
+The same note, now with its name: Saa.|वही सुर, अब अपने नाम के साथ: सा।|तोच स्वर, आता त्याच्या नावासह: सा.
+Singers learn a tune by the names of its notes. Name and sound grow together.|गायक धुन को सुरों के नाम से सीखते हैं। नाम और आवाज़ साथ बढ़ते हैं।|गायक चाल स्वरांच्या नावांनी शिकतात. नाव आणि आवाज सोबत वाढतात.
+You hum your Sa, and slowly open it into “aa”.|आप अपना सा गुनगुनाते हैं और धीरे-धीरे उसे “आ” में खोलते हैं।|तुम्ही तुमचा सा गुणगुणता आणि हळूहळू तो “आ” मध्ये उघडता.
+Your voice warms up, and the note stays the same when your mouth opens.|आवाज़ तैयार होती है, और मुँह खुलने पर भी सुर वही रहता है।|आवाज तयार होतो, आणि तोंड उघडले तरी स्वर तोच राहतो.
+You sing your Sa on “aa”, a little longer each time.|आप अपना सा “आ” पर गाते हैं, हर बार थोड़ा लंबा।|तुम्ही तुमचा सा “आ” वर गाता, प्रत्येक वेळी थोडा जास्त.
+Long lines in a song need a note that does not shake.|गाने की लंबी पंक्तियों को ऐसा सुर चाहिए जो काँपे नहीं।|गाण्यातील लांब ओळींना न थरथरणारा स्वर लागतो.
+The harmonium stops, and you sing your Sa alone.|हारमोनियम रुकता है, और आप अपना सा अकेले गाते हैं।|हार्मोनियम थांबते, आणि तुम्ही तुमचा सा एकट्याने गाता.
+Your ear learns to hold the note without help, as on a stage.|आपका कान बिना मदद के सुर पकड़ना सीखता है, जैसे मंच पर।|तुमचा कान मदतीशिवाय स्वर धरायला शिकतो, जसे मंचावर.
+You sing your Sa with its name: Saa.|आप अपना सा उसके नाम के साथ गाते हैं: सा।|तुम्ही तुमचा सा त्याच्या नावासह गाता: सा.
+Every note is measured from Sa. Find it first, and the others fall into place.|हर सुर सा से नापा जाता है। पहले उसे पाएँ, बाकी अपनी जगह आ जाते हैं।|प्रत्येक स्वर सा पासून मोजला जातो. आधी तो सापडला की बाकीचे जागेवर येतात.
+The clear “s” helps you begin the note at once, and right on pitch.|साफ़ “स” से सुर तुरंत और सही जगह पर शुरू होता है।|स्पष्ट “स” मुळे स्वर लगेच आणि योग्य जागी सुरू होतो.
+The harmonium goes silent, and you keep your Sa.|हारमोनियम चुप हो जाता है, और आप अपना सा टिकाए रखते हैं।|हार्मोनियम शांत होते, आणि तुम्ही तुमचा सा धरून ठेवता.
+This makes your inner ear strong. It keeps you in tune when nobody leads you.|इससे भीतरी कान मज़बूत होता है। जब कोई साथ न दे, तब भी आप सुर में रहते हैं।|याने आतला कान पक्का होतो. कोणी सोबत नसतानाही तुम्ही सुरात राहता.
+You hear your Sa once. Then you hold it alone.|आप अपना सा एक बार सुनते हैं। फिर उसे अकेले टिकाते हैं।|तुम्ही तुमचा सा एकदा ऐकता. मग तो एकट्याने धरता.
+A singer who can hold Sa alone can sing anywhere.|जो गायक सा को अकेले टिका सके, वह कहीं भी गा सकता है।|जो गायक सा एकट्याने धरू शकतो, तो कुठेही गाऊ शकतो.
+You glide from Sa up to Re, and back again.|आप सा से रे तक फिसलते हुए जाते हैं और लौटते हैं।|तुम्ही सा पासून रे पर्यंत घसरत जाता आणि परत येता.
+This glide is called meend. It joins the notes and makes singing flow.|इसे मींड कहते हैं। यह सुरों को जोड़ती है और गायन को बहाव देती है।|याला मींड म्हणतात. ती स्वरांना जोडते आणि गाणे प्रवाही करते.
+Your voice swings up to Re, and comes home to Sa.|आपकी आवाज़ झूलकर रे तक जाती है और सा पर लौटती है।|तुमचा आवाज झुलत रे पर्यंत जातो आणि सा वर परत येतो.
+You learn to move without losing your home note.|आप मूल सुर खोए बिना आगे बढ़ना सीखते हैं।|मूळ स्वर न सोडता पुढे जायला तुम्ही शिकता.
+You sing your Sa on “aa”, easy and plain.|आप अपना सा “आ” पर गाते हैं, सरल और सीधा।|तुम्ही तुमचा सा “आ” वर गाता, सोपा आणि साधा.
+A calm first note sets your voice for everything that follows.|पहला शांत सुर आवाज़ को आगे की हर चीज़ के लिए तैयार करता है।|पहिला शांत स्वर आवाजाला पुढच्या सगळ्यासाठी तयार करतो.
+One easy Sa after the other, on “aa”.|एक के बाद एक आसान सा, “आ” पर।|एकामागून एक सोपा सा, “आ” वर.
+The same note every day makes it yours. Soon you find it at once.|रोज़ वही सुर गाने से वह आपका हो जाता है। जल्दी ही वह तुरंत मिलेगा।|रोज तोच स्वर गाण्याने तो तुमचा होतो. लवकरच तो लगेच सापडेल.
+You hum your Sa, then open it into “aa”.|आप अपना सा गुनगुनाते हैं, फिर उसे “आ” में खोलते हैं।|तुम्ही तुमचा सा गुणगुणता, मग तो “आ” मध्ये उघडता.
+Your voice warms up softly, and the sound becomes rounder.|आवाज़ धीरे से तैयार होती है और गोल बनती है।|आवाज हळुवार तयार होतो आणि गोलाकार होतो.
+From a closed hum to an open “aa”, on one note.|बंद गुनगुनाहट से खुले “आ” तक, एक ही सुर पर।|बंद गुणगुणण्यापासून खुल्या “आ” पर्यंत, एकाच स्वरावर.
+The note stays still while your mouth moves. That is how words stay in tune.|मुँह हिलता है, सुर स्थिर रहता है। ऐसे ही बोल सुर में रहते हैं।|तोंड हलते, स्वर स्थिर राहतो. असेच बोल सुरात राहतात.
+You begin softly, grow fuller, and end softly.|आप धीमे शुरू करते हैं, आवाज़ भरते हैं और धीमे खत्म करते हैं।|तुम्ही हळू सुरू करता, आवाज भरता आणि हळू संपवता.
+Singers give feeling this way. The note must not move when the loudness does.|गायक ऐसे ही भाव लाते हैं। आवाज़ घटे-बढ़े, पर सुर न हिले।|गायक असाच भाव आणतात. आवाज कमी-जास्त झाला तरी स्वर हलू नये.
+One note that grows, and becomes soft again.|एक सुर जो बढ़ता है और फिर धीमा हो जाता है।|एक स्वर जो वाढतो आणि पुन्हा हळू होतो.
+You gain control over how loud you sing, and stay in tune.|आप सुर में रहते हुए आवाज़ को घटाना-बढ़ाना सीखते हैं।|सुरात राहून आवाज कमी-जास्त करायला तुम्ही शिकता.
+You sing your Sa on “aa”, “ee” and “oo”.|आप अपना सा “आ”, “ई” और “ऊ” पर गाते हैं।|तुम्ही तुमचा सा “आ”, “ई” आणि “ऊ” वर गाता.
+Words are full of different vowels. Your note stays true on each of them.|बोलों में अलग-अलग स्वर-ध्वनियाँ होती हैं। आपका सुर हर एक पर सही रहता है।|बोलांमध्ये वेगवेगळे उच्चार असतात. तुमचा स्वर प्रत्येकावर खरा राहतो.
+Before you perform, one calm note brings your voice and mind together.|प्रस्तुति से पहले एक शांत सुर आवाज़ और मन को साथ लाता है।|सादरीकरणाआधी एक शांत स्वर आवाज आणि मन एकत्र आणतो.
+You know these notes better each time. Every raag is made from them.|हर बार आप इन सुरों को और जानते हैं। हर राग इन्हीं से बनता है।|प्रत्येक वेळी तुम्ही हे स्वर अधिक ओळखता. प्रत्येक राग यांपासूनच बनतो.
+You hear each note first, then you sing it with the harmonium.|आप पहले हर सुर सुनते हैं, फिर हारमोनियम के साथ गाते हैं।|तुम्ही आधी प्रत्येक स्वर ऐकता, मग हार्मोनियमसोबत गाता.
+Your voice has time to find every note. That is how they become yours.|आवाज़ को हर सुर ढूँढने का समय मिलता है। ऐसे ही वे आपके बनते हैं।|आवाजाला प्रत्येक स्वर शोधायला वेळ मिळतो. असेच ते तुमचे होतात.
+The harmonium gives a note and goes quiet. You sing it alone.|हारमोनियम एक सुर देकर चुप हो जाता है। आप उसे अकेले गाते हैं।|हार्मोनियम एक स्वर देऊन शांत होते. तुम्ही तो एकट्याने गाता.
+Now you hear your own voice, and you see how close each note was.|अब आप अपनी आवाज़ सुनते हैं और देखते हैं कि हर सुर कितना पास था।|आता तुम्ही तुमचा आवाज ऐकता आणि प्रत्येक स्वर किती जवळ होता ते पाहता.
+You record your Sa, for yourself only.|आप अपना सा रिकॉर्ड करते हैं, केवल अपने लिए।|तुम्ही तुमचा सा रेकॉर्ड करता, फक्त स्वतःसाठी.
+We grow slowly and do not notice it. Later you will hear how far you have come.|हम धीरे-धीरे बढ़ते हैं और पता नहीं चलता। बाद में आप सुनेंगे कि कितना आगे आए।|आपण हळूहळू वाढतो आणि ते लक्षात येत नाही. नंतर तुम्ही किती पुढे आलात ते ऐकाल.
+You climb two steps from Sa: Re, and then Ga.|आप सा से दो सुर चढ़ते हैं: रे, फिर ग।|तुम्ही सा पासून दोन स्वर चढता: रे, मग ग.
+Small steps, sung exactly, are the beginning of every melody.|सही गाए छोटे कदम ही हर धुन की शुरुआत हैं।|अचूक गायलेली छोटी पावले ही प्रत्येक चालीची सुरुवात असते.
+You add Ma, a tiny step above Ga.|आप म जोड़ते हैं, ग से बस ज़रा ऊपर।|तुम्ही म जोडता, ग च्या अगदी किंचित वर.
+Many singers go too high here. Your ear learns how small this step is.|यहाँ कई गायक ज़्यादा ऊपर चले जाते हैं। आपका कान सीखता है कि यह कदम कितना छोटा है।|इथे अनेक गायक जास्त वर जातात. हे पाऊल किती छोटे आहे ते तुमचा कान शिकतो.
+You sing Sa, Re, Ga, Ma, and come home again.|आप सा, रे, ग, म गाते हैं और लौट आते हैं।|तुम्ही सा, रे, ग, म गाता आणि परत येता.
+Four notes you are sure of already make many simple tunes.|चार पक्के सुरों से ही कई सरल धुनें बन जाती हैं।|चार पक्क्या स्वरांतूनच अनेक सोप्या चाली बनतात.
+Yesterday’s four notes, up and home.|कल के चार सुर, ऊपर और वापस।|कालचे चार स्वर, वर आणि परत.
+What you repeat today stays with you tomorrow.|जो आज दोहराएँगे, वह कल साथ रहेगा।|आज जे पुन्हा गाल, ते उद्या सोबत राहील.
+You climb on: Pa, Dha, Ni, and the high Sa.|आप आगे चढ़ते हैं: प, ध, नि और ऊँचा सा।|तुम्ही पुढे चढता: प, ध, नि आणि वरचा सा.
+Your voice grows upwards, gently. Most songs need this higher part.|आवाज़ आराम से ऊपर बढ़ती है। ज़्यादातर गानों को यह ऊँचा हिस्सा चाहिए।|आवाज अलगद वर वाढतो. बहुतेक गाण्यांना हा वरचा भाग लागतो.
+All seven notes, from your Sa to the high Sa.|सातों सुर, आपके सा से ऊँचे सा तक।|सातही स्वर, तुमच्या सा पासून वरच्या सा पर्यंत.
+Your voice learns the full way up, each step as clear as the one before.|आवाज़ ऊपर का पूरा रास्ता सीखती है, हर सुर पिछले जितना साफ़।|आवाज वरचा पूर्ण मार्ग शिकतो, प्रत्येक स्वर आधीच्याइतकाच स्पष्ट.
+You sing the whole way up once more.|आप ऊपर का पूरा रास्ता एक बार और गाते हैं।|तुम्ही वरचा पूर्ण मार्ग आणखी एकदा गाता.
+Before you learn to come down, the way up should feel easy.|नीचे आना सीखने से पहले ऊपर जाना आसान लगना चाहिए।|खाली यायला शिकण्याआधी वर जाणे सोपे वाटले पाहिजे.
+You come down from the high Sa, note by note. This is avaroh.|आप ऊँचे सा से एक-एक सुर नीचे आते हैं। यही अवरोह है।|तुम्ही वरच्या सा पासून एकेक स्वर खाली येता. हाच अवरोह.
+Going down, voices tend to sink too low. Here you learn to stay in tune.|नीचे आते समय आवाज़ अक्सर ज़्यादा गिर जाती है। यहाँ आप सुर में रहना सीखते हैं।|खाली येताना आवाज अनेकदा जास्त खाली जातो. इथे तुम्ही सुरात राहायला शिकता.
+You sing the whole avaroh, down to your Sa.|आप पूरा अवरोह गाते हैं, अपने सा तक।|तुम्ही पूर्ण अवरोह गाता, तुमच्या सा पर्यंत.
+Most melodies end by coming down. A sure way home makes a good ending.|ज़्यादातर धुनें नीचे आकर खत्म होती हैं। पक्की वापसी से अंत अच्छा होता है।|बहुतेक चाली खाली येऊन संपतात. परतीचा मार्ग पक्का असेल तर शेवट चांगला होतो.
+All seven notes, up and down, without hurry.|सातों सुर, ऊपर और नीचे, बिना जल्दी के।|सातही स्वर, वर आणि खाली, घाई न करता.
+It loosens your whole voice, from low to high.|इससे पूरी आवाज़ खुलती है, नीचे से ऊपर तक।|याने संपूर्ण आवाज मोकळा होतो, खालून वरपर्यंत.
+You sing up and down, and say the name of each note.|आप ऊपर-नीचे गाते हैं और हर सुर का नाम लेते हैं।|तुम्ही वर-खाली गाता आणि प्रत्येक स्वराचे नाव घेता.
+When you know the names, you can learn any tune faster.|नाम याद हों, तो हर धुन जल्दी सीखी जाती है।|नावे माहीत असली की कोणतीही चाल लवकर शिकता येते.
+You sing the same notes on “aa”, and only think their names.|आप वही सुर “आ” पर गाते हैं और नाम केवल मन में सोचते हैं।|तुम्ही तेच स्वर “आ” वर गाता आणि नावे फक्त मनात आणता.
+This is called aakaar. It frees your voice from the words.|इसे आकार कहते हैं। यह आवाज़ को बोलों से आज़ाद करता है।|याला आकार म्हणतात. तो आवाजाला बोलांपासून मोकळे करतो.
+You hear two notes, and say if it went up or down.|आप दो सुर सुनते हैं और बताते हैं कि वे ऊपर गए या नीचे।|तुम्ही दोन स्वर ऐकता आणि ते वर गेले की खाली ते सांगता.
+You sing as well as you hear. A sharper ear makes your voice more exact.|जितना अच्छा सुनते हैं, उतना अच्छा गाते हैं। तेज़ कान से आवाज़ सटीक होती है।|जितके चांगले ऐकता, तितके चांगले गाता. तीक्ष्ण कानाने आवाज अचूक होतो.
+You sing each note twice: Sa Sa, Re Re, and so on. This is an alankar.|आप हर सुर दो बार गाते हैं: सा सा, रे रे, और आगे। यह एक अलंकार है।|तुम्ही प्रत्येक स्वर दोनदा गाता: सा सा, रे रे, आणि पुढे. हा एक अलंकार आहे.
+The second time shows if you really hit the note. Your voice becomes exact.|दूसरी बार से पता चलता है कि सुर सही लगा या नहीं। आवाज़ सटीक होती है।|दुसऱ्या वेळी स्वर खरोखर लागला का ते कळते. आवाज अचूक होतो.
+You sing the same again, a little faster.|आप वही फिर गाते हैं, थोड़ा तेज़।|तुम्ही तेच पुन्हा गाता, थोडे जलद.
+Your voice stays clear when the music moves on.|संगीत आगे बढ़े, तब भी आवाज़ साफ़ रहती है।|संगीत पुढे गेले तरी आवाज स्पष्ट राहतो.
+You hear Sa and one more note, and you name it.|आप सा और एक और सुर सुनते हैं, और उसका नाम बताते हैं।|तुम्ही सा आणि आणखी एक स्वर ऐकता, आणि त्याचे नाव सांगता.
+When you can name a note, you can find it with your voice.|जिस सुर का नाम बता सकें, उसे आवाज़ से भी पा सकते हैं।|ज्या स्वराचे नाव सांगता येते, तो आवाजानेही सापडतो.
+Yesterday’s alankar: each note twice.|कल का अलंकार: हर सुर दो बार।|कालचा अलंकार: प्रत्येक स्वर दोनदा.
+Your voice is ready sooner when it begins with something it knows.|जानी-पहचानी चीज़ से शुरू करें, तो आवाज़ जल्दी तैयार होती है।|ओळखीच्या गोष्टीने सुरुवात केली की आवाज लवकर तयार होतो.
+You sing three notes, and begin again one note higher.|आप तीन सुर गाते हैं और फिर एक सुर ऊपर से शुरू करते हैं।|तुम्ही तीन स्वर गाता आणि पुन्हा एक स्वर वरून सुरू करता.
+Your voice learns to begin from any note, and not only from Sa.|आवाज़ केवल सा से नहीं, किसी भी सुर से शुरू करना सीखती है।|आवाज फक्त सा पासून नाही, कोणत्याही स्वरापासून सुरू करायला शिकतो.
+The alankar in threes, as a warm up.|तीन-तीन सुरों का अलंकार, आवाज़ तैयार करने के लिए।|तीन-तीन स्वरांचा अलंकार, आवाज तयार करण्यासाठी.
+Alankars make your voice quick and sure. Singers practise them every day.|अलंकार आवाज़ को फुर्तीला और पक्का बनाते हैं। गायक इन्हें रोज़ गाते हैं।|अलंकार आवाजाला चपळ आणि पक्का करतात. गायक ते रोज गातात.
+All seven notes, up and down, with the tanpura. A small check for yourself.|सातों सुर, ऊपर और नीचे, तानपूरे के साथ। अपने लिए एक छोटी जाँच।|सातही स्वर, वर आणि खाली, तानपुऱ्यासोबत. स्वतःसाठी एक छोटी तपासणी.
+It shows that you know the way. Now you are ready for your first raag.|इससे दिखता है कि आप रास्ता जानते हैं। अब आप पहले राग के लिए तैयार हैं।|यातून तुम्हाला मार्ग माहीत आहे हे दिसते. आता तुम्ही पहिल्या रागासाठी तयार आहात.
+You record yourself once, for your ears only.|आप खुद को एक बार रिकॉर्ड करते हैं, केवल अपने सुनने के लिए।|तुम्ही स्वतःला एकदा रेकॉर्ड करता, फक्त स्वतः ऐकण्यासाठी.
+Listening to yourself is one of the best teachers a singer has.|खुद को सुनना गायक का एक सबसे अच्छा गुरु है।|स्वतःला ऐकणे हा गायकाचा एक उत्तम गुरू आहे.
+You hear your older recording, and your new one.|आप अपनी पुरानी और नई रिकॉर्डिंग सुनते हैं।|तुम्ही तुमचे जुने आणि नवे रेकॉर्डिंग ऐकता.
+You hear what has grown. That gives you strength for the next step.|आप सुनते हैं कि क्या बेहतर हुआ। इससे अगले कदम की हिम्मत मिलती है।|काय सुधारले ते तुम्ही ऐकता. त्यातून पुढच्या पावलासाठी बळ मिळते.
+You meet Bhupali, a raag of the early night. First you only listen.|आप भूपाली से मिलते हैं, रात के पहले पहर का राग। पहले केवल सुनते हैं।|तुम्ही भूपाळीला भेटता, रात्रीच्या पहिल्या प्रहराचा राग. आधी फक्त ऐकता.
+When you know its mood, you sing with feeling, and not only notes.|इसका भाव जानकर आप केवल सुर नहीं, भाव के साथ गाते हैं।|त्याचा भाव कळला की तुम्ही फक्त स्वर नाही, भावाने गाता.
+You meet Yaman, a raag of the evening. First you only listen.|आप यमन से मिलते हैं, शाम का राग। पहले केवल सुनते हैं।|तुम्ही यमनला भेटता, संध्याकाळचा राग. आधी फक्त ऐकता.
+Many film songs are made from Yaman. You will hear them in a new way.|कई फ़िल्मी गाने यमन से बने हैं। अब आप उन्हें नए ढंग से सुनेंगे।|अनेक चित्रपटगीते यमनवर आधारित आहेत. आता ती तुम्ही नव्याने ऐकाल.
+You meet Kafi, a raag loved in spring. First you only listen.|आप काफ़ी से मिलते हैं, वसंत का प्यारा राग। पहले केवल सुनते हैं।|तुम्ही काफीला भेटता, वसंतातील आवडता राग. आधी फक्त ऐकता.
+It has soft, lower notes. They bring a tender feeling into your voice.|इसमें कोमल सुर हैं। वे आवाज़ में नरम भाव लाते हैं।|यात कोमल स्वर आहेत. ते आवाजात हळुवार भाव आणतात.
+You learn to jump over a note and still land exactly.|आप एक सुर छोड़कर भी सही जगह पहुँचना सीखते हैं।|एक स्वर ओलांडूनही अचूक पोहोचायला तुम्ही शिकता.
+You come down in Bhupali, from Dha to Pa, and straight to Ga.|आप भूपाली में नीचे आते हैं, ध से प, और सीधे ग पर।|तुम्ही भूपाळीत खाली येता, ध पासून प, आणि थेट ग वर.
+The way down gives a raag its character. Your voice learns its path.|नीचे आने का रास्ता राग को उसकी पहचान देता है। आवाज़ वही रास्ता सीखती है।|खाली येण्याचा मार्ग रागाला ओळख देतो. आवाज तो मार्ग शिकतो.
+You sing tivra Ma, a Ma that is raised high, close to Pa.|आप तीव्र म गाते हैं, ऊपर उठा हुआ म, प के पास।|तुम्ही तीव्र म गाता, वर उचललेला म, प च्या जवळ.
+This one note makes Yaman shine. Your ear learns a new, finer step.|इसी एक सुर से यमन चमकता है। कान एक नया, बारीक कदम सीखता है।|या एका स्वराने यमन उजळतो. कान एक नवे, सूक्ष्म पाऊल शिकतो.
+You sing the whole way of Yaman, first up, then down.|आप यमन का पूरा रास्ता गाते हैं, पहले ऊपर, फिर नीचे।|तुम्ही यमनचा पूर्ण मार्ग गाता, आधी वर, मग खाली.
+When you know its path, every Yaman song becomes easier.|इसका रास्ता पता हो, तो यमन का हर गाना आसान हो जाता है।|त्याचा मार्ग माहीत असला की यमनचे प्रत्येक गाणे सोपे होते.
+You sing komal Ga, a softer and lower Ga, close above Re.|आप कोमल ग गाते हैं, थोड़ा नीचा और नरम ग, रे के ठीक ऊपर।|तुम्ही कोमल ग गाता, थोडा खालचा आणि मऊ ग, रे च्या अगदी वर.
+This small change turns bright into tender. It gives your singing feeling.|यह छोटा बदलाव गाने में नरमी और भाव लाता है।|हा छोटा बदल गाण्यात हळुवारपणा आणि भाव आणतो.
+You sing the whole way of Kafi, first up, then down.|आप काफ़ी का पूरा रास्ता गाते हैं, पहले ऊपर, फिर नीचे।|तुम्ही काफीचा पूर्ण मार्ग गाता, आधी वर, मग खाली.
+When you know its path, every Kafi song becomes easier.|इसका रास्ता पता हो, तो काफ़ी का हर गाना आसान हो जाता है।|त्याचा मार्ग माहीत असला की काफीचे प्रत्येक गाणे सोपे होते.
+You dip below Sa to the low Ni, then rise past it to Re.|आप सा के नीचे नि तक जाते हैं, फिर ऊपर रे तक उठते हैं।|तुम्ही सा च्या खाली नि पर्यंत जाता, मग वर रे पर्यंत येता.
+Your low voice opens. Many Yaman phrases begin exactly there.|आपकी नीची आवाज़ खुलती है। यमन के कई टुकड़े वहीं से शुरू होते हैं।|तुमचा खालचा आवाज खुलतो. यमनचे अनेक तुकडे तिथूनच सुरू होतात.
+You sing komal Ni, a lower and softer Ni.|आप कोमल नि गाते हैं, थोड़ा नीचा और नरम नि।|तुम्ही कोमल नि गाता, थोडा खालचा आणि मऊ नि.
+Your ear learns to tell two notes apart that are very close.|कान बहुत पास के दो सुरों में फ़र्क करना सीखता है।|अगदी जवळच्या दोन स्वरांतला फरक ओळखायला कान शिकतो.
+You sing the new note on the way up and on the way back.|आप नया सुर ऊपर जाते और लौटते हुए गाते हैं।|तुम्ही नवा स्वर वर जाताना आणि परत येताना गाता.
+A new note is yours when you can reach it from both sides.|नया सुर तब आपका है, जब आप दोनों ओर से उस तक पहुँच सकें।|दोन्ही बाजूंनी पोहोचता आले की नवा स्वर तुमचा होतो.
+Your voice remembers the path of the raag before you sing its phrases.|टुकड़े गाने से पहले आवाज़ राग का रास्ता याद करती है।|तुकडे गाण्याआधी आवाज रागाचा मार्ग आठवतो.
+Listeners know the raag by this phrase. It should come to you without thinking.|सुनने वाले इसी टुकड़े से राग पहचानते हैं। यह बिना सोचे आना चाहिए।|ऐकणारे याच तुकड्यावरून राग ओळखतात. तो विचार न करता यायला हवा.
+Bhupali’s own phrase, once more.|भूपाली की पकड़, एक बार और।|भूपाळीची पकड, आणखी एकदा.
+It puts you in the mood of the raag at once.|यह आपको तुरंत राग के भाव में ले आती है।|ती तुम्हाला लगेच रागाच्या भावात आणते.
+Yaman’s own phrase, once more.|यमन की पकड़, एक बार और।|यमनची पकड, आणखी एकदा.
+Kafi’s own phrase, once more.|काफ़ी की पकड़, एक बार और।|काफीची पकड, आणखी एकदा.
+Yesterday’s new notes, sung again.|कल के नए सुर, फिर से।|कालचे नवे स्वर, पुन्हा.
+A new sound needs a second day, before it feels like your own.|नए सुर को अपना लगने में एक और दिन लगता है।|नवा स्वर आपला वाटायला आणखी एक दिवस लागतो.
+The slow phrases you sang yesterday.|कल गाए हुए धीमे टुकड़े।|काल गायलेले संथ तुकडे.
+Phrases you know by heart are the words you will improvise with.|जो टुकड़े याद हैं, उन्हीं से आप आगे अपना गाएँगे।|जे तुकडे पाठ आहेत, त्यांतूनच पुढे तुम्ही स्वतःचे गाल.
+The first part of your song, which is called sthayi.|आपकी बंदिश का पहला भाग, जिसे स्थायी कहते हैं।|तुमच्या बंदिशीचा पहिला भाग, ज्याला स्थायी म्हणतात.
+Singers come back to it again and again. It should feel like home.|गायक बार-बार इसी पर लौटते हैं। यह घर जैसा लगना चाहिए।|गायक पुन्हा पुन्हा याकडे परततात. तो घरासारखा वाटला पाहिजे.
+Your song once through, in the names of its notes.|आपकी बंदिश एक बार पूरी, सुरों के नाम से।|तुमची बंदिश एकदा पूर्ण, स्वरांच्या नावांनी.
+When the tune is firm, the words will sit on it easily.|धुन पक्की हो, तो बोल उस पर आसानी से बैठते हैं।|चाल पक्की असली की बोल त्यावर सहज बसतात.
+Each note twice, only with the notes of Bhupali.|हर सुर दो बार, केवल भूपाली के सुर।|प्रत्येक स्वर दोनदा, फक्त भूपाळीचे स्वर.
+The notes of the raag become a habit, so you will not slip to a wrong one.|राग के सुर आदत बन जाते हैं, तो आप गलत सुर पर नहीं जाते।|रागाचे स्वर सवयीचे होतात, म्हणून चुकीच्या स्वरावर जात नाही.
+Each note twice, only with the notes of Yaman.|हर सुर दो बार, केवल यमन के सुर।|प्रत्येक स्वर दोनदा, फक्त यमनचे स्वर.
+Each note twice, only with the notes of Kafi.|हर सुर दो बार, केवल काफ़ी के सुर।|प्रत्येक स्वर दोनदा, फक्त काफीचे स्वर.
+Three notes of the raag, then again from one note higher.|राग के तीन सुर, फिर एक सुर ऊपर से।|रागाचे तीन स्वर, मग पुन्हा एक स्वर वरून.
+Your voice can begin anywhere in the raag. You need this to improvise.|आवाज़ राग में कहीं से भी शुरू कर सकती है। अपना गाने के लिए यह ज़रूरी है।|आवाज रागात कुठूनही सुरू करू शकतो. स्वतःचे गाण्यासाठी हे लागते.
+You hear one note of Bhupali, and you name it.|आप भूपाली का एक सुर सुनते हैं और उसका नाम बताते हैं।|तुम्ही भूपाळीचा एक स्वर ऐकता आणि त्याचे नाव सांगता.
+Your ear gets to know the raag, and your voice follows your ear.|कान राग को पहचानता है, और आवाज़ कान के पीछे चलती है।|कान राग ओळखू लागतो, आणि आवाज कानामागे जातो.
+You hear one note of Yaman, and you name it.|आप यमन का एक सुर सुनते हैं और उसका नाम बताते हैं।|तुम्ही यमनचा एक स्वर ऐकता आणि त्याचे नाव सांगता.
+You hear one note of Kafi, and you name it.|आप काफ़ी का एक सुर सुनते हैं और उसका नाम बताते हैं।|तुम्ही काफीचा एक स्वर ऐकता आणि त्याचे नाव सांगता.
+You learn where the raag comes to rest. That makes a phrase sound complete.|आप सीखते हैं कि राग कहाँ ठहरता है। इससे टुकड़ा पूरा लगता है।|राग कुठे थांबतो ते तुम्ही शिकता. त्यामुळे तुकडा पूर्ण वाटतो.
+You sing freely with the notes of the raag, and come back to Ga.|आप राग के सुरों में खुलकर गाते हैं और ग पर लौटते हैं।|तुम्ही रागाच्या स्वरांत मोकळेपणाने गाता आणि ग वर परत येता.
+This is where improvising begins. You find your own way in the raag.|यहीं से अपना गाना शुरू होता है। आप राग में अपना रास्ता पाते हैं।|इथूनच स्वतःचे गाणे सुरू होते. रागात तुम्हाला तुमचा मार्ग सापडतो.
+You sing freely with the notes of the raag, and come back to Pa.|आप राग के सुरों में खुलकर गाते हैं और प पर लौटते हैं।|तुम्ही रागाच्या स्वरांत मोकळेपणाने गाता आणि प वर परत येता.
+You hear a few notes, and say if it is Bhupali.|आप कुछ सुर सुनते हैं और बताते हैं कि यह भूपाली है या नहीं।|तुम्ही काही स्वर ऐकता आणि तो भूपाळी आहे का ते सांगता.
+You learn to hear what is missing. So you will notice a wrong note yourself.|आप सुनना सीखते हैं कि कौन-से सुर नहीं हैं। तब गलत सुर खुद पकड़ लेंगे।|कोणते स्वर नाहीत ते ऐकायला तुम्ही शिकता. मग चुकीचा स्वर स्वतः ओळखाल.
+You hear one of the two Mas, and say which one it is.|आप दो म में से एक सुनते हैं और बताते हैं कि कौन-सा है।|तुम्ही दोन म पैकी एक ऐकता आणि कोणता ते सांगता.
+When you hear the difference, your voice can sing it.|फ़र्क सुनाई दे, तो आवाज़ उसे गा सकती है।|फरक ऐकू आला की आवाज तो गाऊ शकतो.
+You hear a bright note or its softer one, and say which it is.|आप शुद्ध या कोमल सुर सुनते हैं और बताते हैं कि कौन-सा है।|तुम्ही शुद्ध किंवा कोमल स्वर ऐकता आणि कोणता ते सांगता.
+You hear a few notes, and say which raag it is.|आप कुछ सुर सुनते हैं और राग का नाम बताते हैं।|तुम्ही काही स्वर ऐकता आणि रागाचे नाव सांगता.
+You begin to know raags by ear, in concerts and in film songs too.|आप सुनकर राग पहचानने लगते हैं, महफ़िल में भी और फ़िल्मी गानों में भी।|तुम्ही ऐकून राग ओळखू लागता, मैफलीत आणि चित्रपटगीतांतही.
+Two hard steps, slowly: from Dha to Ga, and up to the high Sa.|दो कठिन कदम, धीरे: ध से ग तक, और ऊँचे सा तक।|दोन कठीण पावले, हळू: ध पासून ग पर्यंत, आणि वरच्या सा पर्यंत.
+Slow practice makes hard places safe. Later they work at any speed.|धीमा अभ्यास कठिन जगहें पक्की करता है। फिर वे हर गति पर ठीक रहती हैं।|संथ सरावाने कठीण जागा पक्क्या होतात. मग त्या कोणत्याही वेगात जमतात.
+The two hardest notes of Yaman, slowly: tivra Ma and Ni.|यमन के दो सबसे कठिन सुर, धीरे: तीव्र म और नि।|यमनचे दोन सर्वात कठीण स्वर, हळू: तीव्र म आणि नि.
+If these two are high enough, all of Yaman sounds in tune.|ये दोनों ठीक ऊँचे लगें, तो पूरा यमन सुर में लगता है।|हे दोन्ही पुरेसे वर लागले की पूर्ण यमन सुरात वाटतो.
+The two soft notes of Kafi, slowly: komal Ga and komal Ni.|काफ़ी के दो कोमल सुर, धीरे: कोमल ग और कोमल नि।|काफीचे दोन कोमल स्वर, हळू: कोमल ग आणि कोमल नि.
+If these two sit low enough, all of Kafi sounds in tune.|ये दोनों ठीक नीचे लगें, तो पूरा काफ़ी सुर में लगता है।|हे दोन्ही पुरेसे खाली लागले की पूर्ण काफी सुरात वाटतो.
+You sing four slow phrases of the raag.|आप राग के चार धीमे टुकड़े गाते हैं।|तुम्ही रागाचे चार संथ तुकडे गाता.
+A singer opens a raag like this. You learn to let a note stand and glow.|गायक राग की शुरुआत ऐसे ही करते हैं। आप सुर को ठहराना और निखारना सीखते हैं।|गायक रागाची सुरुवात अशीच करतात. स्वराला थांबवून खुलवायला तुम्ही शिकता.
+The same slow phrases, now on “aa”.|वही धीमे टुकड़े, अब “आ” पर।|तेच संथ तुकडे, आता “आ” वर.
+Without names you hear only your own sound, and it can become beautiful.|नामों के बिना आप केवल अपनी आवाज़ सुनते हैं, और वह सुंदर बन सकती है।|नावांशिवाय तुम्ही फक्त तुमचा आवाज ऐकता, आणि तो सुंदर होऊ शकतो.
+Four more phrases, which touch the high notes.|चार और टुकड़े, जो ऊँचे सुरों को छूते हैं।|आणखी चार तुकडे, जे वरच्या स्वरांना स्पर्श करतात.
+Your high voice becomes light and sure, without pushing.|ऊँची आवाज़ बिना ज़ोर लगाए हल्की और पक्की होती है।|वरचा आवाज जोर न लावता हलका आणि पक्का होतो.
+You sing your own phrases, and end on Sa.|आप अपने टुकड़े गाते हैं और सा पर खत्म करते हैं।|तुम्ही स्वतःचे तुकडे गाता आणि सा वर संपवता.
+You turn what you have learnt into your own music.|जो सीखा, उसे आप अपना संगीत बनाते हैं।|जे शिकलात, त्याचे तुम्ही स्वतःचे संगीत बनवता.
+You learn the first two lines of your song, in note names.|आप बंदिश की पहली दो पंक्तियाँ सुरों के नाम से सीखते हैं।|तुम्ही बंदिशीच्या पहिल्या दोन ओळी स्वरांच्या नावांनी शिकता.
+Learn the tune first and the words later. Then both stay in tune.|पहले धुन, बाद में बोल। तब दोनों सुर में रहते हैं।|आधी चाल, नंतर बोल. मग दोन्ही सुरात राहतात.
+You sing both lines again, with the harmonium.|आप दोनों पंक्तियाँ हारमोनियम के साथ फिर गाते हैं।|तुम्ही दोन्ही ओळी हार्मोनियमसोबत पुन्हा गाता.
+The second time, your voice can relax and listen.|दूसरी बार आवाज़ आराम से सुन सकती है।|दुसऱ्या वेळी आवाज निवांत होऊन ऐकू शकतो.
+You clap a circle of sixteen beats, which is called teentaal.|आप सोलह मात्राओं के चक्र पर ताली देते हैं, जिसे तीनताल कहते हैं।|तुम्ही सोळा मात्रांच्या आवर्तनावर टाळी देता, ज्याला तीनताल म्हणतात.
+Most songs of this music live in it. You learn to feel where you are.|इस संगीत की ज़्यादातर बंदिशें इसी में हैं। आप जानने लगते हैं कि कहाँ हैं।|या संगीतातील बहुतेक बंदिशी यातच असतात. आपण कुठे आहोत ते जाणवायला शिकता.
+You sing the first part of the song, and the tabla plays.|आप बंदिश का पहला भाग गाते हैं, और तबला बजता है।|तुम्ही बंदिशीचा पहिला भाग गाता, आणि तबला वाजतो.
+Singing on the beat makes your song steady and alive.|ताल पर गाने से बंदिश स्थिर और जीवंत होती है।|तालावर गाण्याने बंदिश स्थिर आणि जिवंत होते.
+The same lines again, without a stop.|वही पंक्तियाँ फिर, बिना रुके।|त्याच ओळी पुन्हा, न थांबता.
+You learn to keep going. That is what makes a song flow.|आप गाते रहना सीखते हैं। इसी से गाने में बहाव आता है।|तुम्ही गात राहायला शिकता. त्यामुळेच गाणे प्रवाही होते.
+You sing your song, as far as you know it.|आप अपनी बंदिश गाते हैं, जितनी आती है।|तुम्ही तुमची बंदिश गाता, जितकी येते तितकी.
+All your practice comes together here. Enjoy it.|सारा अभ्यास यहाँ साथ आता है। आनंद लें।|सगळा सराव इथे एकत्र येतो. आनंद घ्या.
+You sing your song once more, for the joy of it.|आप अपनी बंदिश एक बार और गाते हैं, बस आनंद के लिए।|तुम्ही तुमची बंदिश आणखी एकदा गाता, फक्त आनंदासाठी.
+A song you sing every day settles in your voice, and nerves do not disturb it.|रोज़ गाई बंदिश आवाज़ में बस जाती है, और घबराहट उसे नहीं बिगाड़ती।|रोज गायलेली बंदिश आवाजात रुजते, आणि धडधड तिला बिघडवत नाही.
+You learn the next two lines. They climb to the high Sa.|आप अगली दो पंक्तियाँ सीखते हैं। वे ऊँचे सा तक चढ़ती हैं।|तुम्ही पुढच्या दोन ओळी शिकता. त्या वरच्या सा पर्यंत चढतात.
+This part is called antara. It lets your high voice shine.|इस भाग को अंतरा कहते हैं। इसमें ऊँची आवाज़ निखरती है।|या भागाला अंतरा म्हणतात. यात वरचा आवाज खुलतो.
+The same lines, together with the tabla.|वही पंक्तियाँ, तबले के साथ।|त्याच ओळी, तबल्यासोबत.
+Your voice and the beat become one.|आवाज़ और ताल एक हो जाते हैं।|आवाज आणि ताल एक होतात.
+All four lines, first the sthayi, then the antara.|चारों पंक्तियाँ, पहले स्थायी, फिर अंतरा।|चारही ओळी, आधी स्थायी, मग अंतरा.
+You learn how a whole song is built, and keep it in mind.|आप सीखते हैं कि पूरी बंदिश कैसे बनती है, और उसे याद रखते हैं।|पूर्ण बंदिश कशी बनते ते तुम्ही शिकता, आणि लक्षात ठेवता.
+You sing the antara, and go back to the first line.|आप अंतरा गाते हैं और पहली पंक्ति पर लौटते हैं।|तुम्ही अंतरा गाता आणि पहिल्या ओळीवर परत येता.
+This return makes a song feel round and complete.|इस वापसी से बंदिश पूरी लगती है।|या परतीने बंदिश पूर्ण वाटते.
+You say the words first, and then sing them to the tune.|आप पहले बोल पढ़ते हैं, फिर उन्हें धुन में गाते हैं।|तुम्ही आधी बोल म्हणता, मग ते चालीत गाता.
+Clear words carry the feeling to the people who listen.|साफ़ बोल सुनने वालों तक भाव पहुँचाते हैं।|स्पष्ट बोल ऐकणाऱ्यांपर्यंत भाव पोहोचवतात.
+You learn the words of lines three and four.|आप तीसरी और चौथी पंक्ति के बोल सीखते हैं।|तुम्ही तिसऱ्या आणि चौथ्या ओळीचे बोल शिकता.
+Open vowels make the words ring, and the notes stay in tune.|खुले उच्चार से बोल गूँजते हैं और सुर सही रहते हैं।|खुल्या उच्चाराने बोल घुमतात आणि स्वर सुरात राहतात.
+All four lines with the tabla. A small check for you.|चारों पंक्तियाँ तबले के साथ। आपके लिए एक छोटी जाँच।|चारही ओळी तबल्यासोबत. तुमच्यासाठी एक छोटी तपासणी.
+You can now sing a whole song of this raag, from beginning to end.|अब आप इस राग की पूरी बंदिश शुरू से अंत तक गा सकते हैं।|आता तुम्ही या रागाची पूर्ण बंदिश सुरुवातीपासून शेवटपर्यंत गाऊ शकता.
+You hear your three raags, and choose one.|आप अपने तीन राग सुनते हैं और एक चुनते हैं।|तुम्ही तुमचे तीन राग ऐकता आणि एक निवडता.
+You sing best what you love.|जो पसंद हो, वही सबसे अच्छा गाया जाता है।|जे आवडते, तेच सर्वात छान गायले जाते.
+You sing the song of your raag, line by line.|आप अपने राग की बंदिश पंक्ति दर पंक्ति गाते हैं।|तुम्ही तुमच्या रागाची बंदिश ओळीओळीने गाता.
+It is the heart of your performance. First it has to be safe.|यह आपकी प्रस्तुति का दिल है। पहले इसे पक्का होना चाहिए।|ही तुमच्या सादरीकरणाचे हृदय आहे. आधी ती पक्की हवी.
+You sing the slow beginning, called alaap, in the low notes.|आप धीमी शुरुआत, यानी आलाप, नीचे के सुरों में गाते हैं।|तुम्ही संथ सुरुवात, म्हणजे आलाप, खालच्या स्वरांत गाता.
+It calms you and your listeners. Silence between phrases is music too.|यह आपको और सुनने वालों को शांत करता है। टुकड़ों के बीच की चुप्पी भी संगीत है।|तो तुम्हाला आणि ऐकणाऱ्यांना शांत करतो. तुकड्यांमधील शांतताही संगीतच आहे.
+You sing freely in the low half of your raag.|आप अपने राग के नीचे के हिस्से में खुलकर गाते हैं।|तुम्ही तुमच्या रागाच्या खालच्या भागात मोकळेपणाने गाता.
+You learn to take your time. That gives your singing depth.|आप ठहराव सीखते हैं। इससे गायन में गहराई आती है।|तुम्ही संथपणा शिकता. त्याने गाण्याला खोली येते.
+The first minute of your alaap, once more.|आपके आलाप का पहला मिनट, एक बार और।|तुमच्या आलापाचे पहिले मिनिट, आणखी एकदा.
+A beginning you know well takes away the nervousness.|अच्छी तरह याद शुरुआत घबराहट दूर करती है।|चांगली पाठ असलेली सुरुवात धडधड कमी करते.
+Your alaap goes on, with one new note at a time.|आपका आलाप आगे बढ़ता है, एक बार में एक नया सुर।|तुमचा आलाप पुढे जातो, एका वेळी एक नवा स्वर.
+Your listeners wait for each new note. That is how a raag unfolds.|सुनने वाले हर नए सुर का इंतज़ार करते हैं। राग ऐसे ही खुलता है।|ऐकणारे प्रत्येक नव्या स्वराची वाट पाहतात. राग असाच उलगडतो.
+You sing freely, first low, and then in the middle.|आप खुलकर गाते हैं, पहले नीचे, फिर बीच में।|तुम्ही मोकळेपणाने गाता, आधी खाली, मग मध्ये.
+You learn to build something up, step by step.|आप कदम दर कदम बढ़त करना सीखते हैं।|पायरी पायरीने बढत करायला तुम्ही शिकता.
+The second minute of your alaap, once more.|आपके आलाप का दूसरा मिनट, एक बार और।|तुमच्या आलापाचे दुसरे मिनिट, आणखी एकदा.
+What you repeat becomes safe, and then you can be free in it.|जो दोहराते हैं वह पक्का होता है, फिर उसमें खुलकर गा सकते हैं।|जे पुन्हा गाता ते पक्के होते, मग त्यात मोकळे होता येते.
+You touch the high Sa, and come all the way home.|आप ऊँचे सा को छूते हैं और पूरे रास्ते लौटते हैं।|तुम्ही वरच्या सा ला स्पर्श करता आणि पूर्ण परत येता.
+This is the high point of your alaap. Sung lightly, it moves people most.|यह आलाप का सबसे ऊँचा पल है। हल्के गाएँ, तो सबसे ज़्यादा छूता है।|हा आलापाचा सर्वोच्च क्षण आहे. हलके गायले की मनाला सर्वात जास्त भिडतो.
+You sing your own whole alaap, from low to high and home.|आप अपना पूरा आलाप गाते हैं, नीचे से ऊपर और वापस।|तुम्ही स्वतःचा पूर्ण आलाप गाता, खालून वर आणि परत.
+You can now lead your listeners through a raag.|अब आप सुनने वालों को राग की सैर करा सकते हैं।|आता तुम्ही ऐकणाऱ्यांना रागाची सफर घडवू शकता.
+Your voice becomes quick, and ready for fast runs.|आवाज़ फुर्तीली होती है, और तेज़ तानों के लिए तैयार।|आवाज चपळ होतो, आणि जलद तानांसाठी तयार.
+You learn the first half of a taan, a quick run of notes.|आप तान का पहला आधा हिस्सा सीखते हैं, सुरों की तेज़ लड़ी।|तुम्ही तानेचा पहिला अर्धा भाग शिकता, स्वरांची जलद माळ.
+Learnt slowly, every note stays clear when it becomes fast.|धीरे सीखें, तो तेज़ होने पर भी हर सुर साफ़ रहता है।|हळू शिकले की जलद झाल्यावरही प्रत्येक स्वर स्पष्ट राहतो.
+The same run, a little quicker and light.|वही तान, थोड़ी तेज़ और हल्की।|तीच तान, थोडी जलद आणि हलकी.
+Lightness makes you fast. Pressing makes a voice slow and tired.|हल्केपन से तेज़ी आती है। ज़ोर लगाने से आवाज़ धीमी और थकी हो जाती है।|हलकेपणाने वेग येतो. जोर लावल्याने आवाज मंद आणि थकलेला होतो.
+The first half of your run, once more.|तान का पहला आधा हिस्सा, एक बार और।|तानेचा पहिला अर्धा भाग, आणखी एकदा.
+When it is firm, the second half joins on easily.|यह पक्का हो, तो दूसरा आधा आसानी से जुड़ता है।|तो पक्का झाला की दुसरा अर्धा सहज जोडला जातो.
+You learn the second half of the run. It ends on Sa.|आप तान का दूसरा आधा हिस्सा सीखते हैं। यह सा पर खत्म होता है।|तुम्ही तानेचा दुसरा अर्धा भाग शिकता. तो सा वर संपतो.
+A run sounds good when it lands exactly. You practise this landing.|तान तब अच्छी लगती है जब सही जगह पहुँचे। आप यही पहुँचना साधते हैं।|तान अचूक पोहोचली की छान वाटते. तुम्ही हेच पोहोचणे साधता.
+Both halves of the run, one after the other.|तान के दोनों हिस्से, एक के बाद एक।|तानेचे दोन्ही भाग, एकामागून एक.
+Your voice learns one long movement, without a break in the middle.|आवाज़ बीच में रुके बिना एक लंबी चाल सीखती है।|आवाज मध्ये न थांबता एक लांब हालचाल शिकतो.
+A light day. You choose an exercise you enjoy.|हल्का दिन। आप अपनी पसंद का अभ्यास चुनते हैं।|हलका दिवस. तुम्ही आवडीचा सराव निवडता.
+Joy keeps your voice fresh, and brings you back tomorrow.|आनंद आवाज़ को ताज़ा रखता है और कल फिर लाता है।|आनंद आवाज ताजा ठेवतो आणि उद्या पुन्हा आणतो.
+You sing any notes of your raag, as you like.|आप अपने राग के कोई भी सुर मन से गाते हैं।|तुम्ही तुमच्या रागाचे कोणतेही स्वर मनाप्रमाणे गाता.
+Free singing makes you brave. Your best ideas come when you play.|खुलकर गाने से हिम्मत आती है। अच्छे विचार खेल-खेल में आते हैं।|मोकळे गाण्याने धीर येतो. उत्तम कल्पना खेळता खेळता सुचतात.
+You sing the run on “aa”, each note like a small bead.|आप तान “आ” पर गाते हैं, हर सुर एक छोटे मोती जैसा।|तुम्ही तान “आ” वर गाता, प्रत्येक स्वर एका छोट्या मोत्यासारखा.
+Fast notes stay separate and clear, and do not blur.|तेज़ सुर अलग और साफ़ रहते हैं, आपस में घुलते नहीं।|जलद स्वर वेगळे आणि स्पष्ट राहतात, एकमेकांत मिसळत नाहीत.
+You sing the run with the tabla. It fills one cycle.|आप तान तबले के साथ गाते हैं। यह एक आवर्तन भरती है।|तुम्ही तान तबल्यासोबत गाता. ती एक आवर्तन भरते.
+You learn to come out exactly on beat 1.|आप ठीक पहली मात्रा पर आना सीखते हैं।|अगदी पहिल्या मात्रेवर यायला तुम्ही शिकता.
+Yesterday’s run, once more.|कल की तान, एक बार और।|कालची तान, आणखी एकदा.
+A run needs a few days, until the voice does it by itself.|तान को कुछ दिन लगते हैं, फिर आवाज़ उसे खुद गाती है।|तानेला काही दिवस लागतात, मग आवाज ती आपोआप गातो.
+You sing line one, then the run, then line one again.|आप पहली पंक्ति, फिर तान, फिर पहली पंक्ति गाते हैं।|तुम्ही पहिली ओळ, मग तान, मग पुन्हा पहिली ओळ गाता.
+This is how runs are used in a concert. Your song becomes exciting.|महफ़िल में तानें ऐसे ही ली जाती हैं। बंदिश रोचक हो जाती है।|मैफलीत ताना अशाच घेतात. बंदिश रंगतदार होते.
+You learn a second run. It begins at the high Sa.|आप दूसरी तान सीखते हैं। यह ऊँचे सा से शुरू होती है।|तुम्ही दुसरी तान शिकता. ती वरच्या सा पासून सुरू होते.
+You gain a run that falls, next to the one that climbs.|चढ़ने वाली तान के साथ अब उतरने वाली तान भी है।|चढणाऱ्या तानेसोबत आता उतरणारी तानही मिळते.
+You learn the second half, all the way home.|आप दूसरा आधा हिस्सा सीखते हैं, सा तक वापस।|तुम्ही दुसरा अर्धा भाग शिकता, सा पर्यंत परत.
+You practise the landing on Sa, which makes a run complete.|आप सा पर पहुँचना साधते हैं, जिससे तान पूरी होती है।|तुम्ही सा वर पोहोचणे साधता, ज्याने तान पूर्ण होते.
+The run you know already, once more.|जो तान आती है, वह एक बार और।|येत असलेली तान, आणखी एकदा.
+Old runs stay quick only if you visit them again.|पुरानी तानें दोहराने से ही तेज़ रहती हैं।|जुन्या ताना पुन्हा गायल्या तरच जलद राहतात.
+The whole second run, on “aa”.|पूरी दूसरी तान, “आ” पर।|पूर्ण दुसरी तान, “आ” वर.
+Your voice stays open and light while it moves fast.|तेज़ चलते हुए भी आवाज़ खुली और हल्की रहती है।|जलद जातानाही आवाज खुला आणि हलका राहतो.
+You sing your song, a run, and your song again.|आप बंदिश, एक तान, और फिर बंदिश गाते हैं।|तुम्ही बंदिश, एक तान, आणि पुन्हा बंदिश गाता.
+You learn to change from calm to quick, and back.|आप शांत से तेज़ और फिर शांत होना सीखते हैं।|शांत ते जलद आणि पुन्हा शांत व्हायला तुम्ही शिकता.
+The slow phrases of your raag.|आपके राग के धीमे टुकड़े।|तुमच्या रागाचे संथ तुकडे.
+They give you the ideas for your own line, which comes next.|इनसे आपकी अपनी पंक्ति के विचार मिलते हैं, जो आगे आती है।|यांतून तुमच्या स्वतःच्या ओळीसाठी कल्पना मिळतात, जी पुढे येते.
+You sing line one. Then sixteen beats are yours.|आप पहली पंक्ति गाते हैं। फिर सोलह मात्राएँ आपकी हैं।|तुम्ही पहिली ओळ गाता. मग सोळा मात्रा तुमच्या.
+You improvise inside the beat, as singers do on a stage.|आप ताल के भीतर अपना गाते हैं, जैसे गायक मंच पर।|तुम्ही तालात स्वतःचे गाता, जसे गायक मंचावर.
+You try out your own ideas, without the beat.|आप बिना ताल के अपने विचार आज़माते हैं।|तुम्ही तालाशिवाय तुमच्या कल्पना करून पाहता.
+Ideas found slowly come to you by themselves when the tabla plays.|धीरे मिले विचार तबला बजने पर अपने आप आते हैं।|हळू सापडलेल्या कल्पना तबला वाजताना आपोआप सुचतात.
+A small phrase, which will end your song.|एक छोटा टुकड़ा, जो आपकी बंदिश को खत्म करेगा।|एक छोटा तुकडा, जो तुमची बंदिश संपवेल.
+It must be firm, because you will sing it three times.|इसे पक्का होना चाहिए, क्योंकि आप इसे तीन बार गाएँगे।|तो पक्का हवा, कारण तुम्ही तो तीन वेळा गाल.
+You sing the small phrase three times. This is called tihai.|आप छोटा टुकड़ा तीन बार गाते हैं। इसे तिहाई कहते हैं।|तुम्ही छोटा तुकडा तीन वेळा गाता. याला तिहाई म्हणतात.
+The last Sa meets beat 1. Your listeners feel at once that it is the end.|आखिरी सा पहली मात्रा पर आता है। सुनने वालों को तुरंत लगता है कि यह अंत है।|शेवटचा सा पहिल्या मात्रेवर येतो. ऐकणाऱ्यांना लगेच शेवट जाणवतो.
+You sing line one, and then the ending.|आप पहली पंक्ति गाते हैं, फिर अंत।|तुम्ही पहिली ओळ गाता, मग शेवट.
+A sure ending is what people remember.|लोग पक्का अंत याद रखते हैं।|लोकांच्या लक्षात पक्का शेवट राहतो.
+You sing the alaap and the song, without stopping.|आप आलाप और बंदिश बिना रुके गाते हैं।|तुम्ही आलाप आणि बंदिश न थांबता गाता.
+You learn to sing on after a mistake. Nobody will notice it.|आप गलती के बाद भी गाते रहना सीखते हैं। किसी को पता नहीं चलेगा।|चूक झाल्यावरही गात राहायला तुम्ही शिकता. कोणाला कळणारही नाही.
+You sing the antara once more, by itself.|आप अंतरा एक बार और अलग से गाते हैं।|तुम्ही अंतरा आणखी एकदा वेगळा गाता.
+A little care now makes the next time easier.|अभी थोड़ा ध्यान दें, तो अगली बार आसान होगा।|आता थोडे लक्ष दिले की पुढची वेळ सोपी होते.
+Both of your runs, once more.|आपकी दोनों तानें, एक बार और।|तुमच्या दोन्ही ताना, आणखी एकदा.
+They warm up your voice for the quick part of your performance.|ये आवाज़ को प्रस्तुति के तेज़ हिस्से के लिए तैयार करती हैं।|त्या आवाजाला सादरीकरणाच्या जलद भागासाठी तयार करतात.
+You sing the runs, your own line, and the ending.|आप तानें, अपनी पंक्ति और अंत गाते हैं।|तुम्ही ताना, स्वतःची ओळ आणि शेवट गाता.
+You practise the changes from one part to the next.|आप एक भाग से दूसरे भाग में जाना साधते हैं।|एका भागातून दुसऱ्या भागात जाणे तुम्ही साधता.
+You look for more ideas for your own line.|आप अपनी पंक्ति के लिए और विचार ढूँढते हैं।|तुम्ही स्वतःच्या ओळीसाठी आणखी कल्पना शोधता.
+The more ideas you have, the calmer you are on the day.|जितने ज़्यादा विचार, उस दिन उतने ही शांत।|जितक्या जास्त कल्पना, त्या दिवशी तितके शांत.
+You sing everything, for the first time without a stop.|आप पहली बार सब कुछ बिना रुके गाते हैं।|तुम्ही पहिल्यांदा सगळे न थांबता गाता.
+You learn to keep your strength and your calm for five minutes.|आप पाँच मिनट तक ताकत और शांति बनाए रखना सीखते हैं।|पाच मिनिटे बळ आणि शांतता टिकवायला तुम्ही शिकता.
+You sing your song slowly, one line at a time.|आप अपनी बंदिश धीरे गाते हैं, एक बार में एक पंक्ति।|तुम्ही तुमची बंदिश हळू गाता, एका वेळी एक ओळ.
+The weakest line decides how safe you feel. Today you care for it.|सबसे कच्ची पंक्ति ही भरोसा तय करती है। आज उसी पर ध्यान दें।|सर्वात कच्ची ओळच आत्मविश्वास ठरवते. आज तिच्याकडे लक्ष द्या.
+You sing the high phrases on “aa”, softly.|आप ऊँचे टुकड़े “आ” पर धीमे गाते हैं।|तुम्ही वरचे तुकडे “आ” वर हळू गाता.
+Soft high notes sound easy, and your voice stays fresh.|धीमे ऊँचे सुर सहज लगते हैं, और आवाज़ ताज़ा रहती है।|हळुवार वरचे स्वर सहज वाटतात, आणि आवाज ताजा राहतो.
+The whole performance again, with a quiet harmonium.|पूरी प्रस्तुति फिर, धीमे हारमोनियम के साथ।|पूर्ण सादरीकरण पुन्हा, हळू हार्मोनियमसोबत.
+You lead now, and the harmonium only follows you.|अब आप आगे हैं, हारमोनियम बस आपके पीछे चलता है।|आता तुम्ही पुढे, हार्मोनियम फक्त तुमच्या मागे.
+Today you sing for yourself, or for people you love.|आज आप अपने लिए गाते हैं, या अपनों के लिए।|आज तुम्ही स्वतःसाठी गाता, किंवा आपल्या माणसांसाठी.
+These 73 days have led you here. Enjoy every note.|ये 73 दिन आपको यहाँ लाए हैं। हर सुर का आनंद लें।|या 73 दिवसांनी तुम्हाला इथे आणले. प्रत्येक स्वराचा आनंद घ्या.
+You hear yourself on day 3, and today.|आप खुद को दिन 3 पर और आज सुनते हैं।|तुम्ही स्वतःला दिवस 3 चे आणि आजचे ऐकता.
+Now you can hear how your voice has grown. Keep singing.|अब आप सुन सकते हैं कि आवाज़ कितनी बढ़ी है। गाते रहें।|आता आवाज किती वाढला ते ऐकू शकता. गात राहा.
+{n} of 10|10 में से {1}|10 पैकी {1}
+After that|उसके बाद|त्यानंतर
+After this:|इसके बाद:|यानंतर:
+Then:|फिर:|मग:
+Next:|आगे:|पुढे:
+at least 10|कम से कम 10|किमान 10
+1 try left|1 कोशिश बाकी|1 प्रयत्न बाकी
+{n} tries left|{1} कोशिशें बाकी|{1} प्रयत्न बाकी
+A little lower|थोड़ा नीचे|थोडे खाली
+A little higher|थोड़ा ऊपर|थोडे वर
+The song, first half|बंदिश, पहला आधा हिस्सा|बंदिश, पहिला अर्धा भाग
+The song, second half|बंदिश, दूसरा आधा हिस्सा|बंदिश, दुसरा अर्धा भाग
+The ending, three times|अंत, तीन बार|शेवट, तीन वेळा
+sing the words with the harmonium.|हारमोनियम के साथ बोल गाएँ।|हार्मोनियमसोबत बोल गा.
+sing every note on aa with the harmonium.|हारमोनियम के साथ हर सुर आ में गाएँ।|हार्मोनियमसोबत प्रत्येक स्वर आकारात गा.
+sing the names with the harmonium.|हारमोनियम के साथ सुरों के नाम गाएँ।|हार्मोनियमसोबत स्वरांची नावे गा.
+Day {n}: {}|दिन {1}: {2}|दिवस {1}: {2}
+You go to Ni from close by, slowly.|आप नि तक पास से, धीरे जाते हैं।|तुम्ही नि पर्यंत जवळून, हळू जाता.
+1 day done|1 दिन पूरा|1 दिवस पूर्ण
+{n} of 10 minutes|10 में से {1} मिनट|10 पैकी {1} मिनिटे
+Hear Sa. Begin.|सा सुनें। शुरू करें।|सा ऐका. सुरू करा.
+, only listen, for {n} seconds.| दिखे, तो {1} सेकंड केवल सुनें।| दिसेल, तेव्हा {1} सेकंद फक्त ऐका.
+, {} with the harmonium, for {n} seconds.| दिखे, तो {2} सेकंड हारमोनियम के साथ {1}।| दिसेल, तेव्हा {2} सेकंद हार्मोनियमसोबत {1}.
+hum the note|सुर गुनगुनाएँ|स्वर गुणगुणा
+begin with mmm and open to aa|म्म्म से शुरू करके आ में खोलें|म्म्म ने सुरू करून आ मध्ये उघडा
+sing Saa|सा गाएँ|सा गा
+sing the name of the note|सुर का नाम गाएँ|स्वराचे नाव गा
+sing aa: soft, full, soft|आ गाएँ: धीमे, भरा हुआ, धीमे|आ गा: हळू, भरीव, हळू
+sing aa, ee and oo|आ, ई और ऊ गाएँ|आ, ई आणि ऊ गा
+sing aa, go up to Re and come back|आ गाएँ, रे तक जाकर लौटें|आ गा, रे पर्यंत जाऊन परत या
+sing aa|आ गाएँ|आ गा
+, sing the same note, for {n} seconds. The harmonium is quiet.| दिखे, तो वही सुर {1} सेकंड गाएँ। हारमोनियम चुप है।| दिसेल, तेव्हा तोच स्वर {1} सेकंद गा. हार्मोनियम शांत आहे.
+, keep the note by yourself, for {n} seconds.| दिखे, तो {1} सेकंड सुर को अकेले टिकाएँ।| दिसेल, तेव्हा {1} सेकंद स्वर एकट्याने धरा.
+alone.|अकेले।|एकट्याने.
+, and hear yourself.|, और खुद को सुनें।|, आणि स्वतःला ऐका.
+Follow the lights, and sing the names with the harmonium.|रोशनी के साथ चलें, और हारमोनियम के साथ नाम गाएँ।|दिव्यांसोबत चला, आणि हार्मोनियमसोबत नावे गा.
+Follow the lights, and sing the words with the harmonium.|रोशनी के साथ चलें, और हारमोनियम के साथ बोल गाएँ।|दिव्यांसोबत चला, आणि हार्मोनियमसोबत बोल गा.
+Follow the lights, and sing every note on aa with the harmonium.|रोशनी के साथ चलें, और हारमोनियम के साथ हर सुर आ में गाएँ।|दिव्यांसोबत चला, आणि हार्मोनियमसोबत प्रत्येक स्वर आकारात गा.
+. Only think the names.|। नाम केवल मन में सोचें।|. नावे फक्त मनात आणा.
+Avaroh: coming down|अवरोह: नीचे आते हुए|अवरोह: खाली येताना
+Locked|बंद|बंद
+. Complete days {n} to {n} first, one after the other.|। पहले दिन {1} से {2} एक के बाद एक पूरे करें।|. आधी दिवस {1} ते {2} एकामागून एक पूर्ण करा.
+How close you are|आप कितने पास हैं|तुम्ही किती जवळ आहात
+{}: Slow phrases|{1}: धीमे टुकड़े|{1}: संथ तुकडे
+orange|नारंगी|केशरी
+green|हरी|हिरवी
+one.|मात्रा पर।|मात्रेवर.
+Then sing the words with the harmonium.|फिर हारमोनियम के साथ बोल गाएँ।|मग हार्मोनियमसोबत बोल गा.
+Then sing the names with the harmonium.|फिर हारमोनियम के साथ सुरों के नाम गाएँ।|मग हार्मोनियमसोबत स्वरांची नावे गा.
+Then sing every note on aa with the harmonium.|फिर हारमोनियम के साथ हर सुर आ में गाएँ।|मग हार्मोनियमसोबत प्रत्येक स्वर आकारात गा.
+. Complete day {n} and day {n} first, one after the other.|। पहले दिन {1} और फिर दिन {2} पूरा करें।|. आधी दिवस {1} आणि मग दिवस {2} पूर्ण करा.
+step {n} of {n}, part {n}, 1 minute|{2} में से चरण {1}, भाग {3}, 1 मिनट|{2} पैकी पायरी {1}, भाग {3}, 1 मिनिट
+step {n} of {n}, about {n} minutes|{2} में से चरण {1}, लगभग {3} मिनट|{2} पैकी पायरी {1}, सुमारे {3} मिनिटे
+step {n} of {n}, {n} minutes|{2} में से चरण {1}, {3} मिनट|{2} पैकी पायरी {1}, {3} मिनिटे
+Your home note: {k}|आपका मूल सुर: {1}|तुमचा मूळ स्वर: {1}
+A wave that becomes steady: {n} times a second|एक लहर जो स्थिर होती है: एक सेकंड में {1} बार|एक लहर जी स्थिर होते: एका सेकंदात {1} वेळा
+, sing the names softly with the harmonium.| दिखे, तो हारमोनियम के साथ धीमे सुरों के नाम गाएँ।| दिसेल, तेव्हा हार्मोनियमसोबत हळू स्वरांची नावे गा.
+Your voice as a line, green where it met your Sa|आपकी आवाज़ एक रेखा में, हरी जहाँ वह सा से मिली|तुमचा आवाज एका रेषेत, हिरवा जिथे तो सा ला जुळला
+Your home note: {}|आपका मूल सुर: {1}|तुमचा मूळ स्वर: {1}
+: Sing aa on the same note. Stay until it fades.| दिखे: उसी सुर पर आ गाएँ। सुर के मिटने तक टिकें।| दिसेल तेव्हा: त्याच स्वरावर आ गा. तो विरेपर्यंत राहा.
+, sing it without the harmonium. The phone listens.| दिखे, तो बिना हारमोनियम के गाएँ। फ़ोन सुनता है।| दिसेल, तेव्हा हार्मोनियमशिवाय गा. फोन ऐकतो.
+, sing the same notes with the harmonium.| दिखे, तो वही सुर हारमोनियम के साथ गाएँ।| दिसेल, तेव्हा तेच स्वर हार्मोनियमसोबत गा.
+, sing it once more without the harmonium. The phone listens.| दिखे, तो एक बार और बिना हारमोनियम के गाएँ। फ़ोन सुनता है।| दिसेल, तेव्हा आणखी एकदा हार्मोनियमशिवाय गा. फोन ऐकतो.
+: Sing it softly with the harmonium.| दिखे: हारमोनियम के साथ धीमे गाएँ।| दिसेल तेव्हा: हार्मोनियमसोबत हळू गा.
+: {}| दिखे: {1}| दिसेल तेव्हा: {1}
+step {n} of {n}, part {n}|{2} में से चरण {1}, भाग {3}|{2} पैकी पायरी {1}, भाग {3}
+step {n} of {n}|{2} में से चरण {1}|{2} पैकी पायरी {1}
+Your Sa and your day 1 come along.|आपका सा और आपका दिन 1 साथ आते हैं।|तुमचा सा आणि तुमचा दिवस 1 सोबत येतात.
+Your Sa comes along.|आपका सा साथ आता है।|तुमचा सा सोबत येतो.
+Sign in there with your email, and your days are back.|वहाँ अपने ईमेल से साइन इन करें, आपके दिन लौट आएँगे।|तिथे तुमच्या ईमेलने साइन इन करा, तुमचे दिवस परत मिळतील.
+First save your progress with your email. Then sign in there.|पहले अपने ईमेल से प्रगति सेव करें। फिर वहाँ साइन इन करें।|आधी तुमच्या ईमेलने प्रगती सेव्ह करा. मग तिथे साइन इन करा.
+Your day 1 is kept.|आपका दिन 1 सुरक्षित है।|तुमचा दिवस 1 सुरक्षित आहे.
+Practise at least 10 minutes. 20 is better.|कम से कम 10 मिनट रियाज़ करें। 20 मिनट हों तो और अच्छा।|किमान 10 मिनिटे रियाज करा. 20 मिनिटे केलीत तर आणखी चांगले.
+The course is new, and shorter.|कोर्स नया है, और छोटा भी।|कोर्स नवीन आहे, आणि छोटाही.
+It now has 73 days, and your first raag begins on day 11. What you have learned counts: you go on with day {n}. Your minutes, results and recordings are all kept.|अब इसमें 73 दिन हैं, और पहला राग दिन 11 से शुरू होता है। आपने जो सीखा है वह गिना गया है: आप दिन {1} से आगे बढ़ेंगे। आपके मिनट, नतीजे और रिकॉर्डिंग सब सुरक्षित हैं।|आता यात 73 दिवस आहेत, आणि पहिला राग दिवस 11 पासून सुरू होतो. तुम्ही जे शिकलात ते मोजले आहे: तुम्ही दिवस {1} पासून पुढे जाल. तुमची मिनिटे, निकाल आणि रेकॉर्डिंग सर्व सुरक्षित आहेत.
+It now has 73 days, and your first raag begins on day 11. You have sung all of it. Your minutes, results and recordings are all kept.|अब इसमें 73 दिन हैं, और पहला राग दिन 11 से शुरू होता है। आप पूरा कोर्स गा चुके हैं। आपके मिनट, नतीजे और रिकॉर्डिंग सब सुरक्षित हैं।|आता यात 73 दिवस आहेत, आणि पहिला राग दिवस 11 पासून सुरू होतो. तुम्ही पूर्ण कोर्स गायला आहे. तुमची मिनिटे, निकाल आणि रेकॉर्डिंग सर्व सुरक्षित आहेत.
 `;

@@ -71,7 +71,7 @@ const startAt = (n) => { if (into) { S.turn = cur?.k === 'gate' ? 0 : Math.floor
 // ---- which buttons this part has
 const dress = () => {
   mins = plan(); at_ = null; since = 0; const k = cur?.k, line = k === 'phrase', bare = NOKEYS.includes(k) || cur?.kind === 'taal' || cur?.opts?.length > 7; $('t1').textContent = mmss(mins.reduce((a, b) => a + b, 0)); for (const id of ['keys', 'fly']) $(id).toggleAttribute('hidden', bare); $('see').hidden = bare; seeing(); $('deck').dataset.k = k; meDress(k);
-  $('pause').disabled = ['rec', 'play', 'pick', 'raag', 'choose'].includes(k); $('pos').disabled = false; $('skip').classList.remove('go'); $('deck').classList.toggle('waits', WAITS.includes(k)); $('slow').disabled = !['phrase', 'gate', 'taal', 'flow'].includes(k); $('rep1').disabled = !line; $('slow').setAttribute('aria-pressed', !!S.slow); $('rep1').setAttribute('aria-pressed', rep); drawKeys();
+  $('pause').disabled = ['rec', 'play', 'pick', 'raag', 'choose', 'know'].includes(k); $('pos').disabled = false; $('skip').classList.remove('go'); $('deck').classList.toggle('waits', WAITS.includes(k)); $('slow').disabled = !['phrase', 'gate', 'taal', 'flow'].includes(k); $('rep1').disabled = !line; $('slow').setAttribute('aria-pressed', !!S.slow); $('rep1').setAttribute('aria-pressed', rep); drawKeys();
 };
 $('slow').onclick = () => { S.slow = S.slow ? 0 : 1; $('slow').setAttribute('aria-pressed', !!S.slow); save(); if (!$('pause').dataset.on) redo(); };
 $('rep1').onclick = () => { rep = !rep; $('rep1').setAttribute('aria-pressed', rep); tip(rep ? 'This line will come back until you tap Repeat again.' : 'On to the next line.'); };
@@ -81,9 +81,9 @@ $('skip').onclick = () => { if (cur?.k === 'flow' && cur.jump?.(1)) return; goOn
 // Back is always the screen before this one. Before the first part that is the introduction (day 1) or the page the learner came from
 $('back').onclick = () => { if (cur?.k === 'flow' && cur.jump?.(-1)) return; into = 0; if (P ? !P.at : !S.step) return before(); S.turn = 0; if (P) P.at--; else S.step--; save(); paint(); };
 // a part has ended. The sound stays, and after a breath the next part begins. Parts that wait for a choice do not move on
-const WAITS = ['rec', 'play', 'pick', 'raag', 'choose', 'sa3'];
+const WAITS = ['rec', 'play', 'pick', 'raag', 'choose', 'know'];
 const onward = () => {
   const me = run; if (WAITS.includes(cur?.k)) { $('skip').classList.add('go'); return; } if (P && !P.min) { playIcon(false); return; }
   if (window.__hold) { $('skip').classList.add('go'); return; } const nx = P ? P.s[(P.at || 0) + 1] : lesson(S.day).s[S.step + 1], q = nx?.make ? nx.make() : nx; setTimeout(() => { if (me === run && q) tip('Next: ' + q.h[0].toLowerCase() + q.h.slice(1)); }, 1600 / SPEED);
-  setTimeout(() => { if (me === run && les && !$('deck').hidden) goOn(); }, (['tune', 'perform', 'gate', 'check', 'quiz', 'ear'].includes(cur?.k) ? 5000 : 3200) / SPEED);
+  setTimeout(() => { if (me === run && les && !$('deck').hidden) goOn(); }, (['perform', 'gate', 'quiz', 'ear'].includes(cur?.k) ? 5000 : 3200) / SPEED);
 };

@@ -3,7 +3,7 @@
 // New English words need a line in words.js: node tests/lang.cjs lists the ones that have none. What has no line stays English.
 // To keep something as it is (a name, what a person wrote), put translate="no" on it.
 const LANGS = { en: 'English', hi: 'हिन्दी', mr: 'मराठी' };
-let LANG = 'en', langAsk = true; try { LANG = localStorage.getItem('sadhana-lang') || 'en'; langAsk = !localStorage.getItem('sadhana-lang'); } catch (e) {} // langAsk: nobody has chosen yet, so the welcome asks
+let LANG = 'en', langAsk = true; try { LANG = localStorage.getItem('sadhana-lang') || 'en'; langAsk = !localStorage.getItem('sadhana-lang'); const l = new URLSearchParams(location.search).get('l'); if (langAsk && Object.hasOwn(LANGS, l)) { langAsk = false; localStorage.setItem('sadhana-lang', LANG = l); } } catch (e) {} // langAsk: nobody has chosen yet, so the welcome asks
  if (!LANGS[LANG]) LANG = 'en';
 document.documentElement.lang = LANG;
 if (LANG !== 'en') document.write('<script src="words.js"><\/script>');

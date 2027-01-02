@@ -1,31 +1,16 @@
-// The course as 27 lessons, each one a week of seven short days. n: name, r: what to read before singing, s: its notes
+// The course as 11 lessons. n: name, r: what to read before singing, s: its notes, d: how many days (seven, unless it says otherwise)
 const LESSONS = [
-  ['Find your home note', 'Sa is the note you sing without trying, as easy as talking. Every other note is measured from it. This week you find yours and give it a gentle start and end.', 'S'],
-  ['Hold your Sa', 'A steady Sa is the ground of all singing. This week you hold it longer, leave it, and come back to it.', 'S'],
-  ['Three notes: Sa, Re, Ga', 'Two steps up from home. With three notes you can already make a tune and sing back what you hear.', 'S R G'],
-  ['Up to Pa', 'Ma sits very close to Ga. Pa is a second home, a friend of Sa. These two notes, Sa and Pa, never change.', 'S R G M P'],
-  ['All seven notes', 'Dha, Ni, and Sa again one floor up. By the end you walk the whole way up and down.', 'S R G M P D N'],
-  ['Threes, and Dadra', 'A pattern repeats a small shape from each note. Singers practise them every day. Dadra is a cycle of six beats that sways.', 'S R G M P D N'],
-  ['Twos, fours, and Keherwa', 'Two new patterns, and a cycle of eight beats that you already know from many songs.', 'S R G M P D N'],
-  ['Skips, and Teentaal', 'Jump over a note and land in tune. Teentaal has sixteen beats and is the most used cycle of all.', 'S R G M P D N'],
-  ['At home in the beat', 'Nothing new this week. You go back to Dadra, Keherwa and Teentaal, one at a time, until your hand knows where beat 1 is.', 'S R G M P D N'],
-  ['Patterns in time', 'Your last two patterns. Then you sing with the tabla from start to end.', 'S R G M P D N'],
-  ['Meet Bhupali', 'A raag is a family of notes with its own mood. Bhupali has five notes and is sung in the early night. Ga is its heart.', 'S R G P D'],
-  ['Bhupali, slowly', 'An alaap opens a raag without words or beat. You learn eight slow phrases and join them.', 'S R G P D'],
-  ['Your first song', 'The first part of a song is called the sthayi. You learn it in note names, with Teentaal.', 'S R G P D'],
-  ['The song climbs', 'The second part, the antara, goes up to the high Sa and comes home.', 'S R G P D'],
-  ['The song speaks', 'The same tune, now with words about an evening and its stars.', 'S R G P D'],
-  ['Sing it whole', 'A short alaap, then your whole song with the tabla.', 'S R G P D'],
+  ['Your seven notes', 'First you hear what a note is. Two days are only for Sa, your home note. Then you go up, which is called aaroh, and come down, which is avroh.', 'S R G M P D N'],
+  ['Two alankars', 'An alankar is a small shape that climbs step by step. Sa Sa, Re Re. Then Sa Re Ga, Re Ga Ma. They make your notes firm for the raags.', 'S R G M P D N', 3],
+  ['Meet Bhupali', 'A raag is a family of notes with its own mood. Bhupali has five notes and is sung in the early night. You learn its aaroh, avroh and sargam, then its alaap.', 'S R G P D'],
+  ['The Bhupali song', 'Your first song, line by line in sargam, then with tabla, then with its words about an evening and its stars.', 'S R G P D'],
   ['Meet Yaman', 'The great evening raag. It adds Ni and a raised Ma, called tivra Ma, to the notes of Bhupali.', 'S R G M# P D N'],
-  ['Yaman, slowly', 'Phrases often begin below Sa, on low Ni. Let the raised Ma glow.', 'S R G M# P D N'],
-  ['The Yaman song', 'A tune about lamps and a quiet night, first in note names.', 'S R G M# P D N'],
-  ['Yaman with words', 'You add the words, then set Yaman beside Bhupali.', 'S R G M# P D N'],
+  ['The Yaman song', 'A tune about lamps and a quiet night, first in sargam, then with words.', 'S R G M# P D N'],
   ['Meet Kafi', 'Tender, like a folk song. Ga and Ni are lowered here. They are called komal.', 'S R g M P D n'],
-  ['Kafi, slowly', 'New singers sing the soft notes too high. Let them sit low, and rest on Pa.', 'S R g M P D n'],
-  ['The Kafi song', 'A song of colour and spring, first in note names.', 'S R g M P D n'],
-  ['Three raags', 'The words of Kafi, and three moods in one voice.', 'S R g M P D n'],
+  ['The Kafi song', 'A song of colour and spring, first in sargam, then with words.', 'S R g M P D n'],
   ['Choose your raag', 'You pick the raag you go back to. Then you learn to open it, and sing your first quick run, a taan.', ''],
   ['Shape your performance', 'More runs, a cycle of your own, and the phrase sung three times that ends it all.', ''],
   ['Your first performance', 'You put it together, rest a day, and sing for five minutes.', ''],
-].map(([n, r, s]) => ({ n, r, s }));
-const lessonOf = (d) => Math.floor((d - 1) / 7), dayIn = (d) => (d - 1) % 7 + 1;
+].map(([n, r, s, d = 7]) => ({ n, r, s, d }));
+LESSONS.forEach((l, i) => { l.a = i ? LESSONS[i - 1].b + 1 : 1; l.b = l.a + l.d - 1; });
+const lessonOf = (d) => { const i = LESSONS.findIndex((l) => d <= l.b); return i < 0 ? LESSONS.length - 1 : i; }, dayIn = (d) => d - LESSONS[lessonOf(d)].a + 1, daysIn = (d) => LESSONS[lessonOf(d)].d, daysOf = (i) => Array.from({ length: LESSONS[i].d }, (_, x) => LESSONS[i].a + x);

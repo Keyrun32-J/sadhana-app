@@ -2,7 +2,7 @@
 // the lesson screen and the steps of stage 1. Lessons are in days.js and course.js, later steps in practice.js, the four pages in pages.js.
 const $ = (id) => document.getElementById(id);
 const SPEED = window.__speed || 1; // tests run the clock faster
-const D3 = 146.832, SA_MIN = -5, SA_MAX = 10; // Sa in semitones from D3: A2 to C4
+const D3 = 146.832, SA_MIN = -10, SA_MAX = 14; // Sa in semitones from D3: E2 to E4, so that every first hum can be somebody's Sa
 const NAMES = ['D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B', 'C', 'C#'];
 const saName = (s) => NAMES[(s + 12) % 12], clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
@@ -12,14 +12,27 @@ const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullY
 // Version 2 of what is remembered: a week was put in after day 56, so later days and lessons moved on by one week. Every state is brought up to date before it is used,
 // from this device, from the learner's store or from an account. Whoever stood right before the old day 57 now meets the new week
 const NEW_AT = 57, later = (d) => (+d >= NEW_AT ? +d + 7 : +d);
-const renew = (x) => {
+const renew2 = (x) => {
   if (!x || x.v >= 2) return x; const keys = (o, f) => (o ? Object.fromEntries(Object.entries(o).map(([k, y]) => [f(k), y])) : o), name = (t) => (typeof t === 'string' ? t.replace(/^Lesson (\d+),/, (m, n) => `Lesson ${+n > 8 ? +n + 1 : n},`) : t);
   const wait_ = x.next === NEW_AT && !x.done?.[NEW_AT] && !(x.open && x.day === NEW_AT); // the new week comes next
   const y = { ...x, v: 2 }; if (x.done) y.done = keys(x.done, later); if (x.gates) y.gates = keys(x.gates, later); if (x.byl) y.byl = keys(x.byl, (k) => (+k >= 8 ? +k + 1 : +k));
   for (const k of ['day', 'next', 'short']) if (x[k]) y[k] = later(x[k]); if (wait_) y.next = NEW_AT; if (x.extra) y.extra = x.extra.map(later);
   if (x.sess) y.sess = x.sess.map((q) => ({ ...q, k: name(q.k) })); if (x.diary) y.diary = Object.fromEntries(Object.entries(x.diary).map(([k, l]) => [k, l.map(name)])); return y;
 };
-let S = { v: 2, sa: 0, day: 1, done: {}, extra: [], checks: 0, passed: false, mic: null, step: 0, turn: 0, open: 0, at: 0 };
+// Version 3: the course of 73 days, where raags begin on day 11 (KJ, 2026-12-31). WAS[d]: the day of the old course (of 189) that taught what day d teaches now. A day is done if that one was done,
+// and the learner goes on with the first day that is still new. Everything measured is kept. Lesson numbers in old lists would now be wrong, so there only the names stay
+const WAS = [0, 1, 4, 14, 22, 32, 33, 35, 43, 43, 49, 71, 72, 73, 75, 76, 79, 83, 86, 88, 93, 96, 101, 104, 112, 113, 116, 116, 117, 118, 121, 124, 128, 129, 131, 132, 134, 135, 140, 141, 144, 144, 145, 146, 149, 152, 156, 157, 159, 160, 162, 163, 168, ...Array.from({ length: 21 }, (_, i) => 169 + i)];
+const renew = (x0) => {
+  if (!x0 || x0.v >= 3) return x0; const x = renew2(x0), y = { ...x, v: 3 }, D = x.done || {}, G = x.gates, cut = (t) => (typeof t === 'string' ? t.replace(/^Lesson \d+, day \d+: /, '') : t); y.done = {};
+  WAS.forEach((o, d) => { if (d && D[o]) y.done[d] = D[o]; }); if (G) { y.gates = {}; for (const [d, o] of [[10, 70], [24, 112], [52, 168]]) if (G[o]) y.gates[d] = G[o]; }
+  if (x.byl) { y.byl = {}; for (const [k, [h, n]] of Object.entries(x.byl)) { const i = [5, 10, 12, 16, 18, 20, 22, 24, 25, 26, 99].findIndex((e) => +k < e), z = (y.byl[i] ??= [0, 0]); z[0] += h; z[1] += n; } }
+  if (x.next || x.open || Object.keys(D).length) { const from = x.next || (x.open ? x.day : 0), n = D[189] && !x.next ? 0 : WAS.findIndex((o, d) => d && o >= from && !y.done[d]); y.next = n > 0 ? n : D[189] ? null : WAS.length - 1; y.day = y.next || 1; }
+  if (Object.keys(D).length) y.came = 1; // home says once why the number of the day is a smaller one (way.js)
+  y.open = y.step = y.turn = y.short = 0; y.extra = []; y.why2 = x.why3; delete y.why3; if (x.sess) y.sess = x.sess.map((q) => ({ ...q, k: cut(q.k) })); if (x.diary) y.diary = Object.fromEntries(Object.entries(x.diary).map(([k, l]) => [k, l.map(cut)])); return y;
+};
+// a recording made on a day of the old course, and the day it belongs to now. Where two would meet, the older place keeps its own name, so none is lost
+const REC = { 7: 3, 35: 10, 112: 24, 140: 38, 168: 52, 189: 73 }, recKey = (k) => (typeof k !== 'number' ? k : REC[k] || `old-${k}`);
+let S = { v: 3, sa: 0, day: 1, done: {}, extra: [], mic: null, step: 0, turn: 0, open: 0, at: 0 };
 try { S = { ...S, ...renew(JSON.parse(localStorage.getItem(KEY) || '{}')) }; } catch (e) {}
 let P = null; // a practice on its own, outside the course: { s: [step], keep: the turn of the day's lesson }
 let save = () => {
@@ -29,10 +42,10 @@ let save = () => {
 };
 // recordings never leave the device
 const box = (mode, f) => new Promise((ok, no) => {
-  const o = indexedDB.open('find-your-sa', 2);
-  o.onupgradeneeded = (e) => { // recordings of a day are kept under its number, so they move with it. From the last day back, so that none is written over
-    if (!e.oldVersion) return o.result.createObjectStore('rec'); const T = o.transaction.objectStore('rec');
-    T.openCursor(IDBKeyRange.bound(NEW_AT, 1e4), 'prev').onsuccess = (c) => { const r = c.target.result; if (!r) return; T.put(r.value, r.key + 7); r.delete(); r.continue(); };
+  const o = indexedDB.open('find-your-sa', 3);
+  o.onupgradeneeded = (e) => { // recordings of a day are kept under its number, so they move with it. All are read first, then written to their new places
+    if (!e.oldVersion) return o.result.createObjectStore('rec'); const T = o.transaction.objectStore('rec'), all = [];
+    T.openCursor().onsuccess = (c) => { const r = c.target.result; if (r) { all.push([r.key, r.value]); return r.continue(); } T.clear(); for (const [k, b] of all) T.put(b, recKey(e.oldVersion < 2 && typeof k === 'number' ? later(k) : k)); };
   }; o.onerror = () => no(o.error);
   o.onsuccess = () => { const q = f(o.result.transaction('rec', mode).objectStore('rec')); q.onsuccess = () => { ok(q.result); o.result.close(); }; q.onerror = () => no(q.error); };
 });
@@ -209,7 +222,7 @@ document.addEventListener('click', (e) => {
 // Screens where the voice is the big picture (voice() above) have it there instead. With a note to match it shows the distance from that note, otherwise from the nearest one
 const me = { l: null, c: 0, k: null, at: -9, said: 0, show: false };
 const meDress = (k) => {
-  const e = $('lv'), no = ['pick', 'raag', 'play'].includes(k) || cur?.opts?.length > 7; me.show = !no; e.hidden = no; if (no) return; me.l = { ...trace(), band: 50, z: 110, abs: k === 'speak' }; me.k = null; me.at = -9; me.want = null; me.till = 0; e.classList.toggle('off', !mic);
+  const e = $('lv'), no = ['pick', 'raag', 'play', 'know'].includes(k) || cur?.opts?.length > 7; me.show = !no; e.hidden = no; if (no) return; me.l = { ...trace(), band: 50, z: 110, abs: k === 'speak' }; me.k = null; me.at = -9; me.want = null; me.till = 0; e.classList.toggle('off', !mic);
   if (!mic) { e.innerHTML = `<button id="mm">${icon('mic')}<span>Turn on the microphone to see your voice</span></button>`; $('mm').onclick = async () => { S.mic = 1; S.asked = Date.now(); save(); if (await micOn()) paint(); else { S.mic = 0; save(); tip(NOMIC); } }; return; }
   e.innerHTML = `<canvas id="${lined() ? 'ml' : 'mc'}" aria-hidden="true"></canvas><p id="lvt"><b></b><small></small></p>${pvHtml(lined())}`; me.said = 0;
 };
@@ -254,6 +267,12 @@ const HOW = { // what the learner is asked to do, as it changes during the note
   mind: ['Sing aa'], eyes: ['Eyes closed. Sing aa'], alone: ['Sing alone'], wait: ['Now sing'], slide: ['Sa', 'Up to Re', 'Home to Sa'], srs: ['Sa', 'Re', 'Sa'], air: ['Sss, slowly out'],
 };
 const STEP = {
+  // something to know before singing: a few facts and buttons to hear it. The keys show the notes. play: [name, lines, tabla]. auto: the one that plays by itself. The learner goes on when ready
+  async know(q) {
+    $('mid').innerHTML = (q.facts ? `<ul class="facts tell">${q.facts.map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`).join('')}</ul>` : strings('play')) + status + `<div class="row know">${q.play.map(([t], i) => `<button data-w="${i}">${icon('play')}<span>${t}</span></button>`).join('')}</div>`;
+    const go = async (i) => { const [, L, beat] = q.play[i]; await playLines(L, beat ? TAAL[beat].bt : .6, beat); tip(q.tip); ready(); };
+    $('mid').querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => step(() => go(b.dataset.w)); }); tip(q.tip); ready(); if (q.auto !== undefined) await go(q.auto);
+  },
   async breathe(q) {
     $('mid').innerHTML = strings('drone') + ringHtml('') + status; $('ring').classList.add('breath');
     await warm(); await wait(.05); drone(true);
@@ -338,30 +357,8 @@ const STEP = {
     }
     $('turns').textContent = ''; cue('Good listening.', 'ok'); tip('The score does not matter. The listening does.'); $('rep').hidden = true; ready();
   },
-  async tune(q) {
-    const A = [0, 2, 4, 2, 0], seat = { 0: 0, 2: 1, 4: 2 };
-    $('mid').innerHTML = voice() + `<div class="stairs">${['Sa', 'Re', 'Ga'].map((n) => `<i>${q.names ? n : ''}</i>`).join('')}</div>` + status + '<button class="wide" id="again" hidden>Sing it again</button>';
-    const lamp = (k) => document.querySelectorAll('.stairs i').forEach((e, i) => e.classList.toggle('on', seat[k] === i));
-    const go = async () => {
-      $('again').hidden = true; await warm(); await wait(.05); drone(true); await wait(.6);
-      for (const [word, d] of [['Listen', .95], ['Sing together', 1.3], ['Once more, together', 1.3]]) {
-        cue(word, word === 'Listen' ? 'q' : ''); A.forEach((k, i) => sustain(k, i * d / SPEED, (d + (i < 4 ? .14 : .9)) / SPEED, .8, .09, i < 4 ? .16 : .5));
-        const j = mic && word !== 'Listen' ? judge((x) => (x % d < .4 ? null : A[Math.floor(x / d)] ?? null), 70) : null; if (mic) mic.leak = .012;
-        for (const k of A) { lamp(k); ampK = k; amp = .8; await wait(d); } hearing = null; lamp(-1); amp = .15; await wait(1.6); if (j && j.all > 1) tip(j.good / j.all > .5 ? 'Your voice and the harmonium moved together.' : 'Lovely. Let the harmonium lead you.');
-      }
-      cue('That was music.', 'ok'); $('again').hidden = false; ready();
-    };
-    $('again').onclick = () => { quiet(playing); step(go); }; return go();
-  },
   async pick(q) {
-    if (q.list) { $('mid').innerHTML = `<div class="stack">${q.list.map((x, i) => `<button class="wide" data-i="${i}">${x.h === 'Warm up' ? x.say.replace(/\.$/, '') : x.h}</button>`).join('')}</div>`; $('mid').querySelectorAll('button').forEach((b) => { b.onclick = () => { S.turn = 0; const x = { ...q.list[b.dataset.i], m: q.m }; cur = x; dress(); step(() => STEP[x.k](x)); }; }); return; }
-    const L = [2, 3, 4, 5, 6].map((d) => [DAYS[d - 1].t, DAYS[d - 1].s.filter((s) => s.k === 'sing').sort((a, b) => b.m - a.m)[0]]);
-    $('mid').innerHTML = `<div class="stack">${L.map(([t], i) => `<button class="wide" data-i="${i}">${t}</button>`).join('')}</div>`;
-    $('mid').querySelectorAll('button').forEach((b) => { b.onclick = () => { const s = L[b.dataset.i][1]; S.turn = 0; cur = { ...s, m: q.m }; dress(); step(() => STEP.sing(cur)); }; });
-  },
-  async free(q) {
-    $('mid').innerHTML = (mic ? voice('Sa', !S.pv) : strings('drone') + ringHtml('Sa')) + status; await warm(); await wait(.05); drone(true); if (mic) { mic.leak = .006; judge(() => 0, 50); }
-    const t0 = performance.now(); ring = () => (performance.now() - t0) / 1000 * SPEED / (q.m * 60); cue('Sing Sa whenever you like', 'q'); tip('Rest as often as you want.'); await wait(q.m * 60); cue('That was yours.', 'ok'); ready();
+    $('mid').innerHTML = `<div class="stack">${q.list.map((x, i) => `<button class="wide" data-i="${i}">${x.h === 'Warm up' ? x.say.replace(/\.$/, '') : x.h}</button>`).join('')}</div>`; $('mid').querySelectorAll('button').forEach((b) => { b.onclick = () => { S.turn = 0; const x = { ...q.list[b.dataset.i], m: q.m }; cur = x; dress(); step(() => STEP[x.k](x)); }; });
   },
   async rec(q) {
     hush(); const draw = (h) => { $('mid').innerHTML = `${q.what ? `<p id="what">${q.what}</p>` : '<ol class="stack"><li>Sing Sa three times, resting in between.</li><li>Then sing your tune once.</li></ol>'}<button class="wide" id="hs">Hear Sa first</button>${h}${status}`; $('hs').onclick = async () => { await warm(); quiet(playing); sustain(0, 0, 3, .8, .1, .6); }; };
@@ -385,33 +382,6 @@ const STEP = {
     }
     if (!n) tip('There is no recording on this device. You can go on.'); ready();
   },
-  async sa3() {
-    const base = S.sa, L = [-1, 1, 0].map((x) => base + x).filter((x) => x >= SA_MIN && x <= SA_MAX), word = (s) => (s < base ? 'One step lower' : s > base ? 'One step higher' : 'As it was'); let i = 0;
-    $('mid').innerHTML = voice() + `<div class="stack">${L.map((s) => `<button class="wide" data-s="${s}">${word(s)}</button>`).join('')}</div>` + status; await warm(); await wait(.05); cue('Hum with each one'); tip('Then leave the easiest one chosen.');
-    const go = (s) => { S.sa = s; save(); quiet(playing); drone(true); amp = .8; sustain(0, .1, 18, .8, .15, 1.5); $('mid').querySelectorAll('[data-s]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.s === s)); if (++i > 1) ready(); };
-    $('mid').querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => go(+b.dataset.s); }); if (mic) { mic.leak = .012; judge(() => 0, 50); }
-  },
-  async check(q) {
-    let good = 0; $('mid').innerHTML = voice('Sa') + status + '<div class="row" id="yn" hidden><button id="yes">Yes, steady</button><button id="no">Not yet</button></div>'; await warm(); await wait(.05);
-    for (let i = 1; i <= 6 && good < 3; i++) {
-      $('turns').textContent = `Try ${i} of 6, ${good} steady`; $('ring').classList.remove('ok'); ring = () => 0; drone(true); quiet(playing); cue('Listen', 'q'); amp = .8; sustain(0, 0, 4.4, .8, .1, .8); await wait(4.5); amp = .15;
-      cue('Breathe in', 'q'); gapLeak = 0; inGap = !!mic; await wait(2); if (inGap) { mic.leak = Math.min(mic.leak, Math.max(.001, gapLeak)); inGap = false; } cue('Sing and stay'); let hit;
-      if (mic) {
-        // the ring follows the steady seconds, so a wobble does not end the try
-        const j = judge((x) => (x < .4 ? null : 0), 35); ring = () => j.run / 8; const t0 = performance.now(), t = () => (performance.now() - t0) / 1000 * SPEED;
-        while (j.best < 8 && t() < 14 && !(j.all > 1 && j.off > 1.5 && !j.ok && V === null)) await wait(.1); hearing = null; hit = j.best >= 8; ring = () => (hit ? 1 : j.best / 8);
-        tip(hit ? 'Eight steady seconds.' : j.all < .8 ? 'I cannot hear you yet. Come closer, or sing a little louder.' : j.oct && j.best >= 1 ? `Steady for ${Math.floor(j.best)} seconds. Spend the breath slowly.` : verdict(j)[1] ? `Steady for ${Math.floor(j.best)} second${Math.floor(j.best) === 1 ? '' : 's'}. Spend the breath slowly.` : verdict(j)[0]);
-      } else {
-        const t0 = performance.now(); ring = () => (performance.now() - t0) / 1000 * SPEED / 8; await wait(8); cue('Did it feel steady?'); $('yn').hidden = false; const me = run;
-        hit = await new Promise((ok) => { $('yes').onclick = () => ok(true); $('no').onclick = () => ok(false); }); if (me !== run) throw 'left'; $('yn').hidden = true;
-      }
-      if (hit) good++; cue(hit ? 'Steady.' : 'Rest', hit ? 'ok' : 'q'); $('turns').textContent = `Try ${i} of 6, ${good} steady`; if (good < 3 && i < 6) await wait(8);
-    }
-    S.checks++; if (good >= 3) { S.passed = true; S.extra = []; cue('Your Sa is steady.', 'ok'); tip('Three times eight seconds. Lesson 2 is done.'); }
-    else if (S.checks < 2) { S.extra = [9, 11, 13, 14]; cue('Your Sa is growing.', 'ok'); tip('Let us give it three more days. Then we try again.'); }
-    else { S.passed = true; S.extra = []; cue('You are ready to go on.', 'ok'); tip('Sa stays in your warm-up every day, so it keeps growing.'); }
-    save(); ready();
-  },
 };
 const NOMIC = `The microphone is off or not allowed here. ${MICHELP} Every lesson also works without it.`;
 
@@ -419,8 +389,8 @@ const NOMIC = `The microphone is off or not allowed here. ${MICHELP} Every lesso
 let lock = null;
 // the steps of a day. In stage 6 they depend on the raag the learner chose
 const fullLesson = (n) => { const d = DAYS[n - 1]; return typeof d.s === 'function' ? { ...d, s: d.s(n) } : d; };
-const WHOLE = ['speak', 'choose', 'check', 'gate', 'rec', 'play', 'perform', 'raag', 'sa3', 'tune', 'ear']; // steps that a 5-minute day does not cut
-const canShort = (n) => !fullLesson(n).s.some((q) => ['speak', 'check', 'gate', 'rec', 'perform', 'raag', 'ear', 'sa3'].includes(q.k));
+const WHOLE = ['know', 'speak', 'choose', 'gate', 'rec', 'play', 'perform', 'raag', 'ear']; // steps that a 5-minute day does not cut
+const canShort = (n) => !fullLesson(n).s.some((q) => ['speak', 'gate', 'rec', 'perform', 'raag', 'ear'].includes(q.k));
 const lesson = (n) => { const d = fullLesson(n); return S.short === n ? { ...d, s: d.s.map((q) => (WHOLE.includes(q.k) ? q : { ...q, m: q.m / 2, ...(q.n && { n: Math.ceil(q.n / 2) }) })) } : d; };
 let cur = null; // the step on the screen
 // the same way everywhere: hear it, then sing it along with the harmonium (KJ). Not where singing alone is the point: the checks, the silence, the performance
@@ -442,7 +412,7 @@ const dayNotes = () => {
 const finish = () => {
   run++; hearing = null; line = ring = picture = view = tgt = null; hush(); micOff(); $('deck').hidden = true; const n = S.day, d = lesson(n); if (S.step === 0 && !les) return;
   diary(`Lesson ${lessonOf(n) + 1}, day ${dayIn(n)}: ${DAYS[n - 1].t}`); S.done[n] = Date.now(); S.last = Date.now(); if (S.extra[0] === n) S.extra.shift(); S.open = 0; S.step = S.turn = 0; S.next = S.extra[0] || (n === DAYS.length ? null : Math.max(n + 1, S.next || 1)); save();
-  const pass = n === 14, grow = S.extra.at(-1) === n && GATES.includes(n), end = grow && !pass ? 'It is growing. Let us give it three more days.' : pass ? (S.passed ? 'Two weeks done. You have a home note.' : S.extra.length ? 'Your Sa is growing. Let us give it three more days.' : d.end || 'You finished today.') : d.end;
+  const grow = S.extra.at(-1) === n && GATES.includes(n), end = grow ? 'It is growing. Let us give it three more days.' : d.end;
   $('dots').innerHTML = d.s.map(() => '<i class="d"></i>').join(''); const sec = grow ? -1 : SECTIONS.findIndex((x) => x.b === n), to = SECTIONS[sec + 1]; $('say').innerHTML = `<p>${sec >= 0 ? `Section ${sec + 1} is done: ${SECTIONS[sec].t}` : `Lesson ${lessonOf(n) + 1}, day ${dayIn(n)} is done`}</p><h2 id="h" tabindex="-1">${end}</h2>`; $('mid').innerHTML = strings('join') + `${wonNote(newWon())}${sessionNote()}${dayNotes()}<p id="tip">${S.next ? `Next time: ${sec >= 0 && to ? `section ${sec + 2}, ${to.t}` : DAYS[S.next - 1].t}. Rest your voice until then.` : 'Rest your voice now.'}</p>`;
   const ag = S.again?.length || 0; $('foot').innerHTML = `<button class="go" id="next">Done</button>${ag ? `<button class="wide" id="ag">Sing ${ag === 1 ? 'the hard line' : 'the hard lines'} again</button>` : ''}<button class="wide" id="shr">${icon('share')}<span>Share</span></button>`; $('shr').onclick = () => shareCard('day'); $('next').onclick = () => { close(); phonePlan(); offerAccount(); }; if (ag) $('ag').onclick = () => { close(); practise(againStep()); }; $('h').focus({ preventScroll: true });
 };
@@ -452,10 +422,11 @@ const hurt = () => {
   $('foot').innerHTML = '<button class="go" id="next">Finish for today</button><button class="wide" id="bk">I am fine, go back</button>'; $('next').onclick = () => { if (P) return close(); S.done[S.day] ||= Date.now(); S.last = Date.now(); S.open = 0; S.step = S.turn = 0; S.next = S.extra[0] || S.next || S.day; save(); close(); };
   $('bk').onclick = async () => { if (S.mic) await micOn(); paint(); }; $('h').focus({ preventScroll: true });
 };
-const show = () => { les = 1; $('les').hidden = false; $('sheet').close(); $('home').inert = $('nav').inert = true; document.body.style.overflow = 'hidden'; navigator.wakeLock?.request('screen').then((l) => { lock = l; }).catch(() => {}); };
-const close = () => { run++; whyEnd(); $('deck').hidden = true; hearing = null; if (P) { S.turn = P.keep; if (P.was) S.now = P.was; P = null; } save(); les = line = ring = picture = view = tgt = null; hush(); micOff(); lock?.release().catch(() => {}); lock = null; $('les').hidden = true; $('home').inert = $('nav').inert = false; document.body.style.overflow = ''; home(); $('hh').focus({ preventScroll: true }); };
+const show = () => { les = 1; $('les').hidden = false; $('sheet').close(); $('home').inert = $('nav').inert = $('jn').inert = true; document.body.style.overflow = 'hidden'; navigator.wakeLock?.request('screen').then((l) => { lock = l; }).catch(() => {}); };
+const close = () => { run++; whyEnd(); $('deck').hidden = true; hearing = null; if (P) { S.turn = P.keep; if (P.was) S.now = P.was; P = null; } save(); les = line = ring = picture = view = tgt = null; hush(); micOff(); lock?.release().catch(() => {}); lock = null; $('les').hidden = true; $('home').inert = $('nav').inert = $('jn').inert = false; document.body.style.overflow = ''; home(); $('hh')?.focus({ preventScroll: true }); };
 // day n from its start, or from the place where it was left
 const begin = async (n, keep, short) => {
+  if (!window.__lesson) { if ($('sheet').open) $('sheet').close(); location.hash = mayDay(n) ? `#day.${n}` : `#join.${n}`; return; } // the days are in way.js now. What follows is the lesson before it, used by nothing but its own tests
   if (!mayDay(n)) return locked(() => { $('sheet').close(); begin(n, keep, short); }); const sec = SECTIONS.findIndex((x) => x.a === n); if (sec >= 0 && !keep && !S[SEEN[sec]] && !(sec && window.__read)) return why(0, () => begin(n, keep, short), sec); sitDown(`Lesson ${lessonOf(n) + 1}, day ${dayIn(n)}: ${DAYS[n - 1].t}`);
   if (!keep) { S.day = n; S.step = S.turn = 0; S.now = {}; S.short = short ? n : 0; } S.open = 1; save(); show(); warm().catch(() => {});
   if (S.mic === null) return askMic(); if (S.mic && !(await micOn())) { S.mic = 0; save(); return askMic(NOMIC); } paint();

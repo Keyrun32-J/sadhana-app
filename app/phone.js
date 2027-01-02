@@ -16,7 +16,7 @@ const earSet = () => (IPHONE ? `<div class="set"><span><b>I use earphones</b><sp
 // So it is looked for each time the app comes back, and taken by opening the page again: never while somebody sings, reads a sheet or points at something
 if ('serviceWorker' in navigator && isSecureContext) {
   const W = navigator.serviceWorker, had = !!W.controller; let reg = null, fresh = false, last = 0;
-  const free = () => typeof les !== 'undefined' && !les && !tuning && !pointing && tab !== 'play' && !document.querySelector('dialog[open]:not(#hi)');
+  const free = () => typeof les !== 'undefined' && !les && !tuning && !pointing && !App.busy && tab !== 'play' && !document.querySelector('dialog[open]:not(#hi)');
   const take = () => { if (!had) return; if (fresh) { if (free()) location.reload(); } else if (reg?.waiting && free()) reg.waiting.postMessage('now'); };
   const seek = () => { if (reg && Date.now() - last > 60000) { last = Date.now(); reg.update().catch(() => {}); } take(); };
   W.addEventListener('controllerchange', () => { if (had && !fresh) { fresh = true; take(); } });

@@ -21,7 +21,7 @@ const boxes = () => {
   for (const top of les ? [$('les')] : [$('home'), $('nav')]) for (const e of top.querySelectorAll(PARTS)) if (!e.parentElement.closest('button,svg,summary,a') && out.length < 60) put(e); return out;
 };
 const phoneIs = () => { const u = navigator.userAgent, a = /Android ([\d.]+)(?:; ([^;)]+))?/.exec(u), i = /(iPhone|iPad).*? OS ([\d_]+)/.exec(u); return i ? `${i[1]}, iOS ${i[2].replace(/_/g, '.')}` : a ? `Android ${a[1]}${a[2] && a[2] !== 'K' ? ', ' + a[2].replace(/ Build.*/, '') : ''}` : /Windows/.test(u) ? 'Windows computer' : /Mac OS/.test(u) ? 'Mac' : 'Computer'; };
-const whereIs = () => ({ page: les ? (P ? 'Practice' : `Lesson ${lessonOf(S.day) + 1}, day ${dayIn(S.day)}`) : TABS[tab] || tab, ...(les && { part: cur?.k || '', cue: said($('cue')).slice(0, 80) }) });
+const whereIs = () => ({ page: les ? (P ? 'Practice' : `Lesson ${lessonOf(S.day) + 1}, day ${dayIn(S.day)}`) : App.on ? `New journey, ${App.page()}` : TABS[tab] || tab, ...(les && { part: cur?.k || '', cue: said($('cue')).slice(0, 80) }) });
 
 // the screen drawn from its boxes, with a ring around the part. Words are text, never markup
 const sketch = (r) => {
@@ -69,6 +69,6 @@ const thanks = () => { showSheet(`<h2 id="sh" tabindex="-1">Thank you, we got it
 // an answer that comes while the app is open
 let watch = 0;
 const watchChat = () => { if (!watch) watch = setInterval(async () => { if (!Chat.used() || document.hidden || les || $('sheet').open || $('hi').open || pointing || tab !== 'today' || Chat.unread()) return; try { if (await Chat.load() && !les && !$('sheet').open && tab === 'today') home(); } catch (e) { /* the next look tries again */ } }, LIVE ? 60000 : 5000); };
-document.addEventListener('click', (e) => { if (e.target.closest('#odd,#oddl')) tell(); });
+document.addEventListener('click', (e) => { if (e.target.closest('#odd,#oddl,#jn [data-act=chat]')) tell(); });
 $('oddl').innerHTML = icon('tell'); watchChat();
 }

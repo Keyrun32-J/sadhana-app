@@ -1,6 +1,6 @@
 # Sadhana
 
-A 27-week beginner course in Hindustani singing, ten minutes a day. This is a test version.
+An 11-week beginner course in Hindustani singing, ten minutes a day.
 
 It is a plain web page with no build step: open `index.html` from any web server. Progress and recordings stay in the browser of the device it is used on. The microphone is used only while a lesson or the tuner listens, and sound is not sent anywhere.
 

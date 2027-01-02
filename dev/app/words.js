@@ -3385,4 +3385,7 @@ Sign in there with your email, and your days are back.|वहाँ अपने
 First save your progress with your email. Then sign in there.|पहले अपने ईमेल से प्रगति सेव करें। फिर वहाँ साइन इन करें।|आधी तुमच्या ईमेलने प्रगती सेव्ह करा. मग तिथे साइन इन करा.
 Your day 1 is kept.|आपका दिन 1 सुरक्षित है।|तुमचा दिवस 1 सुरक्षित आहे.
 Practise at least 10 minutes. 20 is better.|कम से कम 10 मिनट रियाज़ करें। 20 मिनट हों तो और अच्छा।|किमान 10 मिनिटे रियाज करा. 20 मिनिटे केलीत तर आणखी चांगले.
+The course is new, and shorter.|कोर्स नया है, और छोटा भी।|कोर्स नवीन आहे, आणि छोटाही.
+It now has 73 days, and your first raag begins on day 11. What you have learned counts: you go on with day {n}. Your minutes, results and recordings are all kept.|अब इसमें 73 दिन हैं, और पहला राग दिन 11 से शुरू होता है। आपने जो सीखा है वह गिना गया है: आप दिन {1} से आगे बढ़ेंगे। आपके मिनट, नतीजे और रिकॉर्डिंग सब सुरक्षित हैं।|आता यात 73 दिवस आहेत, आणि पहिला राग दिवस 11 पासून सुरू होतो. तुम्ही जे शिकलात ते मोजले आहे: तुम्ही दिवस {1} पासून पुढे जाल. तुमची मिनिटे, निकाल आणि रेकॉर्डिंग सर्व सुरक्षित आहेत.
+It now has 73 days, and your first raag begins on day 11. You have sung all of it. Your minutes, results and recordings are all kept.|अब इसमें 73 दिन हैं, और पहला राग दिन 11 से शुरू होता है। आप पूरा कोर्स गा चुके हैं। आपके मिनट, नतीजे और रिकॉर्डिंग सब सुरक्षित हैं।|आता यात 73 दिवस आहेत, आणि पहिला राग दिवस 11 पासून सुरू होतो. तुम्ही पूर्ण कोर्स गायला आहे. तुमची मिनिटे, निकाल आणि रेकॉर्डिंग सर्व सुरक्षित आहेत.
 `;
