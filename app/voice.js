@@ -42,6 +42,6 @@ const Voice = (() => {
   // the learner's own voice, kept on the phone only
   const record = () => { const r = newRecorder(), parts = []; r.ondataavailable = (e) => parts.push(e.data); r.start(); return () => new Promise((ok) => { r.onstop = () => ok(new Blob(parts, { type: r.mimeType || 'audio/webm' })); r.stop(); }); };
   // an iPhone may send the sound a way that nobody hears. It is asked once, at the first exercise (hear.js)
-  const sure = async () => { if (typeof IPHONE !== 'undefined' && IPHONE && !S.hear && !navigator.webdriver) await hearAsk(); };
+  const sure = async () => { if (typeof IPHONE !== 'undefined' && IPHONE && !S.hear && !navigator.webdriver) await hearAsk(); if (typeof hearFirst !== 'undefined' && (!navigator.webdriver || window.__ear)) await hearFirst(1); }; // hearFirst: the Android app (android/tools/sound-check.js)
   return { wake, load: ready, play, hush, drone: (sa) => (sa === null ? off(null) : tanpura(true)), open, shut, hear, tan, tabla: beat, record, sure, get on() { return !!mic; } };
 })();
