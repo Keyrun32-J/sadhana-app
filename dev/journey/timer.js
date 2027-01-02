@@ -10,5 +10,7 @@ const Timer = (() => {
   const stop = () => { clearInterval(tick); box?.remove(); box = null; end = 0; };
   // b: the screen, on: is it still this screen, sec: how long, last: what it says at zero while something is being finished
   const start = (b, on, sec, last = 'Last one') => { stop(); all = sec; name = last; end = performance.now() + sec * 1000; b.querySelector('.top1').insertAdjacentHTML('afterend', `<div class="tm1" role="timer" aria-label="Time left"><p><span></span><b></b></p><u><i></i></u></div>`); box = b.querySelector('.tm1'); draw(); tick = setInterval(() => (on() && box?.isConnected ? draw() : stop()), 250); };
-  return { start, stop, left, over: () => left() <= 0, get on() { return !!end; } };
+  // the learner has changed the speed: so much is left from now on, and the bar stays where it is
+  const set = (sec) => { if (!end) return; all = sec * all / Math.max(1, left()); end = performance.now() + sec * 1000; };
+  return { start, set, stop, left, over: () => left() <= 0, get on() { return !!end; } };
 })();
