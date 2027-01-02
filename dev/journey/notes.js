@@ -3,7 +3,7 @@
 // Kept on this phone, numbers only, no sound: journey-notes = { [Monday of the week]: { [note]: [times matched, times heard, sum of the distance in semitones] } }, 30 times a second. Matched = nearer to the note than to any other, as in result.js.
 const Notes = (() => {
   const pause = (s) => new Promise((r) => setTimeout(r, s * 1000)), el = (b, q) => b.querySelector(q), KEYS = ['S', 'r', 'R', 'g', 'G', 'M', 'M#', 'P', 'd', 'D', 'n', 'N'], NAME = { S: 'Sa', r: 'komal Re', R: 'Re', g: 'komal Ga', G: 'Ga', M: 'Ma', 'M#': 'tivra Ma', P: 'Pa', d: 'komal Dha', D: 'Dha', n: 'komal Ni', N: 'Ni' };
-  const LEAST = /quick/.test(location.search) ? 15 : 45, WEEK = 7 * 864e5; // LEAST: a note counts after a second and a half of voice
+  const QUICK = /quick/.test(location.search), LEAST = QUICK ? 15 : 30, WEEK = 7 * 864e5; // LEAST: a note counts after one second of voice. Counted by the clock, so that a slow phone counts the same
   const get = () => { try { return JSON.parse(localStorage.getItem('journey-notes')) || {}; } catch (e) { return {}; } }, keyOf = (s) => KEYS[((s % 12) + 12) % 12], monday = (t = Date.now()) => { const d = new Date(t); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }, timeOf = (k) => +new Date(k + 'T12:00:00');
   const put = (W, n) => { for (const [k, v] of Object.entries(n)) { const x = (W[k] ??= [0, 0, 0]); v.forEach((y, i) => { x[i] = Math.round((x[i] + y) * 100) / 100; }); } return W; }, all = (W) => Object.values(W).reduce((a, v) => a.map((x, i) => x + v[i]), [0, 0, 0]), of100 = (v) => (v && v[1] >= LEAST ? v[0] / v[1] * 100 : null), ten = (n) => Math.floor(n / 10 + 1e-9);
   const dots = (n) => `<span class="tn1" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i < ten(n) ? 'y' : ''}"></i>`).join('')}</span>`;
@@ -11,13 +11,15 @@ const Notes = (() => {
   // ---- the third turn
   let now = {}; const begin = () => { now = {}; }, can = (L, bt) => Voice.on && L.every((n) => n.b * bt >= .5), BREATH = 1.5, extra = (L, bt) => (can(L, bt) ? L.reduce((a, n) => a + n.b, 0) * bt + BREATH + .4 : 0);
   // L: the notes, bt: seconds for a beat. Lights go along the same row of circles; one turns green when the voice met it
-  const alone = async (b, on, L, bt) => {
-    if (!can(L, bt)) return on(); Riyaaz.turn(b, 'sing', 'Now alone'); el(b, '.s1').innerHTML = 'The harmonium is quiet now. <b>Sing the same notes.</b>'; const G = el(b, '.show1').querySelectorAll('g'), hush = [];
+  // calm: seconds of silence before the turn is shown, to measure how quiet the room is, so that a learner who begins at once is heard from the first moment (closing check)
+  // skip: L begins at this circle of the row. tell: what the line below says
+  const alone = async (b, on, L, bt, { skip = 0, tell, calm } = {}) => {
+    if (!can(L, bt)) return on(); const mine = () => { Riyaaz.turn(b, 'sing', 'Now alone'); el(b, '.s1').innerHTML = tell || 'The harmonium is quiet now. <b>Sing the same notes.</b>'; }; if (!calm) mine(); const G = [...el(b, '.show1').querySelectorAll('g')].slice(skip), hush = [];
     // the last moment before the turn: how loud the tanpura alone comes back into the microphone. Only what is clearly louder is a voice
-    const t1 = performance.now() + BREATH * 1000; while (performance.now() < t1) { await pause(.033); if (!on()) return false; Voice.hear(); if (t1 - performance.now() < 900) hush.push(loud); } hush.sort((x, y) => x - y); const gate = Math.min(.07, Math.max(.002, (hush[hush.length >> 1] || 0) * 1.7));
-    let at = performance.now(); for (const [i, n] of L.entries()) { const len = n.b * bt * 1000, from = at + Math.min(450, len * .4), got = [0, 0, 0]; G.forEach((g, j) => g.classList.toggle('now', i === j));
+    const t1 = performance.now() + (calm || BREATH) * 1000; while (performance.now() < t1) { await pause(.033); if (!on()) return false; Voice.hear(); if (t1 - performance.now() < (calm ? 250 : 900)) hush.push(loud); } if (calm) mine(); hush.sort((x, y) => x - y); const gate = Math.min(calm ? .02 : .07, Math.max(.002, (hush[hush.length >> 1] || 0) * 1.7));
+    let at = performance.now(), seen = at; for (const [i, n] of L.entries()) { const len = n.b * bt * 1000, from = at + Math.min(450, len * .4), got = [0, 0, 0]; G.forEach((g, j) => g.classList.toggle('now', i === j));
       // the way into a note is not counted. An octave higher or lower is the same note
-      while (performance.now() < at + len) { await pause(.033); if (!on()) return false; const v = Voice.hear(), t = performance.now(); if (v === null || loud < gate || t < from) continue; const d = (((v - Hook.sa - n.s + 6) % 12) + 12) % 12 - 6; if (Math.abs(d) > 3.5) { got[1]++; continue; } got[0] += Math.abs(d) < .5 ? 1 : 0; got[1]++; got[2] += d; }
+      while (performance.now() < at + len) { await pause(.033); if (!on()) return false; const v = Voice.hear(), t = performance.now(), w = Math.min(200, t - seen) * .03; seen = t; if (v === null || loud < gate || t < from) continue; const d = (((v - Hook.sa - n.s + 6) % 12) + 12) % 12 - 6; if (Math.abs(d) > 3.5) { got[1] += w; continue; } got[0] += Math.abs(d) < .5 ? w : 0; got[1] += w; got[2] += d * w; }
       at += len; G[i].classList.add(got[1] > 3 && got[0] / got[1] >= .6 ? 'met' : 'was'); if (got[1] > 3) put(now, { [keyOf(n.s)]: got }); }
     G.forEach((g) => g.classList.remove('now')); await pause(.4); return on(); };
 
@@ -25,9 +27,14 @@ const Notes = (() => {
   const hint = (v) => { const d = v[2] / v[1]; return Math.abs(d) < .12 ? '' : `A little too ${d < 0 ? 'low' : 'high'}`; };
   const rows = (W) => KEYS.filter((k) => of100(W[k]) !== null).map((k) => { const n = of100(W[k]); return `<li><b>${NAME[k]}</b><span>${dots(n)}<small${ten(n) >= 9 ? ' class="ok"' : ''}>${ten(n) >= 9 ? 'On the note' : hint(W[k]) || (ten(n) >= 6 ? 'Nearly there' : 'Goes up and down')}</small></span><em>${ten(n)}<small> of 10</small></em></li>`; }).join('');
   const weakest = (W) => KEYS.filter((k) => of100(W[k]) !== null).sort((x, y) => of100(W[x]) - of100(W[y]))[0];
+  // the closing check of a day: all in all, each note, and the one to work on. The numbers go into the weeks too. null: not heard well enough
+  const check = () => { const W = now, n = of100(all(W)), heard = KEYS.filter((k) => of100(W[k]) !== null); now = {}; if (n === null || heard.length < (QUICK ? 1 : 4)) return null; keepWeek(W); const k = weakest(W), h = hint(W[k]); return { n: Math.round(n), notes: W, tip: of100(W[k]) >= 90 ? ['Keep it this good', 'Every note was close. Sing them a little softer each day.'] : [`${NAME[k][0].toUpperCase() + NAME[k].slice(1)} needs you most`, h ? `You sang it ${h.toLowerCase()}. Listen to the whole note first, then aim a little ${W[k][2] < 0 ? 'higher' : 'lower'}.` : 'Listen to the whole note first. Then begin softly, and stay on it.'] }; };
+  // a made-up check, about so many out of 100, to look at without singing
+  const sample = (x) => { const W = Object.fromEntries(['S', 'R', 'G', 'M', 'P', 'D', 'N'].map((k, j) => { const v = Math.max(8, Math.min(100, x + [5, 2, -4, -14, 5, -2, -8][j])); return [k, [v * .7, 70, (j % 2 ? 14 : -18) * (1 - v / 110)]]; })), k = weakest(W); return { n: Math.round(of100(all(W))), notes: W, tip: [`${NAME[k]} needs you most`, 'Listen to the whole note first, then aim a little higher.'] }; };
+  const keepWeek = (n) => { const W = get(), w = monday(); W[w] = put(W[w] || {}, n); const L = Object.keys(W).sort(); while (L.length > 60) delete W[L.shift()]; localStorage.setItem('journey-notes', JSON.stringify(W)); };
   const result = () => {
     const n = of100(all(now)); if (!Voice.on) return '<div class="st6"><p><b>Your microphone is off.</b>So I cannot say how close you were to the notes.</p></div>'; if (n === null) return '<div class="st6"><p><b>I could not hear you well.</b>Sing a little louder when you see “Now alone”, and hold the phone closer.</p></div>';
-    const k = weakest(now), low = of100(now[k]), W = get(), w = monday(); W[w] = put(W[w] || {}, now); const L = Object.keys(W).sort(); while (L.length > 60) delete W[L.shift()]; localStorage.setItem('journey-notes', JSON.stringify(W));
+    const k = weakest(now), low = of100(now[k]); keepWeek(now);
     const html = `<section class="nt1"><h2>${ten(n) ? `${ten(n)} out of 10 times, your voice matched the notes.` : 'Your voice did not match the notes yet.'}</h2><ul>${rows(now)}</ul><p>${low < 90 ? `<b>${NAME[k][0].toUpperCase() + NAME[k].slice(1)} needs you most.</b> ${hint(now[k]) ? `Next time, aim a little ${now[k][2] < 0 ? 'higher' : 'lower'}.` : 'Listen to it first, then begin softly.'}` : n >= 90 ? '<b>Every note was close.</b> Keep it like this.' : 'Sing a little longer next time, and you will see every note here.'}</p><button class="later" data-weeks>See your notes, week by week</button></section>`; now = {}; return html; };
 
   // ---- week by week. Without two weeks of singing there is nothing to compare yet: the example says that it is one
@@ -47,5 +54,5 @@ const Notes = (() => {
   const last = () => { const W = get(), L = Object.keys(W).filter((k) => of100(all(W[k])) !== null).sort(); return L.length ? ten(of100(all(W[L.at(-1)]))) : null; };
   const card = () => `<button class="ntc" data-weeks><span><b>Your notes, week by week</b><small>${last() === null ? 'See how your voice comes closer to each note' : `Matched ${last()} out of 10 times lately`}</small></span><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 32V22M14 32V18M24 32V14M34 32V9M44 32V3"/></svg></button>`;
   document.addEventListener('click', (e) => { const x = e.target.closest('[data-weeks]'); if (x) weeks(x.closest('.sc')); });
-  return { begin, can, extra, alone, result, card, weeks, monday, get now() { return now; } };
+  return { begin, can, extra, alone, check, sample, rows, result, card, weeks, monday, get now() { return now; } };
 })();

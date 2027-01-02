@@ -104,5 +104,5 @@ const Riyaaz = (() => {
     } finally { clearInterval(tick); }
   };
   const go = (n, b, on, k) => (n === 15 ? page(b) : play(b, on, k).catch(() => {}));
-  return { html, go, page, ring, left, turn, brief, both, row, playLine, long, ears, sets, round, LIST, UP, DN, set day(v) { day = v; }, get day() { return day; }, add: (s) => { time.s += s; }, get mins() { return mins(); }, clear: () => { time.s = 0; } };
+  return { html, go, page, ring, left, turn, brief, both, row, playLine, long, ears, sets, round, read, LIST, UP, DN, set day(v) { day = v; }, get day() { return day; }, add: (s) => { time.s += s; }, get mins() { return mins(); }, clear: () => { time.s = 0; } };
 })();

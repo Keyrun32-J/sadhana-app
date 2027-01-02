@@ -3,7 +3,7 @@
 // Keep both short: two lines each on a phone of 360 x 645, where the result of the exercise before stands above them.
 const WHY = {
   // ---- the first note of every day
-  'Warm up|Hum softly, lips closed.': ['The harmonium plays your Sa. You hum it, softly.', 'A soft hum wakes your voice gently, before you open it.'],
+  'Warm up|Hum softly, lips closed.': ['You listen to your Sa, then you hum it with the harmonium.', 'A soft hum wakes your voice gently, before you open it.'],
   'Open the sound': ['You begin with a hum, and open it into “aa”.', 'Songs are sung with an open mouth. Now your Sa gets its full sound.'],
   'Practise it|Now sing its name: Saa.': ['The same note, now with its name: Saa.', 'Singers learn a tune by the names of its notes. Name and sound grow together.'],
   'Warm up|Slowly open the sound.': ['You hum your Sa, and slowly open it into “aa”.', 'Your voice warms up, and the note stays the same when your mouth opens.'],
@@ -20,6 +20,8 @@ const WHY = {
 
   // ---- days 2 to 7: the seven notes
   'Aaroh and avaroh|The seven notes, up and down.': ['You sing the seven notes, up and down.', 'You know these notes better each time. Every raag is made from them.'],
+  'Aaroh and avaroh|One note at a time, up and then down.': ['You hear each note first, then you sing it with the harmonium.', 'Your voice has time to find every note. That is how they become yours.'],
+  'Now you alone': ['The harmonium gives a note and goes quiet. You sing it alone.', 'Now you hear your own voice, and you see how close each note was.'],
   'Your first recording': ['You record your Sa, for yourself only.', 'We grow slowly and do not notice it. Later you will hear how far you have come.'],
   'Re and Ga': ['You climb two steps from Sa: Re, and then Ga.', 'Small steps, sung exactly, are the beginning of every melody.'],
   'Ma|Ma sits very close to Ga. A tiny step.': ['You add Ma, a tiny step above Ga.', 'Many singers go too high here. Your ear learns how small this step is.'],
